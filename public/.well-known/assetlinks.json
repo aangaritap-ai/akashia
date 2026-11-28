@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.akashia",
+      "sha256_cert_fingerprints": [
+        "49:FE:37:04:84:01:E1:14:F5:C8:EC:F2:14:49:92:6D:FB:72:BE:F5:55:D8:49:25:AC:80:47:3E:09:A7:CF:FC"
+      ]
+    }
+  }
+]
