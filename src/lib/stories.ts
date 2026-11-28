@@ -3,6 +3,7 @@ import type { Prisma } from "@prisma/client";
 import { MAX_UPLOAD_BYTES } from "@/lib/uploads";
 import { prisma } from "@/lib/prisma";
 import { getFollowingIds, isFollowing } from "@/lib/connections";
+import { visibleUser } from "@/lib/visibility";
 
 export const STORY_HOURS = 24;
 export const MAX_CAPTION = 140;
@@ -60,6 +61,7 @@ export async function getVisibleStories(userId: string): Promise<StoryGroup[]> {
   const myLikes = await prisma.storyView.findMany({
     where: {
       likedAt: { not: null },
+      viewer: visibleUser(userId),
       storyId: {
         in: stories.filter((s) => s.authorId === userId).map((s) => s.id),
       },
@@ -113,11 +115,12 @@ export async function getVisibleStories(userId: string): Promise<StoryGroup[]> {
  * autor o lo sigue (con su aprobación). */
 export async function canViewStory(
   viewerId: string,
-  story: { authorId: string; expiresAt: Date }
+  story: { authorId: string; expiresAt: Date },
+  db: Prisma.TransactionClient = prisma
 ): Promise<boolean> {
   if (story.expiresAt.getTime() <= Date.now()) return false;
   if (viewerId === story.authorId) return true;
-  return isFollowing(viewerId, story.authorId);
+  return isFollowing(viewerId, story.authorId, db);
 }
 
 /**
@@ -169,8 +172,16 @@ export async function setStoryLike(
 /** Borra las historias vencidas y sus fotos. Lo llama el cron diario; la
  * consulta de arriba ya oculta lo vencido, así que esto solo libera espacio. */
 export async function cleanupExpiredStories(): Promise<number> {
+  // Las que tienen un reporte sin atender se conservan para poder revisarlas.
+  const reported = await prisma.report.findMany({
+    where: { targetType: "STORY", status: "OPEN" },
+    select: { targetId: true },
+  });
   const expired = await prisma.story.findMany({
-    where: { expiresAt: { lte: new Date() } },
+    where: {
+      expiresAt: { lte: new Date() },
+      id: { notIn: reported.map((r) => r.targetId) },
+    },
     select: { id: true, imageUrl: true, videoUrl: true },
     take: 500,
   });

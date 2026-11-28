@@ -37,6 +37,7 @@ export async function upcomingDates(userId: string): Promise<UpcomingDate[]> {
       id: { in: await getFollowingIds(userId) },
       shareBirthday: true,
       isDeceased: false,
+      suspendedAt: null,
       birthMonth: { not: null },
       birthDay: { not: null },
     },
@@ -142,6 +143,7 @@ async function remindBirthdays(
     where: {
       shareBirthday: true,
       isDeceased: false,
+      suspendedAt: null,
       AND: [
         { OR: days.map((d) => ({ birthMonth: d.month, birthDay: d.day })) },
         { OR: notYetThisYear },

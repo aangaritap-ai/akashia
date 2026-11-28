@@ -132,7 +132,8 @@
     "resetFailed": "The password couldn't be changed",
     "resetDone": "Password updated. Taking you to log in...",
     "newPassword": "New password",
-    "changePassword": "Change password"
+    "changePassword": "Change password",
+    "suspended": "This account is suspended. If you think this is a mistake, write to {contact}."
   },
   "time": {
     "now": "now",
@@ -245,7 +246,8 @@
     "sad": "Sadness",
     "reactionButton": "{name}. Reactions: {count}",
     "chooseReaction": "Choose a reaction",
-    "reactionFailed": "We couldn’t save your reaction"
+    "reactionFailed": "We couldn’t save your reaction",
+    "reportLabel": "Report {name}’s post"
   },
   "profileHeader": {
     "birthday": "Birthday: {date}",
@@ -435,7 +437,8 @@
     "textSTORY_LIKE": "<b>{name}</b> liked your story.",
     "textGUARDIAN_INVITE": "<b>{name}</b> chose you as a guardian on Akashia.",
     "textPOST_REACTION": "<b>{name}</b> reacted to your post {emoji}",
-    "textPOST_COMMENT": "<b>{name}</b> commented on your post."
+    "textPOST_COMMENT": "<b>{name}</b> commented on your post.",
+    "textNEW_REPORT": "<b>{name}</b> sent a report{emoji}."
   },
   "capsules": {
     "typeTEXT": "Text",
@@ -609,7 +612,11 @@
     "tooManyComments": "You’ve commented many times in a row. Wait a few minutes.",
     "birthInvalid": "Enter a valid date of birth.",
     "underage": "You must be 18 or older to use Akashia. If you mistyped the date, write to us at contacto@akashia.app.",
-    "notFollower": "One of the people you chose no longer follows you. Remove them and choose again, or type their email."
+    "notFollower": "One of the people you chose no longer follows you. Remove them and choose again, or type their email.",
+    "tooManyReports": "Too many requests in a row. Try again later.",
+    "ownReport": "You can’t report your own content.",
+    "cannotSuspendModerator": "A moderator can’t be suspended.",
+    "noAccountToSuspend": "There’s no known account to suspend."
   },
   "language": {
     "label": "Language",
@@ -656,13 +663,21 @@
     "capsuleTitle": "A message from {sender} for you",
     "capsuleIntro": "<strong>{sender}</strong> left this message for you on Akashia: \"{title}\"",
     "capsuleAudio": "Listen to the message (audio)",
-    "capsuleVideo": "Watch the message (video)"
+    "capsuleVideo": "Watch the message (video)",
+    "reportSubject": "New report on Akashia",
+    "reportUrgentSubject": "URGENT: child safety report",
+    "reportTitle": "There’s a report to review",
+    "reportBody": "Someone reported content or an account. Open Moderation to review it.",
+    "reportUrgentBody": "Someone reported something that puts a child at risk. <strong>Review it right away.</strong>",
+    "reportButton": "Review"
   },
   "saved": {
     "eventTitle": "Today is a special date",
     "guardianClosedTitle": "A guardian closed their account",
     "guardianClosedBody": "{name} can no longer be your guardian. Invite someone else.",
-    "adoption": "{name}'s adoption"
+    "adoption": "{name}'s adoption",
+    "reportTitle": "New report",
+    "reportBody": "There’s something to review in Moderation."
   },
   "mail": {
     "language": "Email language",
@@ -674,7 +689,11 @@
     "privacyTitle": "Privacy policy",
     "termsTitle": "Terms of use",
     "updated": "Last updated: {date}",
-    "home": "Home"
+    "home": "Home",
+    "childTitle": "Child safety standards",
+    "childShort": "Child safety",
+    "deleteTitle": "Delete your Akashia account",
+    "deleteShort": "Delete account"
   },
   "composer": {
     "title": "Create post",
@@ -755,7 +774,8 @@
     "confirmDelete": "Delete this comment?",
     "yesDelete": "Yes, delete",
     "failed": "We couldn’t save it. Try again.",
-    "loadFailed": "We couldn’t load the comments."
+    "loadFailed": "We couldn’t load the comments.",
+    "reportLabel": "Report {name}’s comment"
   },
   "age": {
     "birthDate": "Date of birth",
@@ -765,5 +785,86 @@
     "hint": "We only use it to check your age. We don’t store or show it.",
     "invalid": "Enter a valid date of birth.",
     "underage": "You must be 18 or older to use Akashia. If you mistyped the date, write to us at contacto@akashia.app."
+  },
+  "safety": {
+    "report": "Report",
+    "titleUSER": "Report this person",
+    "titlePOST": "Report post",
+    "titleCOMMENT": "Report comment",
+    "titleSTORY": "Report story",
+    "titlePET": "Report this page",
+    "why": "What’s wrong? Reports are private: the other person won’t know it was you.",
+    "reasonCHILD_SAFETY": "Puts a child at risk",
+    "reasonSEXUAL": "Nudity or sexual content",
+    "reasonVIOLENCE": "Violence, threats or self-harm",
+    "reasonHARASSMENT": "Harassment or insults",
+    "reasonHATE": "Hate or discrimination",
+    "reasonIMPERSONATION": "Impersonation or private information",
+    "reasonSPAM": "Scam or unwanted advertising",
+    "reasonOTHER": "Something else",
+    "childHelp": "If a child is in danger right now, also call the authorities (in Colombia, 123).",
+    "childStandards": "Child safety",
+    "details": "Tell us more (optional)",
+    "blockToo": "Also block this person",
+    "blockHint": "You’ll stop seeing and following each other.",
+    "send": "Send report",
+    "thanks": "Thank you. We’ll review your report.",
+    "alsoBlocked": "You also blocked that person.",
+    "close": "Close",
+    "block": "Block",
+    "blockName": "Block {name}?",
+    "blockExplain": "You’ll stop following each other and won’t be able to see, comment on or message one another with your accounts. They aren’t told. Public pages stay visible to anyone who isn’t signed in.",
+    "yesBlock": "Yes, block",
+    "unblock": "Unblock",
+    "youBlocked": "You blocked {name}",
+    "youBlockedHint": "If you unblock, you’ll see each other again. Follows aren’t restored automatically.",
+    "section": "Safety and help",
+    "moderation": "Review reports",
+    "pending": "{count, plural, =0 {Nothing pending} one {# pending} other {# pending}}",
+    "blockedTitle": "Blocked people",
+    "noBlocked": "You haven’t blocked anyone.",
+    "contact": "Write to us: help, ideas or problems",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
+  },
+  "moderation": {
+    "title": "Moderation",
+    "subtitle": "Community reports. Anything that puts children at risk appears first and must be handled right away.",
+    "openTitle": "Pending",
+    "none": "There are no pending reports.",
+    "author": "Posted by:",
+    "unknownAuthor": "No known account",
+    "reporter": "Reported by:",
+    "deletedAccount": "Deleted account",
+    "suspendedTag": "suspended",
+    "showImage": "Show the reported image",
+    "note": "Note:",
+    "see": "View on the page",
+    "seeVideo": "Watch the video",
+    "kindUSER": "Profile",
+    "kindPOST": "Post",
+    "kindCOMMENT": "Comment",
+    "kindSTORY": "Story",
+    "kindPET": "Pet page",
+    "removeUSER": "Clear profile",
+    "removePOST": "Delete post",
+    "removeCOMMENT": "Delete comment",
+    "removeSTORY": "Delete story",
+    "removePET": "Remove photo and text",
+    "confirmRemoveUSER": "Their photo, cover, text and motto will be deleted. This can’t be undone.",
+    "confirmRemovePOST": "The post, its comments and reactions will be deleted. This can’t be undone.",
+    "confirmRemoveCOMMENT": "The comment will be deleted. This can’t be undone.",
+    "confirmRemoveSTORY": "The story will be deleted. This can’t be undone.",
+    "confirmRemovePET": "The pet’s photo and story will be deleted. This can’t be undone.",
+    "suspend": "Suspend account",
+    "confirmSuspend": "{name} won’t be able to sign in and their content will be hidden. You can reactivate the account later.",
+    "confirm": "Yes, do it",
+    "dismiss": "Dismiss",
+    "suspendedTitle": "Suspended accounts",
+    "reactivate": "Reactivate",
+    "resolvedTitle": "Recently handled",
+    "doneREMOVED": "Removed",
+    "doneSUSPENDED": "Account suspended",
+    "doneDISMISSED": "Dismissed"
   }
 }

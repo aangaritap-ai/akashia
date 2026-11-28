@@ -350,6 +350,22 @@ export function IconDots({ className = base }: IconProps) {
   );
 }
 
+export function IconFlag({ className = base }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M5 21V4M5 4.5h11.5l-2 4 2 4H5" />
+    </svg>
+  );
+}
+
 export function IconPin({ className = base }: IconProps) {
   return (
     <svg

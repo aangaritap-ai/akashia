@@ -15,6 +15,7 @@ import {
   newcomers,
   suggestions,
 } from "@/lib/connections";
+import { visibleUser } from "@/lib/visibility";
 
 function Section({
   title,
@@ -57,12 +58,16 @@ export default async function FollowersPage() {
   const [requests, incoming, outgoing, suggested] = await Promise.all([
     followRequests(me),
     prisma.connection.findMany({
-      where: { addresseeId: me, status: "ACCEPTED" },
+      where: {
+        addresseeId: me,
+        status: "ACCEPTED",
+        requester: visibleUser(me),
+      },
       include: { requester: { select } },
       orderBy: { createdAt: "desc" },
     }),
     prisma.connection.findMany({
-      where: { requesterId: me },
+      where: { requesterId: me, addressee: visibleUser(me) },
       include: { addressee: { select } },
       orderBy: { createdAt: "desc" },
     }),

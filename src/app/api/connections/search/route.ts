@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { followFromRow } from "@/lib/connections";
+import { visibleUser } from "@/lib/visibility";
 import { apiText } from "@/lib/api-locale";
 
 // Busca personas por nombre. A propósito NO busca ni devuelve correos, para
@@ -22,6 +23,7 @@ export async function GET(req: Request) {
     where: {
       id: { not: me },
       name: { contains: q, mode: "insensitive" },
+      AND: [visibleUser(me)],
     },
     select: { id: true, name: true, avatarUrl: true },
     orderBy: { name: "asc" },

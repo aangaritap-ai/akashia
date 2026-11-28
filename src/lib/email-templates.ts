@@ -1,5 +1,6 @@
 import { pageUrl, textsFor } from "@/lib/translator";
-import type { AppLocale } from "@/i18n/routing";
+import { routing, type AppLocale } from "@/i18n/routing";
+import type { ReportReasonKind } from "@/lib/reports";
 
 // Cada función devuelve el asunto y el contenido en el idioma indicado. Todo lo
 // que escribe una persona (nombres, títulos, mensajes) se escapa: nunca se
@@ -212,6 +213,23 @@ export function capsuleDeliveredEmail(opts: {
         paragraph(t.html("capsuleIntro", { sender, title: opts.title })) +
         textBlock +
         mediaBlock
+    ),
+  };
+}
+
+/** Aviso para quien modera. No lleva el contenido reportado. */
+export function newReportEmail(opts: { reason: ReportReasonKind }) {
+  const t = writer(routing.defaultLocale);
+  const urgent = opts.reason === "CHILD_SAFETY";
+  return {
+    subject: t.subject(urgent ? "reportUrgentSubject" : "reportSubject"),
+    html: wrap(
+      t.html("reportTitle"),
+      paragraph(t.html(urgent ? "reportUrgentBody" : "reportBody")) +
+        button(
+          pageUrl("/dashboard/moderacion", routing.defaultLocale),
+          t.html("reportButton")
+        )
     ),
   };
 }

@@ -8,6 +8,7 @@ import InstallCard from "@/components/install/InstallCard";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ProfileForm from "@/components/ProfileForm";
 import DeleteAccountSection from "@/components/DeleteAccountSection";
+import SafetySection from "@/components/safety/SafetySection";
 import { PageHeader } from "@/components/ui";
 
 export default async function ProfilePage({
@@ -72,6 +73,7 @@ export default async function ProfilePage({
         <LanguageSwitcher remember />
       </div>
       <InstallCard />
+      <SafetySection userId={user.id} />
       <DeleteAccountSection
         error={typeof eliminar === "string" ? eliminar : undefined}
       />

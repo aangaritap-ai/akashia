@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { deliverCapsule, finalizePendingDeaths } from "@/lib/delivery";
 import { cleanupExpiredStories } from "@/lib/stories";
+import { cleanupOldReports } from "@/lib/reports-db";
 import { startOfTomorrow } from "@/lib/special-dates";
 import { createEventReminders } from "@/lib/special-dates-db";
 import { cleanupRateLimits } from "@/lib/rate-limit";
@@ -55,6 +56,9 @@ export async function GET(req: Request) {
 
   await cleanupRateLimits().catch((err) =>
     console.error("[Akashia] Falló la limpieza de contadores:", err?.message)
+  );
+  await cleanupOldReports().catch((err) =>
+    console.error("[Akashia] Falló la limpieza de reportes:", err?.message)
   );
 
   return NextResponse.json({

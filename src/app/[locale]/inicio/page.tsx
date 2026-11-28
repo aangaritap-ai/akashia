@@ -12,6 +12,7 @@ import { messageTarget, publicMessages } from "@/lib/feed";
 import { withActivity } from "@/lib/posts-db";
 import { upcomingDates } from "@/lib/special-dates-db";
 import { getVisibleStories } from "@/lib/stories";
+import { visibleNotifications } from "@/lib/visibility";
 import { requireContact } from "@/lib/require-contact";
 import FollowRequests from "@/components/inicio/FollowRequests";
 import InstallCard from "@/components/install/InstallCard";
@@ -57,10 +58,14 @@ export default async function HomePage() {
         })
       ),
       pendingReceivedCount(userId),
-      prisma.notification.count({ where: { userId, read: false } }),
+      prisma.notification.count({
+        where: { AND: [visibleNotifications(userId), { read: false }] },
+      }),
       getVisibleStories(userId),
       upcomingDates(userId),
-      publicMessages(FEED_SIZE).then((list) => withActivity(list, userId)),
+      publicMessages(FEED_SIZE, userId).then((list) =>
+        withActivity(list, userId)
+      ),
       followRequests(userId, MAX_REQUESTS),
     ]);
 
@@ -118,7 +123,7 @@ export default async function HomePage() {
                 target={messageTarget(m)}
                 index={i}
                 canDelete={m.ownerId === userId}
-                signedIn
+                viewerId={userId}
               />
             ))
           )}

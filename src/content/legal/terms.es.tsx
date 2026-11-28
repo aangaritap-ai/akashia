@@ -61,7 +61,10 @@ export default function TermsEs() {
       </ul>
       <p>
         Podemos retirar contenido o suspender cuentas que incumplan estas
-        reglas. Para reportar algo escribe a {LEGAL.contact}.
+        reglas. Puedes reportar publicaciones, comentarios, historias, perfiles
+        y páginas de mascotas desde la propia app, bloquear a otras personas, o
+        escribir a {LEGAL.contact}. Sobre menores aplican además nuestras{" "}
+        <Link href="/seguridad-infantil">normas de seguridad infantil</Link>.
       </p>
 
       <h2>6. Disponibilidad y responsabilidad</h2>

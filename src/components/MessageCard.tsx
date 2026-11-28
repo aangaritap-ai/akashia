@@ -3,12 +3,15 @@ import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
 import DeleteMessageButton from "@/components/DeleteMessageButton";
 import PostActivity from "@/components/posts/PostActivity";
+import ReportButton from "@/components/safety/ReportButton";
 import { IconLock, IconPaw } from "@/components/icons";
 import { timeAgo } from "@/lib/format";
 import { postAnchor, type Activity } from "@/lib/posts";
 
 type Message = {
   id: string;
+  ownerId: string;
+  authorId: string | null;
   authorName: string;
   message: string;
   imageUrl: string | null;
@@ -25,7 +28,7 @@ export default function MessageCard({
   showPrivacy = false,
   index = 0,
   canDelete = false,
-  signedIn,
+  viewerId,
 }: {
   m: Message;
   // La dueña o el dueño de la página, para sus propias publicaciones.
@@ -36,14 +39,18 @@ export default function MessageCard({
   index?: number;
   // Solo para el dueño de la página.
   canDelete?: boolean;
-  // Quien mira tiene sesión: puede reaccionar y comentar.
-  signedIn: boolean;
+  // Quien mira; con sesión puede reaccionar, comentar y reportar.
+  viewerId: string | null;
 }) {
   const t = useTranslations("messages");
   const time = useTranslations("time");
   const locale = useLocale();
   const own = m.byOwner ? author : undefined;
   const name = own?.name ?? m.authorName;
+  const signedIn = viewerId !== null;
+  const mine =
+    signedIn &&
+    (m.authorId === viewerId || (m.byOwner && m.ownerId === viewerId));
 
   return (
     <article
@@ -117,7 +124,20 @@ export default function MessageCard({
       )}
 
       <PostActivity messageId={m.id} initial={m.activity} signedIn={signedIn}>
-        {canDelete && <DeleteMessageButton id={m.id} author={name} />}
+        {(!mine || canDelete) && (
+          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
+            {!mine && (
+              <ReportButton
+                type="POST"
+                id={m.id}
+                signedIn={signedIn}
+                canBlock={Boolean(m.authorId) || m.byOwner}
+                label={t("reportLabel", { name })}
+              />
+            )}
+            {canDelete && <DeleteMessageButton id={m.id} author={name} />}
+          </div>
+        )}
       </PostActivity>
     </article>
   );

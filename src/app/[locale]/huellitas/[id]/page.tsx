@@ -9,14 +9,16 @@ import { withActivity } from "@/lib/posts-db";
 import MemorialMessageForm from "@/components/MemorialMessageForm";
 import MessageCard from "@/components/MessageCard";
 import ProfileHeader from "@/components/ProfileHeader";
+import ReportButton from "@/components/safety/ReportButton";
+import { visibleMessage, visibleUser } from "@/lib/visibility";
 
 // Vista previa al compartir el enlace (WhatsApp y redes).
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/huellitas/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const pet = await prisma.pet.findUnique({
-    where: { id },
+  const pet = await prisma.pet.findFirst({
+    where: { id, owner: { suspendedAt: null } },
     select: { name: true, photoUrl: true, passedDate: true },
   });
   if (!pet) return {};
@@ -44,8 +46,8 @@ export default async function PetPage({
   const session = await auth();
   const viewerId = session?.user?.id ?? null;
 
-  const pet = await prisma.pet.findUnique({
-    where: { id },
+  const pet = await prisma.pet.findFirst({
+    where: { id, owner: visibleUser(viewerId) },
     include: { owner: { select: { id: true, name: true } } },
   });
   if (!pet) notFound();
@@ -53,7 +55,12 @@ export default async function PetPage({
   // Los mensajes privados solo los ve la familia de la mascota.
   const isOwner = viewerId === pet.ownerId;
   const messages = await prisma.memorialMessage.findMany({
-    where: { petId: pet.id, ...(isOwner ? {} : { isPublic: true }) },
+    where: {
+      AND: [
+        { petId: pet.id, ...(isOwner ? {} : { isPublic: true }) },
+        visibleMessage(viewerId),
+      ],
+    },
     orderBy: { createdAt: "desc" },
   });
 
@@ -85,13 +92,21 @@ export default async function PetPage({
               {pet.owner.name}
             </Link>
           </span>
-          {isOwner && (
+          {isOwner ? (
             <Link
               href={`/dashboard/pets/${pet.id}`}
               className="font-semibold text-accent hover:underline"
             >
               {common("edit")}
             </Link>
+          ) : (
+            <ReportButton
+              type="PET"
+              id={pet.id}
+              signedIn={Boolean(viewerId)}
+              canBlock
+              showIcon
+            />
           )}
         </div>
 
@@ -121,7 +136,7 @@ export default async function PetPage({
                 m={m}
                 index={i}
                 canDelete={isOwner}
-                signedIn={Boolean(viewerId)}
+                viewerId={viewerId}
               />
             ))
           )}

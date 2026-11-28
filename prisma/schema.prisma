@@ -45,7 +45,8 @@ model User {
   guardianRoles       Guardian[]           @relation("GuardianAccount")
   isDeceased          Boolean              @default(false)
   passwordResetTokens PasswordResetToken[]
-  memorialMessages    MemorialMessage[]
+  memorialMessages    MemorialMessage[]    @relation("MessageOwner")
+  messagesWritten     MemorialMessage[]    @relation("MessageAuthor")
   notifications       Notification[]       @relation("NotificationRecipient")
   notificationsCaused Notification[]       @relation("NotificationActor")
 
@@ -59,6 +60,15 @@ model User {
   pets                Pet[]
   reactions           PostReaction[]
   comments            PostComment[]
+
+  // Revisa los reportes (ver src/lib/reports-db.ts).
+  isModerator     Boolean   @default(false)
+  // Cuenta suspendida: no puede entrar y su contenido no se muestra.
+  suspendedAt     DateTime?
+  blocksMade      Block[]   @relation("Blocker")
+  blocksReceived  Block[]   @relation("Blocked")
+  reportsMade     Report[]  @relation("Reporter")
+  reportsReceived Report[]  @relation("Reported")
 
   // Grace period between guardians reaching quorum and capsules actually
   // being delivered, so a mistaken or malicious confirmation can be undone.
@@ -74,6 +84,7 @@ enum NotificationType {
   STORY_LIKE
   POST_REACTION
   POST_COMMENT
+  NEW_REPORT
 }
 
 enum ConnectionStatus {
@@ -160,7 +171,10 @@ model Notification {
 model MemorialMessage {
   id         String   @id @default(cuid())
   ownerId    String
-  owner      User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner      User     @relation("MessageOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  // La cuenta que lo escribió, si tenía sesión. Sirve para bloquear y moderar.
+  authorId   String?
+  author     User?    @relation("MessageAuthor", fields: [authorId], references: [id], onDelete: SetNull)
   authorName String
   message    String
   imageUrl   String?
@@ -184,6 +198,7 @@ model MemorialMessage {
   notifications Notification[]
 
   @@index([petId])
+  @@index([authorId])
 }
 
 enum ReactionType {
@@ -370,6 +385,74 @@ model Pet {
   specialDates SpecialDate[]
 
   @@index([ownerId])
+}
+
+// Quien bloquea deja de ver a la otra persona, y al revés (src/lib/visibility.ts).
+model Block {
+  blockerId String
+  blocker   User     @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blockedId String
+  blocked   User     @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+enum ReportTarget {
+  USER
+  POST
+  COMMENT
+  STORY
+  PET
+}
+
+enum ReportReason {
+  CHILD_SAFETY
+  SEXUAL
+  VIOLENCE
+  HARASSMENT
+  HATE
+  IMPERSONATION
+  SPAM
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  RESOLVED
+}
+
+enum ReportAction {
+  REMOVED
+  SUSPENDED
+  DISMISSED
+}
+
+// Lo que alguien reportó, con una copia de cómo estaba en ese momento.
+model Report {
+  id         String        @id @default(cuid())
+  reporterId String?
+  reporter   User?         @relation("Reporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  // La cuenta responsable de lo reportado, si se conoce.
+  reportedId String?
+  reported   User?         @relation("Reported", fields: [reportedId], references: [id], onDelete: SetNull)
+  targetType ReportTarget
+  targetId   String
+  reason     ReportReason
+  details    String?
+  excerpt    String?
+  imageUrl   String?
+  linkUrl    String?
+  status     ReportStatus  @default(OPEN)
+  action     ReportAction?
+  createdAt  DateTime      @default(now())
+  resolvedAt DateTime?
+
+  @@unique([reporterId, targetType, targetId])
+  @@index([status, createdAt])
+  @@index([targetType, targetId])
+  @@index([reportedId])
 }
 
 // Contadores temporales para frenar abusos. No guarda contenidos.

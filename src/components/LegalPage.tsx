@@ -28,6 +28,8 @@ export default function LegalPage({
         <p className="mt-6 border-t border-border pt-4 text-sm text-muted">
           <Link href="/privacidad">{t("privacyTitle")}</Link> ·{" "}
           <Link href="/terminos">{t("termsTitle")}</Link> ·{" "}
+          <Link href="/seguridad-infantil">{t("childShort")}</Link> ·{" "}
+          <Link href="/eliminar-cuenta">{t("deleteShort")}</Link> ·{" "}
           <Link href="/">{t("home")}</Link>
         </p>
       </article>

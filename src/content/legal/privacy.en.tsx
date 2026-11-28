@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { LEGAL } from "@/lib/legal";
 
 export default function PrivacyEn() {
@@ -59,6 +60,11 @@ export default function PrivacyEn() {
           <strong>Connections and notifications:</strong> who you follow, who
           follows you, which stories you have seen, which ones you like and your
           notifications.
+        </li>
+        <li>
+          <strong>Safety:</strong> who you block, the reports you send (with the
+          reason, your note and a copy of what was reported), which account wrote
+          each message left while signed in, and whether an account is suspended.
         </li>
         <li>
           <strong>Technical data:</strong> our providers record data such as IP
@@ -141,6 +147,12 @@ export default function PrivacyEn() {
           <strong>Special dates:</strong> only you.
         </li>
         <li>
+          <strong>Blocks and reports:</strong> only you can see who you blocked.
+          Reports are seen by whoever moderates Akashia; the reported person
+          isn’t told who sent them. We share them with the authorities when the
+          law requires it.
+        </li>
+        <li>
           <strong>Photos, audio and video:</strong> they are stored under
           hard-to-guess links. Anyone with the link can open the file.
         </li>
@@ -166,7 +178,9 @@ export default function PrivacyEn() {
         account and its content from your profile; capsules already delivered
         remain with those who received them. Our providers’ technical copies are
         deleted on their own schedules. We also make our own backup copies, which
-        we keep for about three months.
+        we keep for about three months. Handled reports are deleted after one
+        year unless the law requires keeping them. How to delete your account is
+        explained in <Link href="/eliminar-cuenta">Delete account</Link>.
       </p>
 
       <h2>8. Cookies</h2>

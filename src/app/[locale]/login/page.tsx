@@ -1,10 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link, localizedPath } from "@/i18n/navigation";
 import { redirect } from "next/navigation";
-import { AuthError } from "next-auth";
+import { AuthError, CredentialsSignin } from "next-auth";
 import { signIn } from "@/lib/auth";
 import AuthShell from "@/components/AuthShell";
 import GoogleSignIn from "@/components/GoogleSignIn";
+import { LEGAL } from "@/lib/legal";
 import {
   Callout,
   inputClass,
@@ -41,9 +42,13 @@ export default async function LoginPage({
       });
     } catch (err) {
       if (err instanceof AuthError) {
+        const reason =
+          err instanceof CredentialsSignin && err.code === "suspended"
+            ? "suspended"
+            : "1";
         redirect(
           localizedPath(
-            `/login?error=1&callbackUrl=${encodeURIComponent(dest)}`,
+            `/login?error=${reason}&callbackUrl=${encodeURIComponent(dest)}`,
             locale
           )
         );
@@ -70,7 +75,11 @@ export default async function LoginPage({
     >
       {error && (
         <Callout tone="danger" className="!py-3">
-          {error === "1" ? t("badCredentials") : t("googleFailed")}
+          {error === "suspended"
+            ? t("suspended", { contact: LEGAL.contact })
+            : error === "1"
+              ? t("badCredentials")
+              : t("googleFailed")}
         </Callout>
       )}
 

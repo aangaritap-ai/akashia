@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { visibleMessage } from "@/lib/visibility";
 
 /** A quién va dirigido un mensaje del feed: una mascota o una persona. */
 export function messageTarget(m: {
@@ -11,9 +12,9 @@ export function messageTarget(m: {
 }
 
 /** Mensajes públicos de la comunidad, del más reciente al más antiguo. */
-export function publicMessages(take: number) {
+export function publicMessages(take: number, viewerId: string | null) {
   return prisma.memorialMessage.findMany({
-    where: { isPublic: true },
+    where: { AND: [{ isPublic: true }, visibleMessage(viewerId)] },
     include: {
       owner: { select: { id: true, name: true, avatarUrl: true } },
       pet: { select: { id: true, name: true } },

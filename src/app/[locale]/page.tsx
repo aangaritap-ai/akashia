@@ -47,6 +47,7 @@ const safeguards = [
 export default function Home() {
   const t = useTranslations("landing");
   const common = useTranslations("common");
+  const legal = useTranslations("legal");
 
   return (
     <main className="flex-1 flex flex-col">
@@ -282,6 +283,12 @@ export default function Home() {
             </Link>
             <Link href="/terminos" className="hover:text-foreground">
               {common("terms")}
+            </Link>
+            <Link href="/seguridad-infantil" className="hover:text-foreground">
+              {legal("childShort")}
+            </Link>
+            <Link href="/eliminar-cuenta" className="hover:text-foreground">
+              {legal("deleteShort")}
             </Link>
             <LanguageSwitcher />
           </nav>

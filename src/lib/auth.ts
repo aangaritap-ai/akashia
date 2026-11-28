@@ -1,10 +1,15 @@
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { accountForGoogle } from "@/lib/google-account";
 import { callerLocale } from "@/lib/api-locale";
+
+/** Entró con la contraseña correcta, pero la cuenta está suspendida. */
+class SuspendedAccount extends CredentialsSignin {
+  code = "suspended";
+}
 
 // Anota el idioma de quien entra, solo si todavía no tiene uno. Un fallo aquí
 // nunca debe impedir el ingreso.
@@ -46,6 +51,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         const valid = await bcrypt.compare(password, user.passwordHash);
         if (!valid) return null;
+        // Solo se dice a quien demostró que la cuenta es suya.
+        if (user.suspendedAt) throw new SuspendedAccount();
 
         await prisma.user.update({
           where: { id: user.id },
@@ -67,6 +74,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         email: profile.email,
         name: profile.name,
       });
+      if (own?.suspendedAt) return "/login?error=suspended";
       return own !== null;
     },
     jwt: async ({ token, user, account }) => {
@@ -83,6 +91,15 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
       if (user?.id) {
         token.id = user.id;
         await rememberLocale(user.id);
+        return token;
+      }
+      // En cada uso de una sesión ya abierta.
+      if (typeof token.id === "string") {
+        const row = await prisma.user.findUnique({
+          where: { id: token.id },
+          select: { suspendedAt: true },
+        });
+        if (!row || row.suspendedAt) return null;
       }
       return token;
     },

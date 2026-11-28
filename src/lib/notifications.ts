@@ -2,6 +2,7 @@ import type { NotificationType, Prisma } from "@prisma/client";
 import { mutualsWith, type Mutuals, type Person } from "@/lib/connections";
 import { emojiFor } from "@/lib/posts";
 import { prisma } from "@/lib/prisma";
+import { visibleNotifications } from "@/lib/visibility";
 
 export type NotificationView = {
   id: string;
@@ -34,7 +35,7 @@ export async function listNotifications(
   db: Prisma.TransactionClient = prisma
 ): Promise<NotificationView[]> {
   const rows = await db.notification.findMany({
-    where: { userId },
+    where: visibleNotifications(userId),
     include: {
       actor: { select: { id: true, name: true, avatarUrl: true } },
       comment: { select: { text: true } },

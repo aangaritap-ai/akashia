@@ -27,6 +27,7 @@ const KINDS = {
   GUARDIAN_INVITE: { icon: IconShield, tone: "bg-accent" },
   POST_REACTION: { icon: IconHeart, tone: "bg-red-600" },
   POST_COMMENT: { icon: IconComment, tone: "bg-emerald-600" },
+  NEW_REPORT: { icon: IconShield, tone: "bg-red-600" },
 } as const;
 
 const menuItemClass =

@@ -63,8 +63,11 @@ export default function TermsEn() {
         <li>Sending unsolicited advertising or trying to breach the service.</li>
       </ul>
       <p>
-        We may remove content or suspend accounts that break these rules. To
-        report something, write to {LEGAL.contact}.
+        We may remove content or suspend accounts that break these rules. You
+        can report posts, comments, stories, profiles and pet pages in the app,
+        block other people, or write to {LEGAL.contact}. Our{" "}
+        <Link href="/seguridad-infantil">child safety standards</Link> also
+        apply.
       </p>
 
       <h2>6. Availability and liability</h2>

@@ -7,6 +7,7 @@ import {
   type CommentView,
   type ReactionKind,
 } from "@/lib/posts";
+import { visibleMessage, visibleUser } from "@/lib/visibility";
 
 type Db = Prisma.TransactionClient;
 
@@ -17,7 +18,8 @@ const personSelect = { id: true, name: true, avatarUrl: true } as const;
 
 /**
  * Única regla de visibilidad: una publicación privada solo la ve (y solo la
- * comenta o reacciona) el dueño de la página.
+ * comenta o reacciona) el dueño de la página, y nadie ve lo de las cuentas
+ * suspendidas o con un bloqueo de por medio.
  */
 export function findVisiblePost(
   messageId: string,
@@ -28,6 +30,7 @@ export function findVisiblePost(
     where: {
       id: messageId,
       OR: [{ isPublic: true }, ...(viewerId ? [{ ownerId: viewerId }] : [])],
+      AND: [visibleMessage(viewerId)],
     },
     select: { id: true, ownerId: true, petId: true },
   });
@@ -45,7 +48,11 @@ export async function withActivity<T extends { id: string }>(
   // Una consulta tras otra: dentro de una transacción no pueden ir a la vez.
   const reactions = await db.postReaction.groupBy({
     by: ["messageId", "type"],
-    where: { messageId: { in: ids }, type: { not: null } },
+    where: {
+      messageId: { in: ids },
+      type: { not: null },
+      user: visibleUser(viewerId),
+    },
     _count: { _all: true },
   });
   const mine = viewerId
@@ -60,7 +67,7 @@ export async function withActivity<T extends { id: string }>(
     : [];
   const comments = await db.postComment.groupBy({
     by: ["messageId"],
-    where: { messageId: { in: ids } },
+    where: { messageId: { in: ids }, user: visibleUser(viewerId) },
     _count: { _all: true },
   });
 
@@ -156,6 +163,7 @@ export async function addComment(
     createdAt: created.createdAt.toISOString(),
     author: created.user,
     canDelete: true,
+    canReport: false,
   };
 }
 
@@ -166,7 +174,7 @@ export async function listComments(
   db: Db = prisma
 ): Promise<CommentView[]> {
   const rows = await db.postComment.findMany({
-    where: { messageId: post.id },
+    where: { messageId: post.id, user: visibleUser(viewerId) },
     include: { user: { select: personSelect } },
     // Si hay demasiados, se muestran los más recientes.
     orderBy: { createdAt: "desc" },
@@ -178,6 +186,7 @@ export async function listComments(
     createdAt: c.createdAt.toISOString(),
     author: c.user,
     canDelete: viewerId === c.userId || viewerId === post.ownerId,
+    canReport: viewerId !== c.userId,
   }));
 }
 

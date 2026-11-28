@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import { visibleUser } from "@/lib/visibility";
 
 // "Seguir con aprobación", de un solo sentido. En la tabla Connection:
 //   requesterId = quien sigue (o pide seguir)
@@ -12,7 +13,11 @@ export const MAX_PENDING_SENT = 50;
 /** IDs de las personas a las que `userId` sigue (ya aprobado). */
 export async function getFollowingIds(userId: string): Promise<string[]> {
   const rows = await prisma.connection.findMany({
-    where: { requesterId: userId, status: "ACCEPTED" },
+    where: {
+      requesterId: userId,
+      status: "ACCEPTED",
+      addressee: visibleUser(userId),
+    },
     select: { addresseeId: true },
   });
   return rows.map((r) => r.addresseeId);
@@ -21,13 +26,15 @@ export async function getFollowingIds(userId: string): Promise<string[]> {
 /** ¿`followerId` sigue a `followedId`, con aprobación? */
 export async function isFollowing(
   followerId: string,
-  followedId: string
+  followedId: string,
+  db: Prisma.TransactionClient = prisma
 ): Promise<boolean> {
-  const row = await prisma.connection.findFirst({
+  const row = await db.connection.findFirst({
     where: {
       requesterId: followerId,
       addresseeId: followedId,
       status: "ACCEPTED",
+      addressee: visibleUser(followerId),
     },
     select: { id: true },
   });
@@ -44,7 +51,7 @@ export async function followersOf(
     where: {
       addresseeId: userId,
       status: "ACCEPTED",
-      requester: { isDeceased: false },
+      requester: { AND: [{ isDeceased: false }, visibleUser(userId)] },
     },
     select: {
       requester: { select: { id: true, name: true, avatarUrl: true } },
@@ -57,7 +64,11 @@ export async function followersOf(
 /** Solicitudes para seguirme que aún no he respondido. */
 export function pendingReceivedCount(userId: string) {
   return prisma.connection.count({
-    where: { addresseeId: userId, status: "PENDING" },
+    where: {
+      addresseeId: userId,
+      status: "PENDING",
+      requester: visibleUser(userId),
+    },
   });
 }
 
@@ -75,14 +86,16 @@ type Db = Prisma.TransactionClient;
 type Link = { requesterId: string; addresseeId: string };
 
 /** Para cada persona de `ids`, con quiénes tiene una relación aprobada (en
- * cualquier sentido). */
-async function circles(ids: string[], db: Db) {
+ * cualquier sentido), entre las que `viewer` puede ver. */
+async function circles(ids: string[], viewer: string, db: Db) {
   const map = new Map<string, Set<string>>(ids.map((id) => [id, new Set()]));
   if (ids.length === 0) return map;
   const rows: Link[] = await db.connection.findMany({
     where: {
       status: "ACCEPTED",
       OR: [{ requesterId: { in: ids } }, { addresseeId: { in: ids } }],
+      requester: visibleUser(viewer),
+      addressee: visibleUser(viewer),
     },
     select: { requesterId: true, addresseeId: true },
     take: MAX_ROWS,
@@ -131,7 +144,7 @@ export async function mutualsWith(
   db: Db = prisma
 ): Promise<Map<string, Mutuals>> {
   if (ids.length === 0) return new Map();
-  const map = await circles([me, ...ids], db);
+  const map = await circles([me, ...ids], me, db);
   const mine = map.get(me)!;
   const common = new Map(
     ids.map((id) => [
@@ -156,7 +169,11 @@ export async function followRequests(
   db: Db = prisma
 ): Promise<FollowRequest[]> {
   const rows = await db.connection.findMany({
-    where: { addresseeId: me, status: "PENDING" },
+    where: {
+      addresseeId: me,
+      status: "PENDING",
+      requester: visibleUser(me),
+    },
     include: { requester: { select: personSelect } },
     orderBy: { createdAt: "desc" },
     take,
@@ -194,7 +211,7 @@ export async function suggestions(
 
   // Candidato → conocidos míos con los que tiene relación.
   const found = new Map<string, string[]>();
-  for (const [friend, linked] of await circles(mine, db)) {
+  for (const [friend, linked] of await circles(mine, me, db)) {
     for (const candidate of linked) {
       if (skip.has(candidate)) continue;
       found.set(candidate, [...(found.get(candidate) ?? []), friend]);
@@ -206,7 +223,12 @@ export async function suggestions(
     .sort((a, b) => b[1].length - a[1].length)
     .slice(0, take * 2);
   const people = await db.user.findMany({
-    where: { id: { in: best.map(([id]) => id) }, isDeceased: false },
+    where: {
+      AND: [
+        { id: { in: best.map(([id]) => id) }, isDeceased: false },
+        visibleUser(me),
+      ],
+    },
     select: personSelect,
   });
   const byId = new Map(people.map((p) => [p.id, p]));
@@ -233,6 +255,7 @@ export async function newcomers(
       createdAt: { gte: new Date(Date.now() - NEWCOMER_DAYS * 86_400_000) },
       connectionsSent: { none: { addresseeId: me } },
       connectionsReceived: { none: { requesterId: me } },
+      AND: [visibleUser(me)],
     },
     select: personSelect,
     orderBy: { createdAt: "desc" },

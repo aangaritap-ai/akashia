@@ -6,6 +6,7 @@ import MessageCard from "@/components/MessageCard";
 import PostComposer from "@/components/PostComposer";
 import ProfileHeader from "@/components/ProfileHeader";
 import { withActivity } from "@/lib/posts-db";
+import { visibleMessage } from "@/lib/visibility";
 import { profileDetails, profileSelect } from "@/lib/profile";
 import { Link } from "@/i18n/navigation";
 
@@ -19,7 +20,7 @@ export default async function MemorialSettingsPage() {
       select: { name: true, avatarUrl: true, ...profileSelect },
     }),
     prisma.memorialMessage.findMany({
-      where: { ownerId: userId, petId: null },
+      where: { AND: [{ ownerId: userId, petId: null }, visibleMessage(userId)] },
       orderBy: { createdAt: "desc" },
     }),
   ]);
@@ -75,7 +76,7 @@ export default async function MemorialSettingsPage() {
               showPrivacy
               index={i}
               canDelete
-              signedIn
+              viewerId={userId}
             />
           ))
         )}

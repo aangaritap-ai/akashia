@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { apiText } from "@/lib/api-locale";
+import { visibleUser } from "@/lib/visibility";
 
 export async function GET(req: Request) {
   const session = await auth();
@@ -28,6 +29,7 @@ export async function GET(req: Request) {
         { name: { contains: q, mode: "insensitive" } },
         { email: { contains: q, mode: "insensitive" } },
       ],
+      AND: [visibleUser(session.user.id)],
     },
     select: { id: true, name: true, email: true },
     take: 6,

@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link, localizedPath } from "@/i18n/navigation";
 import { auth, signOut } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { visibleNotifications } from "@/lib/visibility";
 import DashboardNav from "@/components/DashboardNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NavHistoryButtons from "@/components/NavHistoryButtons";
@@ -16,7 +17,7 @@ export default async function AppHeader() {
   const data = session?.user
     ? await Promise.all([
         prisma.notification.count({
-          where: { userId: session.user.id, read: false },
+          where: { AND: [visibleNotifications(session.user.id), { read: false }] },
         }),
         prisma.user.findUnique({
           where: { id: session.user.id },

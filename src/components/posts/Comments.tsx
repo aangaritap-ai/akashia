@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
 import { useAccountGate } from "@/components/posts/useAccountGate";
+import ReportButton from "@/components/safety/ReportButton";
 import { inputClass, primaryButtonClass } from "@/components/ui";
 import { timeAgo } from "@/lib/format";
 import { MAX_COMMENT, type CommentView } from "@/lib/posts";
@@ -128,6 +129,22 @@ export default function Comments({
                 </div>
                 <div className="mt-1 flex flex-wrap items-center gap-x-3 px-3 text-xs text-muted">
                   <span>{timeAgo(c.createdAt, locale, time("justNow"))}</span>
+                  {c.canReport && (
+                    <ReportButton
+                      type="COMMENT"
+                      id={c.id}
+                      signedIn={signedIn}
+                      canBlock
+                      label={t("reportLabel", { name: c.author.name })}
+                      onBlocked={() =>
+                        show(
+                          (comments ?? []).filter(
+                            (other) => other.author.id !== c.author.id
+                          )
+                        )
+                      }
+                    />
+                  )}
                   {c.canDelete &&
                     (confirming === c.id ? (
                       <>

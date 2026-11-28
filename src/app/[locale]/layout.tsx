@@ -6,6 +6,7 @@ import { Outfit, Public_Sans } from "next/font/google";
 import "../globals.css";
 import AppHeader from "@/components/AppHeader";
 import InstallCapture from "@/components/install/InstallCapture";
+import OfflineSupport from "@/components/OfflineSupport";
 import { routing } from "@/i18n/routing";
 
 // Fuente del logo, los títulos y los nombres (clase font-display).
@@ -60,6 +61,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <NextIntlClientProvider>
           <InstallCapture />
+          <OfflineSupport />
           <AppHeader />
           {children}
         </NextIntlClientProvider>

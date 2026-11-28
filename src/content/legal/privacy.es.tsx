@@ -1,3 +1,4 @@
+import { Link } from "@/i18n/navigation";
 import { LEGAL } from "@/lib/legal";
 
 export default function PrivacyEs() {
@@ -50,6 +51,12 @@ export default function PrivacyEs() {
         <li>
           <strong>Relaciones y avisos:</strong> a quién sigues, quién te sigue,
           qué historias has visto, cuáles marcas con “me gusta” y tus notificaciones.
+        </li>
+        <li>
+          <strong>Seguridad:</strong> a quién bloqueas, los reportes que envías
+          (con el motivo, tu comentario y una copia de lo reportado), qué cuenta
+          escribió cada mensaje dejado con sesión y si una cuenta está
+          suspendida.
         </li>
         <li>
           <strong>Datos técnicos:</strong> nuestros proveedores registran datos
@@ -137,6 +144,12 @@ export default function PrivacyEs() {
           <strong>Fechas especiales:</strong> solo tú.
         </li>
         <li>
+          <strong>Bloqueos y reportes:</strong> solo tú ves a quién bloqueaste.
+          Los reportes los ve quien modera Akashia; a la persona reportada no se
+          le dice quién fue. Los compartimos con las autoridades si la ley lo
+          exige.
+        </li>
+        <li>
           <strong>Fotos, audios y videos:</strong> se guardan con enlaces
           difíciles de adivinar. Quien tenga el enlace puede abrir el archivo.
         </li>
@@ -163,7 +176,10 @@ export default function PrivacyEs() {
         sus contenidos desde tu perfil; las cápsulas ya entregadas siguen en
         poder de quien las recibió. Las copias técnicas de los proveedores se
         eliminan según sus propios plazos. Hacemos además copias de seguridad
-        propias que conservamos alrededor de tres meses.
+        propias que conservamos alrededor de tres meses. Los reportes ya
+        atendidos se borran al año, salvo que la ley exija conservarlos. Cómo
+        borrar tu cuenta está en{" "}
+        <Link href="/eliminar-cuenta">Eliminar cuenta</Link>.
       </p>
 
       <h2>8. Cookies</h2>

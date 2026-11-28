@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { allow, clientKey } from "@/lib/rate-limit";
 import { apiText } from "@/lib/api-locale";
+import { visibleUser } from "@/lib/visibility";
 
 const schema = z.object({
   authorName: z.string().min(1).max(80),
@@ -48,7 +49,9 @@ export async function POST(
     );
   }
 
-  const owner = await prisma.user.findUnique({ where: { id: userId } });
+  const owner = await prisma.user.findFirst({
+    where: { AND: [{ id: userId }, visibleUser(viewerId)] },
+  });
   if (!owner) {
     return NextResponse.json({ error: await apiText("notFound") }, { status: 404 });
   }
@@ -77,6 +80,7 @@ export async function POST(
       ownerId: userId,
       petId,
       byOwner,
+      authorId: viewerId,
       authorName: byOwner ? owner.name : parsed.data.authorName,
       message: parsed.data.message,
       imageUrl: parsed.data.imageUrl ?? null,

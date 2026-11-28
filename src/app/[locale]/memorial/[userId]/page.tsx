@@ -12,6 +12,10 @@ import MemorialMessageForm from "@/components/MemorialMessageForm";
 import MessageCard from "@/components/MessageCard";
 import PostComposer from "@/components/PostComposer";
 import ProfileHeader from "@/components/ProfileHeader";
+import { BlockButton, UnblockButton } from "@/components/safety/BlockButtons";
+import ReportButton from "@/components/safety/ReportButton";
+import { hasBlocked } from "@/lib/blocks";
+import { visibleMessage, visibleUser } from "@/lib/visibility";
 import { profileDetails, profileSelect } from "@/lib/profile";
 
 // Al compartir el enlace sale la foto y el nombre de la persona. Las páginas
@@ -20,8 +24,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/memorial/[userId]">): Promise<Metadata> {
   const { userId } = await params;
-  const person = await prisma.user.findUnique({
-    where: { id: userId },
+  const person = await prisma.user.findFirst({
+    where: { id: userId, suspendedAt: null },
     select: {
       name: true,
       motto: true,
@@ -64,15 +68,41 @@ export default async function MemorialPage({
   const viewerId = session?.user?.id ?? null;
   const isOwner = viewerId === userId;
 
-  const owner = await prisma.user.findUnique({
-    where: { id: userId },
+  // Si la bloqueé, se explica y se puede deshacer.
+  if (viewerId && !isOwner && (await hasBlocked(viewerId, userId))) {
+    const blocked = await prisma.user.findFirst({
+      where: { id: userId, suspendedAt: null },
+      select: { name: true },
+    });
+    if (!blocked) notFound();
+    const safety = await getTranslations("safety");
+    return (
+      <main className="flex-1 flex justify-center px-4 sm:px-6 py-16">
+        <div className="flex h-fit w-full max-w-md flex-col items-center gap-3 rounded-2xl border border-border bg-surface px-6 py-10 text-center">
+          <h1 className="font-display text-2xl text-foreground">
+            {safety("youBlocked", { name: blocked.name })}
+          </h1>
+          <p className="text-sm text-muted">{safety("youBlockedHint")}</p>
+          <UnblockButton userId={userId} />
+        </div>
+      </main>
+    );
+  }
+
+  const owner = await prisma.user.findFirst({
+    where: { AND: [{ id: userId }, visibleUser(viewerId)] },
     select: {
       id: true,
       name: true,
       avatarUrl: true,
       ...profileSelect,
       memorialMessages: {
-        where: { petId: null, ...(isOwner ? {} : { isPublic: true }) },
+        where: {
+          AND: [
+            { petId: null, ...(isOwner ? {} : { isPublic: true }) },
+            visibleMessage(viewerId),
+          ],
+        },
         orderBy: { createdAt: "desc" },
       },
       pets: {
@@ -110,13 +140,25 @@ export default async function MemorialPage({
           count={owner.memorialMessages.length}
         />
 
-        {follow && (
-          <div className="flex justify-end -mt-4">
-            <FollowButton
-              userId={owner.id}
-              initialState={follow.state}
-              initialConnectionId={follow.connectionId}
-            />
+        {!isOwner && (
+          <div className="flex flex-col items-end gap-3 -mt-4">
+            {follow && (
+              <FollowButton
+                userId={owner.id}
+                initialState={follow.state}
+                initialConnectionId={follow.connectionId}
+              />
+            )}
+            <div className="flex flex-wrap items-start justify-end gap-x-4 gap-y-2">
+              <ReportButton
+                type="USER"
+                id={owner.id}
+                signedIn={Boolean(viewerId)}
+                canBlock
+                showIcon
+              />
+              {viewerId && <BlockButton userId={owner.id} name={owner.name} />}
+            </div>
           </div>
         )}
 
@@ -173,7 +215,7 @@ export default async function MemorialPage({
                 author={owner}
                 index={i}
                 canDelete={isOwner}
-                signedIn={Boolean(viewerId)}
+                viewerId={viewerId}
               />
             ))
           )}

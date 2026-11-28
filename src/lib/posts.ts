@@ -27,6 +27,8 @@ export type CommentView = {
   author: { id: string; name: string; avatarUrl: string | null };
   /** Lo escribió quien mira, o es el dueño de la publicación. */
   canDelete: boolean;
+  /** Los propios no se reportan. */
+  canReport: boolean;
 };
 
 export function emptySummary(): ReactionSummary {

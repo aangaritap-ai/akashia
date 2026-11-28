@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { MAX_PENDING_SENT } from "@/lib/connections";
 import { notifyFollowRequest } from "@/lib/notifications";
 import { apiText } from "@/lib/api-locale";
+import { visibleUser } from "@/lib/visibility";
 
 const schema = z.object({ userId: z.string().min(1) });
 
@@ -30,7 +31,10 @@ export async function POST(req: Request) {
   }
 
   const [target, meUser, existing] = await Promise.all([
-    prisma.user.findUnique({ where: { id: targetId }, select: { id: true } }),
+    prisma.user.findFirst({
+      where: { AND: [{ id: targetId }, visibleUser(me)] },
+      select: { id: true },
+    }),
     prisma.user.findUniqueOrThrow({
       where: { id: me },
       select: { name: true },

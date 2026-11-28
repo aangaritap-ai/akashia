@@ -5,7 +5,12 @@ import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
-import { IconChevronLeft, IconChevronRight } from "@/components/icons";
+import ReportDialog from "@/components/safety/ReportDialog";
+import {
+  IconChevronLeft,
+  IconChevronRight,
+  IconFlag,
+} from "@/components/icons";
 import { timeAgo } from "@/lib/format";
 import type { StoryGroup } from "@/lib/stories";
 
@@ -88,13 +93,15 @@ export default function StoryViewer({
   // Videos que no cargaron: se muestran como foto, con su portada.
   const [broken, setBroken] = useState<string[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [reporting, setReporting] = useState(false);
+  const safety = useTranslations("safety");
 
   const group = groups[gi];
   const story = group.stories[si];
   const videoUrl = broken.includes(story.id) ? null : story.videoUrl;
   const playKey = `${story.id}-${restart}`;
   const showingLikes = likesFor === story.id;
-  const paused = confirmingDelete || deleting || showingLikes;
+  const paused = confirmingDelete || deleting || showingLikes || reporting;
   const liked = likedNow[story.id] ?? story.liked;
   const isFirst = gi === 0 && si === 0;
 
@@ -148,6 +155,8 @@ export default function StoryViewer({
 
   const onTimeout = useEffectEvent(() => next());
   const onKey = useEffectEvent((e: KeyboardEvent) => {
+    // La ventana de reporte atiende sus propias teclas.
+    if (reporting) return;
     if (e.key === "Escape") close();
     else if (e.key === "ArrowRight") next();
     else if (e.key === "ArrowLeft") prev();
@@ -359,6 +368,17 @@ export default function StoryViewer({
               </button>
             )}
 
+            {!group.isMine && (
+              <button
+                type="button"
+                onClick={() => setReporting(true)}
+                aria-label={safety("titleSTORY")}
+                className="w-9 h-9 flex items-center justify-center rounded-full text-white hover:bg-white/15"
+              >
+                <IconFlag className="w-5 h-5" />
+              </button>
+            )}
+
             <button
               ref={closeRef}
               type="button"
@@ -437,6 +457,17 @@ export default function StoryViewer({
           </div>
         )}
       </div>
+      {reporting && (
+        <ReportDialog
+          type="STORY"
+          id={story.id}
+          canBlock
+          onClose={(blocked) => {
+            setReporting(false);
+            if (blocked) close();
+          }}
+        />
+      )}
     </div>,
     document.body
   );

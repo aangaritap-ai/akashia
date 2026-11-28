@@ -14,7 +14,7 @@ export default async function MemorialFeedPage() {
   const session = await auth();
   if (session?.user?.id) redirect("/inicio");
 
-  const messages = await withActivity(await publicMessages(100), null);
+  const messages = await withActivity(await publicMessages(100, null), null);
   const t = await getTranslations("feedPage");
 
   return (
@@ -45,7 +45,7 @@ export default async function MemorialFeedPage() {
                 author={m.owner}
                 target={messageTarget(m)}
                 index={i}
-                signedIn={false}
+                viewerId={null}
               />
             ))
           )}
