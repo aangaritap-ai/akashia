@@ -32,7 +32,7 @@ export default async function AppHeader() {
 
   if (!data || !me) {
     return (
-      <header className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-border px-3 sm:px-6 py-2.5 flex items-center gap-3">
+      <header className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-border px-3 sm:px-6 py-2.5 flex items-center gap-2 sm:gap-3">
         <NavHistoryButtons />
         <Link href="/" className="text-foreground shrink-0">
           <Logo markClassName="w-7 h-7" />
@@ -45,13 +45,13 @@ export default async function AppHeader() {
           </span>
           <Link
             href="/login"
-            className="px-3 py-1.5 rounded-lg text-muted hover:text-foreground hover:bg-black/[0.04]"
+            className="px-2 sm:px-3 py-1.5 rounded-lg whitespace-nowrap text-muted hover:text-foreground hover:bg-black/[0.04]"
           >
             {common("signIn")}
           </Link>
           <Link
             href="/signup"
-            className="px-3 py-1.5 rounded-lg bg-accent text-background font-semibold hover:brightness-110"
+            className="px-2.5 sm:px-3 py-1.5 rounded-lg whitespace-nowrap bg-accent text-background font-semibold hover:brightness-110"
           >
             {common("createAccount")}
           </Link>

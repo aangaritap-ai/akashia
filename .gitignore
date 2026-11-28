@@ -46,3 +46,9 @@ recovery-codes.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Android: llaves y paquetes (viven fuera del proyecto)
+*.keystore
+*.jks
+*.aab
+*.apk
