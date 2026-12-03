@@ -61,7 +61,6 @@
     "title": "Deja tu huella en quienes amas",
     "intro": "Escribe mensajes para las personas que más quieres — y recibe los suyos. Se entregan en el momento exacto en que más los necesiten, incluso cuando ya no estés.",
     "createMine": "Crear mi cuenta",
-    "seeFeed": "Ver el feed de recuerdos",
     "sealed": "Sellada",
     "example": "Ejemplo",
     "exampleTitle": "Para mi hija Valentina",
@@ -100,8 +99,8 @@
     "safeguard4": "Tus mensajes se guardan de forma privada hasta que llegue el momento.",
     "startTitle": "Empieza hoy, a tu ritmo",
     "startBody": "Crear tu cuenta es gratis. Escribe el primer mensaje, invita a tus guardianes y deja todo en calma.",
-    "footerFeed": "Feed",
-    "footerNote": "2026 · hecho con cariño para quienes amamos"
+    "footerNote": "2026 · hecho con cariño para quienes amamos",
+    "haveAccount": "Ya tengo cuenta"
   },
   "auth": {
     "loginTitle": "Bienvenido de nuevo",
@@ -211,7 +210,9 @@
     "uploadingVideo": "Subiendo video {percent}%",
     "mute": "Silenciar",
     "unmute": "Activar sonido",
-    "video": "Video"
+    "video": "Video",
+    "pause": "Pausar",
+    "resume": "Reanudar"
   },
   "uploads": {
     "tooBig": "La imagen no puede pesar más de 4 MB."
@@ -225,8 +226,6 @@
     "thanks": "Gracias por dejar tu mensaje.",
     "yourName": "Tu nombre",
     "placeholder": "Comparte un recuerdo, una foto en palabras, o simplemente gracias",
-    "wantPhoto": "¿Quieres adjuntar una foto?",
-    "logInLink": "Inicia sesión",
     "photoOptional": "Foto (opcional)",
     "preview": "Vista previa",
     "removePhoto": "Quitar foto",
@@ -247,17 +246,12 @@
     "reactionButton": "{name}. Reacciones: {count}",
     "chooseReaction": "Elige una reacción",
     "reactionFailed": "No se pudo guardar la reacción",
-    "reportLabel": "Reportar la publicación de {name}"
+    "reportLabel": "Reportar la publicación de {name}",
+    "thanks_reaction": "Gracias"
   },
   "profileHeader": {
     "birthday": "Cumple el {date}",
     "count": "{count, plural, one {mensaje} other {mensajes}}"
-  },
-  "feedPage": {
-    "eyebrow": "Comunidad",
-    "title": "Feed de recuerdos",
-    "intro": "Mensajes públicos que la comunidad de Akashia ha dejado — para celebrar una fecha especial o para recordar a alguien.",
-    "empty": "Todavía no hay mensajes públicos. Sé el primero en dejar uno en la página de alguien."
   },
   "personPage": {
     "shareDescription": "Deja un mensaje o un recuerdo para {name}.",
@@ -329,7 +323,7 @@
   },
   "petsPage": {
     "title": "Huellitas",
-    "subtitle": "Una página para cada mascota: su álbum en vida y su memorial cuando parta. Quien tenga el enlace puede verla y dejar un mensaje.",
+    "subtitle": "Una página para cada mascota: su álbum en vida y su memorial cuando parta. Quien tenga cuenta y el enlace puede verla y dejar un mensaje.",
     "viewPage": "Ver página",
     "editSubtitle": "Edita sus datos y su historia.",
     "shareLink": "Enlace para compartir",
@@ -438,7 +432,8 @@
     "textGUARDIAN_INVITE": "<b>{name}</b> te designó como guardián en Akashia.",
     "textPOST_REACTION": "<b>{name}</b> reaccionó a tu publicación {emoji}",
     "textPOST_COMMENT": "<b>{name}</b> comentó tu publicación.",
-    "textNEW_REPORT": "<b>{name}</b> envió un reporte{emoji}."
+    "textNEW_REPORT": "<b>{name}</b> envió un reporte{emoji}.",
+    "textCOMMENT_REACTION": "<b>{name}</b> reaccionó a tu comentario {emoji}"
   },
   "capsules": {
     "typeTEXT": "Texto",
@@ -558,7 +553,6 @@
     "fileStorageOff": "El almacenamiento de archivos no está configurado todavía.",
     "imagesOnly": "Solo se permiten imágenes",
     "noFile": "No se envió archivo",
-    "loginForPhoto": "Inicia sesión para adjuntar una foto",
     "missingDate": "Falta la fecha de entrega",
     "missingToken": "Falta el token",
     "missingMedia": "Falta el archivo de audio/video",
@@ -677,7 +671,8 @@
     "guardianClosedBody": "{name} ya no puede ser tu guardián. Invita a otra persona.",
     "adoption": "Adopción de {name}",
     "reportTitle": "Reporte nuevo",
-    "reportBody": "Hay algo por revisar en Moderación."
+    "reportBody": "Hay algo por revisar en Moderación.",
+    "pushTest": "Así te llegarán los avisos de Akashia."
   },
   "mail": {
     "language": "Idioma del correo",
@@ -813,7 +808,7 @@
     "close": "Cerrar",
     "block": "Bloquear",
     "blockName": "¿Bloquear a {name}?",
-    "blockExplain": "Dejarán de seguirse y no podrán verse, comentarse ni dejarse mensajes con sus cuentas. No se le avisa. Las páginas públicas siguen visibles para quien entre sin cuenta.",
+    "blockExplain": "Dejarán de seguirse y no podrán verse, comentarse ni dejarse mensajes. No se le avisa.",
     "yesBlock": "Sí, bloquear",
     "unblock": "Desbloquear",
     "youBlocked": "Bloqueaste a {name}",
@@ -866,5 +861,27 @@
     "doneREMOVED": "Retirado",
     "doneSUSPENDED": "Cuenta suspendida",
     "doneDISMISSED": "Descartado"
+  },
+  "join": {
+    "person": "Crea tu cuenta para ver la página de {name} y dejarle un mensaje.",
+    "pet": "Crea tu cuenta para ver la página de {name} y dejar un recuerdo.",
+    "create": "Crear mi cuenta",
+    "haveAccount": "Ya tengo cuenta",
+    "free": "Es gratis y para mayores de 18 años."
+  },
+  "push": {
+    "title": "Avisos en este aparato",
+    "body": "Que suene cuando alguien reaccione, comente o quiera seguirte.",
+    "enable": "Activar avisos",
+    "enabling": "Activando...",
+    "on": "Activados. Te llegarán aunque Akashia esté cerrada.",
+    "blocked": "Están bloqueados. Actívalos en los ajustes de tu celular o navegador, en los permisos de Akashia.",
+    "installFirst": "En iPhone, primero instala Akashia en la pantalla de inicio y ábrela desde allí.",
+    "test": "Enviarme una prueba",
+    "testSent": "Enviada. Debe aparecer en unos segundos.",
+    "testFailed": "No se pudo enviar. Desactívalos y vuelve a activarlos.",
+    "disable": "Desactivar en este aparato",
+    "failed": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo.",
+    "dismiss": "Cerrar la invitación"
   }
 }

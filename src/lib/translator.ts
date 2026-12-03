@@ -14,7 +14,7 @@ export function toLocale(value: string | null | undefined): AppLocale {
 
 /** Los textos de una sección en un idioma. */
 export function textsFor<
-  Namespace extends "email" | "saved" | "dates",
+  Namespace extends "email" | "saved" | "dates" | "notifications",
 >(locale: AppLocale, namespace: Namespace) {
   return createTranslator({ locale, messages: MESSAGES[locale], namespace });
 }

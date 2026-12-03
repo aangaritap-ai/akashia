@@ -1,5 +1,6 @@
-// Solo muestra una pantalla propia cuando no hay conexión. No guarda páginas ni
-// datos de nadie: lo único almacenado es esa pantalla.
+// Muestra una pantalla propia cuando no hay conexión y los avisos que llegan al
+// aparato. No guarda páginas ni datos de nadie: lo único almacenado es esa
+// pantalla.
 const CACHE = "akashia-sin-conexion-v1";
 const OFFLINE = "/offline.html";
 
@@ -33,5 +34,52 @@ self.addEventListener("fetch", (event) => {
       const page = await caches.match(OFFLINE);
       return page || Response.error();
     })
+  );
+});
+
+// Un aviso enviado por el servidor (src/lib/push.ts).
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {};
+  }
+  event.waitUntil(
+    self.registration.showNotification(data.title || "Akashia", {
+      body: data.body || "",
+      icon: "/icons/192",
+      badge: "/icons/badge",
+      tag: data.tag,
+      vibrate: [200, 100, 200],
+      data: { url: data.url || "/inicio" },
+    })
+  );
+});
+
+// Al tocarlo se abre lo que lo causó.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL(
+    event.notification.data?.url || "/inicio",
+    self.location.origin
+  );
+  // Nunca se abre otro sitio.
+  if (target.origin !== self.location.origin) return;
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then(async (windows) => {
+        const open = windows[0];
+        if (open) {
+          try {
+            await open.focus();
+            return await open.navigate(target.href);
+          } catch {
+            // La ventana no se puede reutilizar: se abre otra.
+          }
+        }
+        return self.clients.openWindow(target.href);
+      })
   );
 });

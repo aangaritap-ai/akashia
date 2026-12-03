@@ -8,6 +8,8 @@ import { prisma } from "@/lib/prisma";
 import { followBetween } from "@/lib/connections";
 import { withActivity } from "@/lib/posts-db";
 import FollowButton from "@/components/FollowButton";
+import JoinGate from "@/components/JoinGate";
+import { requireContact } from "@/lib/require-contact";
 import MemorialMessageForm from "@/components/MemorialMessageForm";
 import MessageCard from "@/components/MessageCard";
 import PostComposer from "@/components/PostComposer";
@@ -18,30 +20,21 @@ import { hasBlocked } from "@/lib/blocks";
 import { visibleMessage, visibleUser } from "@/lib/visibility";
 import { profileDetails, profileSelect } from "@/lib/profile";
 
-// Al compartir el enlace sale la foto y el nombre de la persona. Las páginas
-// personales no se ofrecen a los buscadores.
+// Al compartir el enlace salen solo la foto y el nombre de la persona. Las
+// páginas personales no se ofrecen a los buscadores.
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/memorial/[userId]">): Promise<Metadata> {
   const { userId } = await params;
   const person = await prisma.user.findFirst({
     where: { id: userId, suspendedAt: null },
-    select: {
-      name: true,
-      motto: true,
-      bio: true,
-      avatarUrl: true,
-      coverUrl: true,
-    },
+    select: { name: true, avatarUrl: true },
   });
   if (!person) return { robots: { index: false, follow: false } };
   const title = `${person.name} — Akashia`;
-  const description =
-    person.motto ||
-    person.bio?.slice(0, 160) ||
-    (await getTranslations("personPage"))("shareDescription", {
-      name: person.name,
-    });
+  const description = (await getTranslations("personPage"))("shareDescription", {
+    name: person.name,
+  });
   return {
     title,
     description,
@@ -49,11 +42,7 @@ export async function generateMetadata({
     openGraph: {
       title,
       description,
-      images: [
-        person.avatarUrl ||
-          person.coverUrl ||
-          `/${await getLocale()}/opengraph-image`,
-      ],
+      images: [person.avatarUrl || `/${await getLocale()}/opengraph-image`],
     },
   };
 }
@@ -63,13 +52,29 @@ export default async function MemorialPage({
 }: PageProps<"/[locale]/memorial/[userId]">) {
   const { userId } = await params;
 
-  // La página es pública, pero los mensajes privados solo los ve su dueño.
+  // El contenido es solo para quien tiene cuenta.
   const session = await auth();
   const viewerId = session?.user?.id ?? null;
+  if (!viewerId) {
+    const person = await prisma.user.findFirst({
+      where: { id: userId, suspendedAt: null },
+      select: { name: true, avatarUrl: true },
+    });
+    if (!person) notFound();
+    return (
+      <JoinGate
+        kind="person"
+        name={person.name}
+        photoUrl={person.avatarUrl}
+        path={`/memorial/${userId}`}
+      />
+    );
+  }
+  await requireContact(viewerId, `/memorial/${userId}`);
   const isOwner = viewerId === userId;
 
   // Si la bloqueé, se explica y se puede deshacer.
-  if (viewerId && !isOwner && (await hasBlocked(viewerId, userId))) {
+  if (!isOwner && (await hasBlocked(viewerId, userId))) {
     const blocked = await prisma.user.findFirst({
       where: { id: userId, suspendedAt: null },
       select: { name: true },
@@ -196,7 +201,7 @@ export default async function MemorialPage({
         ) : (
           <MemorialMessageForm
             userId={owner.id}
-            canAttachPhoto={Boolean(viewerId)}
+            myName={session!.user!.name ?? ""}
             ownerName={owner.name}
             isOwner={false}
           />

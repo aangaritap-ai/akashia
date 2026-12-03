@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { apiText } from "@/lib/api-locale";
+import { pushSoon } from "@/lib/push-soon";
 import { readyAccount } from "@/lib/account-ready";
 import { findVisiblePost, setReaction } from "@/lib/posts-db";
 import { REACTIONS } from "@/lib/posts";
@@ -46,5 +47,6 @@ export async function POST(
     userName: me.name,
     type: parsed.data.type,
   });
+  pushSoon();
   return NextResponse.json({ ok: true, reactions });
 }

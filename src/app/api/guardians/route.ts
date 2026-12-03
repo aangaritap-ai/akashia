@@ -6,6 +6,7 @@ import { sendEmail, EmailSendError } from "@/lib/email";
 import { guardianInviteEmail } from "@/lib/email-templates";
 import { notifyGuardianInvite } from "@/lib/notifications";
 import { apiText } from "@/lib/api-locale";
+import { pushSoon } from "@/lib/push-soon";
 import { localeForEmail } from "@/lib/user-locale";
 import { routing } from "@/i18n/routing";
 
@@ -68,5 +69,6 @@ export async function POST(req: Request) {
     }
   }
 
+  pushSoon();
   return NextResponse.json({ ok: true, guardian, emailError, notified });
 }

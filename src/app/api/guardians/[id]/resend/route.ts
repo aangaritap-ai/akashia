@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { sendEmail, EmailSendError } from "@/lib/email";
 import { guardianInviteEmail } from "@/lib/email-templates";
 import { notifyGuardianInvite } from "@/lib/notifications";
+import { pushSoon } from "@/lib/push-soon";
 import { apiText } from "@/lib/api-locale";
 import { localeForEmail } from "@/lib/user-locale";
 
@@ -31,6 +32,7 @@ export async function POST(
     ownerId: guardian.ownerId,
     ownerName: guardian.owner.name,
   });
+  pushSoon();
 
   try {
     await sendEmail({

@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { canViewStory, setStoryLike } from "@/lib/stories";
 import { apiText } from "@/lib/api-locale";
+import { pushSoon } from "@/lib/push-soon";
 
 const schema = z.object({ liked: z.boolean() });
 
@@ -57,5 +58,6 @@ export async function POST(
       ),
     { timeout: 20_000, maxWait: 10_000 }
   );
+  pushSoon();
   return NextResponse.json({ ok: true, liked: parsed.data.liked });
 }

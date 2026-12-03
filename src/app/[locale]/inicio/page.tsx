@@ -16,6 +16,7 @@ import { visibleNotifications } from "@/lib/visibility";
 import { requireContact } from "@/lib/require-contact";
 import FollowRequests from "@/components/inicio/FollowRequests";
 import InstallCard from "@/components/install/InstallCard";
+import NotificationsCard from "@/components/push/NotificationsCard";
 import ShortcutsSidebar from "@/components/inicio/ShortcutsSidebar";
 import UpcomingEvents from "@/components/inicio/UpcomingEvents";
 import MessageCard from "@/components/MessageCard";
@@ -90,6 +91,7 @@ export default async function HomePage() {
         </aside>
 
         <div className="min-w-0 flex flex-col gap-4 lg:col-start-2 lg:row-start-1">
+          <NotificationsCard dismissible />
           <InstallCard dismissible />
           <div className="rounded-2xl border border-border bg-surface px-4 py-4 shadow-sm">
             <StoriesBar groups={storyGroups} me={me} />

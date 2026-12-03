@@ -33,7 +33,7 @@ para que la app se abra a pantalla completa, sin barra de dirección.
 
 Después de que yo publique la huella:
 
-1. Pasa al celular el archivo `Documentos\Akashia-android\salida\akashia-1.0.0.apk`
+1. Pasa al celular el archivo `Documentos\Akashia-android\salida\akashia-1.1.0.apk`
    (por cable o por tu Drive).
 2. Ábrelo y acepta instalar de esa fuente.
 3. Prueba entrar, publicar, subir una foto, grabar un video y abrirla sin internet.
@@ -80,7 +80,7 @@ Textos e imágenes de las secciones 2, 3 y 4.
 ### B5. Prueba cerrada
 
 1. *Pruebas* → *Prueba cerrada* → crea una versión.
-2. Sube `Documentos\Akashia-android\salida\akashia-1.0.0.aab`.
+2. Sube `Documentos\Akashia-android\salida\akashia-1.1.0.aab`.
 3. Acepta **Firma de apps de Play** (Google guarda la llave final; la tuya
    sirve para subir versiones).
 4. Agrega la lista de correos de tus probadores y los países.

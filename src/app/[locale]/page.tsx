@@ -89,10 +89,10 @@ export default function Home() {
               {t("createMine")}
             </Link>
             <Link
-              href="/memorial"
+              href="/login"
               className="rounded-xl border border-border bg-surface/60 px-7 py-3.5 text-sm font-semibold hover:bg-surface hover:border-gold/60"
             >
-              {t("seeFeed")}
+              {t("haveAccount")}
             </Link>
             <InstallButton className="rounded-xl border border-gold/60 bg-surface/60 px-7 py-3.5 text-sm font-semibold text-accent hover:bg-surface hover:border-gold" />
           </div>
@@ -269,9 +269,6 @@ export default function Home() {
         <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
           <Logo markClassName="w-6 h-6" className="text-foreground" />
           <nav className="flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
-            <Link href="/memorial" className="hover:text-foreground">
-              {t("footerFeed")}
-            </Link>
             <Link href="/login" className="hover:text-foreground">
               {common("signIn")}
             </Link>

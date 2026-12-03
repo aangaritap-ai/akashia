@@ -17,8 +17,8 @@ const root = path.join(os.homedir(), "Documents", "Akashia-android");
 const require = createRequire(path.join(root, "empaquetador", "package.json"));
 const { TwaManifest, TwaGenerator, ConsoleLog } = require("@bubblewrap/core");
 
-const VERSION_CODE = 1;
-const VERSION_NAME = "1.0.0";
+const VERSION_CODE = 2;
+const VERSION_NAME = "1.1.0";
 
 const target = path.join(root, "proyecto");
 
@@ -43,8 +43,9 @@ const manifest = new TwaManifest({
   webManifestUrl: "https://akashia.app/manifest.webmanifest",
   fullScopeUrl: "https://akashia.app/",
   splashScreenFadeOutDuration: 300,
-  // No se envían notificaciones del teléfono, así que no se pide ese permiso.
-  enableNotifications: false,
+  // Los avisos de la página salen como avisos de la app, con su ícono.
+  enableNotifications: true,
+  monochromeIconUrl: "https://akashia.app/icons/badge",
   fallbackType: "customtabs",
   signingKey: { path: path.join(root, "llave", "akashia.keystore"), alias: "akashia" },
   appVersion: VERSION_NAME,

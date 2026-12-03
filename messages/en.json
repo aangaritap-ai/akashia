@@ -61,7 +61,6 @@
     "title": "Leave your mark on those you love",
     "intro": "Write messages for the people you care about most — and receive theirs. They arrive at the exact moment they're needed, even after you're gone.",
     "createMine": "Create my account",
-    "seeFeed": "See the memory feed",
     "sealed": "Sealed",
     "example": "Example",
     "exampleTitle": "For my daughter Valentina",
@@ -100,8 +99,8 @@
     "safeguard4": "Your messages are kept private until the time comes.",
     "startTitle": "Start today, at your own pace",
     "startBody": "Creating your account is free. Write your first message, invite your guardians and rest easy.",
-    "footerFeed": "Feed",
-    "footerNote": "2026 · made with care for those we love"
+    "footerNote": "2026 · made with care for those we love",
+    "haveAccount": "I already have an account"
   },
   "auth": {
     "loginTitle": "Welcome back",
@@ -211,7 +210,9 @@
     "uploadingVideo": "Uploading video {percent}%",
     "mute": "Mute",
     "unmute": "Unmute",
-    "video": "Video"
+    "video": "Video",
+    "pause": "Pause",
+    "resume": "Resume"
   },
   "uploads": {
     "tooBig": "The image can't be larger than 4 MB."
@@ -225,8 +226,6 @@
     "thanks": "Thank you for your message.",
     "yourName": "Your name",
     "placeholder": "Share a memory, a moment in words, or simply say thank you",
-    "wantPhoto": "Want to attach a photo?",
-    "logInLink": "Log in",
     "photoOptional": "Photo (optional)",
     "preview": "Preview",
     "removePhoto": "Remove photo",
@@ -247,17 +246,12 @@
     "reactionButton": "{name}. Reactions: {count}",
     "chooseReaction": "Choose a reaction",
     "reactionFailed": "We couldn’t save your reaction",
-    "reportLabel": "Report {name}’s post"
+    "reportLabel": "Report {name}’s post",
+    "thanks_reaction": "Thanks"
   },
   "profileHeader": {
     "birthday": "Birthday: {date}",
     "count": "{count, plural, one {message} other {messages}}"
-  },
-  "feedPage": {
-    "eyebrow": "Community",
-    "title": "Memory feed",
-    "intro": "Public messages left by the Akashia community — to celebrate a special day or to remember someone.",
-    "empty": "There are no public messages yet. Be the first to leave one on someone's page."
   },
   "personPage": {
     "shareDescription": "Leave a message or a memory for {name}.",
@@ -329,7 +323,7 @@
   },
   "petsPage": {
     "title": "Paw Prints",
-    "subtitle": "A page for each pet: an album while they're with you and a memorial when they're gone. Anyone with the link can see it and leave a message.",
+    "subtitle": "A page for each pet: an album while they’re with you and a memorial when they’re gone. Anyone with an account and the link can see it and leave a message.",
     "viewPage": "View page",
     "editSubtitle": "Edit their details and story.",
     "shareLink": "Link to share",
@@ -438,7 +432,8 @@
     "textGUARDIAN_INVITE": "<b>{name}</b> chose you as a guardian on Akashia.",
     "textPOST_REACTION": "<b>{name}</b> reacted to your post {emoji}",
     "textPOST_COMMENT": "<b>{name}</b> commented on your post.",
-    "textNEW_REPORT": "<b>{name}</b> sent a report{emoji}."
+    "textNEW_REPORT": "<b>{name}</b> sent a report{emoji}.",
+    "textCOMMENT_REACTION": "<b>{name}</b> reacted to your comment {emoji}"
   },
   "capsules": {
     "typeTEXT": "Text",
@@ -558,7 +553,6 @@
     "fileStorageOff": "File storage isn't set up yet.",
     "imagesOnly": "Only images are allowed",
     "noFile": "No file was sent",
-    "loginForPhoto": "Log in to attach a photo",
     "missingDate": "The delivery date is missing",
     "missingToken": "The link is incomplete",
     "missingMedia": "The audio or video file is missing",
@@ -677,7 +671,8 @@
     "guardianClosedBody": "{name} can no longer be your guardian. Invite someone else.",
     "adoption": "{name}'s adoption",
     "reportTitle": "New report",
-    "reportBody": "There’s something to review in Moderation."
+    "reportBody": "There’s something to review in Moderation.",
+    "pushTest": "This is how Akashia’s notifications will reach you."
   },
   "mail": {
     "language": "Email language",
@@ -813,7 +808,7 @@
     "close": "Close",
     "block": "Block",
     "blockName": "Block {name}?",
-    "blockExplain": "You’ll stop following each other and won’t be able to see, comment on or message one another with your accounts. They aren’t told. Public pages stay visible to anyone who isn’t signed in.",
+    "blockExplain": "You’ll stop following each other and won’t be able to see, comment on or message one another. They aren’t told.",
     "yesBlock": "Yes, block",
     "unblock": "Unblock",
     "youBlocked": "You blocked {name}",
@@ -866,5 +861,27 @@
     "doneREMOVED": "Removed",
     "doneSUSPENDED": "Account suspended",
     "doneDISMISSED": "Dismissed"
+  },
+  "join": {
+    "person": "Create your account to see {name}’s page and leave a message.",
+    "pet": "Create your account to see {name}’s page and leave a memory.",
+    "create": "Create my account",
+    "haveAccount": "I already have an account",
+    "free": "It’s free, for adults 18 and over."
+  },
+  "push": {
+    "title": "Notifications on this device",
+    "body": "Get a sound when someone reacts, comments or wants to follow you.",
+    "enable": "Turn on notifications",
+    "enabling": "Turning on...",
+    "on": "On. They’ll arrive even when Akashia is closed.",
+    "blocked": "They’re blocked. Allow them in your phone or browser settings, under Akashia’s permissions.",
+    "installFirst": "On iPhone, first add Akashia to your home screen and open it from there.",
+    "test": "Send me a test",
+    "testSent": "Sent. It should appear within seconds.",
+    "testFailed": "It couldn’t be sent. Turn them off and on again.",
+    "disable": "Turn off on this device",
+    "failed": "That didn’t work. Check your connection and try again.",
+    "dismiss": "Dismiss"
   }
 }

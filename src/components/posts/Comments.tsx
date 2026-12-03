@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
 import { useAccountGate } from "@/components/posts/useAccountGate";
+import ReactionButton from "@/components/posts/ReactionButton";
 import ReportButton from "@/components/safety/ReportButton";
 import { inputClass, primaryButtonClass } from "@/components/ui";
 import { timeAgo } from "@/lib/format";
@@ -127,7 +128,13 @@ export default function Comments({
                     {c.text}
                   </p>
                 </div>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 px-3 text-xs text-muted">
+                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 px-1 text-xs text-muted">
+                  <ReactionButton
+                    messageId={messageId}
+                    commentId={c.id}
+                    initial={c.reactions}
+                    signedIn={signedIn}
+                  />
                   <span>{timeAgo(c.createdAt, locale, time("justNow"))}</span>
                   {c.canReport && (
                     <ReportButton

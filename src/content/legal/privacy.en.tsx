@@ -67,6 +67,12 @@ export default function PrivacyEn() {
           each message left while signed in, and whether an account is suspended.
         </li>
         <li>
+          <strong>Notifications on your phone:</strong> if you turn them on, we
+          keep the address and keys your browser provides to send them. They go
+          through the notification service of Google, Apple, Mozilla or
+          Microsoft, depending on your device. You can turn them off at any time.
+        </li>
+        <li>
           <strong>Technical data:</strong> our providers record data such as IP
           address and browser to operate and protect the service. To stop abuse
           we briefly keep a code derived from the IP address.
@@ -109,8 +115,10 @@ export default function PrivacyEn() {
       <ul>
         <li>
           <strong>Profile:</strong> your name, photo, cover, text and motto are
-          public on your page. Your city is shown only if you turn it on, and
-          your birthday only to your approved followers if you turn it on.
+          seen by anyone with an Akashia account. Without an account, someone who
+          opens the link to your page only sees your name and photo. Your city is
+          shown only if you turn it on, and your birthday only to your approved
+          followers if you turn it on.
         </li>
         <li>
           <strong>Capsules:</strong> you and, once delivered, their recipients. If you choose someone
@@ -131,12 +139,13 @@ export default function PrivacyEn() {
           they share with you, and the photo of some of them.
         </li>
         <li>
-          <strong>Memorial pages and feed:</strong> they are public, except
-          messages marked as private, which only the page owner can see.
+          <strong>Memorial pages and feed:</strong> they are seen by people with
+          an account, except messages marked as private, which only the page
+          owner can see.
         </li>
         <li>
-          <strong>Paw Prints (pet pages):</strong> they are public, with the same
-          rules as memorial pages.
+          <strong>Paw Prints (pet pages):</strong> they follow the same rules as
+          memorial pages; without an account only the name and photo are seen.
         </li>
         <li>
           <strong>Reactions and comments:</strong> comments, with your name and

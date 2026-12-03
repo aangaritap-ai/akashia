@@ -22,10 +22,13 @@ const HOLD = 450;
  */
 export default function ReactionButton({
   messageId,
+  commentId,
   initial,
   signedIn,
 }: {
   messageId: string;
+  /** Si la reacción es a un comentario de esa publicación. */
+  commentId?: string;
   initial: ReactionSummary;
   signedIn: boolean;
 }) {
@@ -76,7 +79,10 @@ export default function ReactionButton({
     const turn = ++sent.current;
     setSummary(withMine(before, type));
     try {
-      const res = await fetch(`/api/reactions/${messageId}`, {
+      const url = commentId
+        ? `/api/comments/${commentId}/reactions`
+        : `/api/reactions/${messageId}`;
+      const res = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type }),
@@ -97,6 +103,7 @@ export default function ReactionButton({
   }
 
   const { mine, counts } = summary;
+  const small = commentId !== undefined;
   const shown = mine ?? "HEART";
   const total = totalReactions(counts);
   const others = REACTIONS.filter((r) => r.type !== shown && counts[r.type] > 0);
@@ -167,7 +174,9 @@ export default function ReactionButton({
             }
             react(mine ? null : "HEART");
           }}
-          className={`flex select-none touch-manipulation items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition [-webkit-touch-callout:none] ${
+          className={`flex select-none touch-manipulation items-center rounded-full border transition [-webkit-touch-callout:none] ${
+            small ? "gap-1 px-2 py-0.5 text-xs" : "gap-1.5 px-3 py-1.5 text-sm"
+          } ${
             mine
               ? "border-accent bg-accent/15 font-semibold text-accent"
               : "border-border text-muted hover:bg-black/[0.03]"
@@ -206,7 +215,7 @@ export default function ReactionButton({
       </div>
 
       {others.length > 0 && (
-        <span className="flex gap-0.5 text-sm">
+        <span className={`flex gap-0.5 ${small ? "text-xs" : "text-sm"}`}>
           {others.map((r) => (
             <span
               key={r.type}

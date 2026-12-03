@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { MAX_PENDING_SENT } from "@/lib/connections";
 import { notifyFollowRequest } from "@/lib/notifications";
 import { apiText } from "@/lib/api-locale";
+import { pushSoon } from "@/lib/push-soon";
 import { visibleUser } from "@/lib/visibility";
 
 const schema = z.object({ userId: z.string().min(1) });
@@ -82,5 +83,6 @@ export async function POST(req: Request) {
     fromName: meUser.name,
   });
 
+  pushSoon();
   return NextResponse.json({ ok: true, connection });
 }

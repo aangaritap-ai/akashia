@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { allow, clientKey } from "@/lib/rate-limit";
+import { allow } from "@/lib/rate-limit";
 import { apiText } from "@/lib/api-locale";
 import { visibleUser } from "@/lib/visibility";
+import { readyAccount } from "@/lib/account-ready";
 
 const schema = z.object({
   authorName: z.string().min(1).max(80),
@@ -21,14 +22,21 @@ export async function POST(
 ) {
   const { userId } = await params;
 
-  const body = await req.json();
+  const viewerId = (await auth())?.user?.id ?? null;
+  if (!viewerId) {
+    return NextResponse.json({ error: await apiText("notAuthenticated") }, { status: 401 });
+  }
+  if (!(await readyAccount(viewerId))) {
+    return NextResponse.json({ error: await apiText("completeData") }, { status: 403 });
+  }
+
+  const body = await req.json().catch(() => null);
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json({ error: await apiText("invalidData") }, { status: 400 });
   }
 
-  // Margen amplio: varias personas pueden compartir la misma conexión.
-  const who = clientKey(req);
+  const who = viewerId;
   if (
     !(await allow(`msg:${who}`, 15, 10 * 60)) ||
     !(await allow(`msg-day:${who}`, 100, 24 * 3600))
@@ -36,16 +44,6 @@ export async function POST(
     return NextResponse.json(
       { error: await apiText("tooManyMessages") },
       { status: 429 }
-    );
-  }
-
-  const viewerId = (await auth())?.user?.id ?? null;
-
-  // Sin sesión no se aceptan fotos, tampoco enlaces a imágenes externas.
-  if (parsed.data.imageUrl && !viewerId) {
-    return NextResponse.json(
-      { error: await apiText("loginForPhoto") },
-      { status: 401 }
     );
   }
 

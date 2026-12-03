@@ -133,6 +133,97 @@ export async function setReaction(
   return updated.activity.reactions;
 }
 
+/** Las reacciones de cada comentario, sin las de quienes no veo. */
+async function commentReactions(ids: string[], viewerId: string | null, db: Db) {
+  const summaries = new Map(ids.map((id) => [id, emptySummary()]));
+  if (ids.length === 0) return summaries;
+  const counts = await db.commentReaction.groupBy({
+    by: ["commentId", "type"],
+    where: {
+      commentId: { in: ids },
+      type: { not: null },
+      user: visibleUser(viewerId),
+    },
+    _count: { _all: true },
+  });
+  for (const row of counts) {
+    summaries.get(row.commentId)!.counts[row.type!] = row._count._all;
+  }
+  const mine = viewerId
+    ? await db.commentReaction.findMany({
+        where: {
+          commentId: { in: ids },
+          userId: viewerId,
+          type: { not: null },
+        },
+        select: { commentId: true, type: true },
+      })
+    : [];
+  for (const row of mine) summaries.get(row.commentId)!.mine = row.type;
+  return summaries;
+}
+
+/** Un comentario que quien mira puede ver, con su publicación. */
+export async function findVisibleComment(
+  commentId: string,
+  viewerId: string,
+  db: Db = prisma
+) {
+  const comment = await db.postComment.findFirst({
+    where: { id: commentId, user: visibleUser(viewerId) },
+    select: { id: true, userId: true, messageId: true },
+  });
+  if (!comment) return null;
+  const post = await findVisiblePost(comment.messageId, viewerId, db);
+  return post && { id: comment.id, authorId: comment.userId, post };
+}
+
+/**
+ * Pone, cambia o quita la reacción a un comentario. La primera vez avisa a
+ * quien lo escribió. Quien llama ya comprobó que puede verlo.
+ */
+export async function setCommentReaction(
+  reaction: {
+    comment: { id: string; authorId: string; post: Post };
+    userId: string;
+    userName: string;
+    type: ReactionKind | null;
+  },
+  db: Db = prisma
+) {
+  const { comment, userId, type } = reaction;
+  const key = { commentId: comment.id, userId };
+  // Primero la fila: dos toques a la vez no crean dos.
+  await db.commentReaction.createMany({ data: [key], skipDuplicates: true });
+  await db.commentReaction.update({
+    where: { commentId_userId: key },
+    data: { type },
+  });
+
+  if (type && comment.authorId !== userId) {
+    const claimed = await db.commentReaction.updateMany({
+      where: { ...key, notified: false },
+      data: { notified: true },
+    });
+    if (claimed.count > 0) {
+      await db.notification.create({
+        data: {
+          userId: comment.authorId,
+          actorId: userId,
+          messageId: comment.post.id,
+          commentId: comment.id,
+          type: "COMMENT_REACTION",
+          title: "Nueva reacción",
+          body: `${reaction.userName} reaccionó a tu comentario.`,
+          linkUrl: postLink(comment.post),
+        },
+      });
+    }
+  }
+
+  return (await commentReactions([comment.id], userId, db)).get(comment.id)!;
+}
+
 /** Guarda un comentario y avisa al dueño de la publicación. */
 export async function addComment(
   comment: { post: Post; userId: string; text: string },
@@ -164,6 +255,7 @@ export async function addComment(
     author: created.user,
     canDelete: true,
     canReport: false,
+    reactions: emptySummary(),
   };
 }
 
@@ -180,7 +272,13 @@ export async function listComments(
     orderBy: { createdAt: "desc" },
     take: MAX_LISTED,
   });
+  const reactions = await commentReactions(
+    rows.map((c) => c.id),
+    viewerId,
+    db
+  );
   return rows.reverse().map((c) => ({
+    reactions: reactions.get(c.id)!,
     id: c.id,
     text: c.text,
     createdAt: c.createdAt.toISOString(),

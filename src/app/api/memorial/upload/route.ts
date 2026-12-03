@@ -4,12 +4,12 @@ import { auth } from "@/lib/auth";
 import { MAX_UPLOAD_BYTES, storageConfigured } from "@/lib/uploads";
 import { apiText } from "@/lib/api-locale";
 
-// Adjuntar fotos exige sesión: sin cuenta solo se dejan mensajes de texto.
+// Adjuntar fotos exige sesión.
 export async function POST(req: Request) {
   const session = await auth();
   if (!session?.user?.id) {
     return NextResponse.json(
-      { error: await apiText("loginForPhoto") },
+      { error: await apiText("notAuthenticated") },
       { status: 401 }
     );
   }

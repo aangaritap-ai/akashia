@@ -2,20 +2,21 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { shrinkImage } from "@/lib/shrink-image";
 import { MAX_UPLOAD_BYTES } from "@/lib/uploads";
 
 export default function MemorialMessageForm({
   userId,
-  canAttachPhoto,
+  myName,
   ownerName,
   isOwner,
   petId,
 }: {
   userId: string;
   petId?: string;
-  canAttachPhoto: boolean;
+  /** El nombre de mi cuenta, ya puesto como firma. */
+  myName: string;
   ownerName: string;
   isOwner: boolean;
 }) {
@@ -24,7 +25,7 @@ export default function MemorialMessageForm({
   const t = useTranslations("messages");
   const common = useTranslations("common");
   const uploads = useTranslations("uploads");
-  const [authorName, setAuthorName] = useState("");
+  const [authorName, setAuthorName] = useState(myName);
   const [message, setMessage] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [file, setFile] = useState<File | null>(null);
@@ -79,7 +80,6 @@ export default function MemorialMessageForm({
         throw new Error(data.error || t("sendFailed"));
       }
 
-      setAuthorName("");
       setMessage("");
       onFileChange(null);
       setSent(isPublic ? "public" : "private");
@@ -123,22 +123,7 @@ export default function MemorialMessageForm({
         className="rounded-lg border border-border bg-background px-4 py-2.5 text-sm outline-none focus:border-accent resize-none"
       />
 
-      {!canAttachPhoto && (
-        <p className="text-xs text-muted">
-          {t("wantPhoto")}{" "}
-          <Link
-            href={`/login?callbackUrl=${encodeURIComponent(
-              petId ? `/huellitas/${petId}` : `/memorial/${userId}`
-            )}`}
-            className="font-semibold text-accent hover:underline"
-          >
-            {t("logInLink")}
-          </Link>
-          .
-        </p>
-      )}
-
-      <div className={canAttachPhoto ? "flex flex-col gap-2" : "hidden"}>
+      <div className="flex flex-col gap-2">
         <label className="text-xs text-muted">{t("photoOptional")}</label>
         {preview && (
           <div className="relative w-fit">

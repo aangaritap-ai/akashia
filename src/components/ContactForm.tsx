@@ -11,7 +11,9 @@ import { useRouter } from "@/i18n/navigation";
 export default function ContactForm({
   values,
   askAge,
+  returnTo,
 }: {
+  returnTo: string;
   // Falta comprobar la edad (cuentas nuevas que entran con Google).
   askAge: boolean;
   values: {
@@ -52,7 +54,7 @@ export default function ContactForm({
         setBusy(false);
         return;
       }
-      router.replace("/inicio");
+      router.replace(returnTo);
       router.refresh();
     } catch {
       setError(common("offline"));

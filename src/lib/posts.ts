@@ -3,6 +3,7 @@
 
 export const REACTIONS = [
   { type: "HEART", emoji: "❤️", label: "love" },
+  { type: "THANKS", emoji: "🙏", label: "thanks_reaction" },
   { type: "CONDOLENCES", emoji: "🕊️", label: "condolences" },
   { type: "CONGRATS", emoji: "🎉", label: "congrats" },
   { type: "SAD", emoji: "😢", label: "sad" },
@@ -29,11 +30,12 @@ export type CommentView = {
   canDelete: boolean;
   /** Los propios no se reportan. */
   canReport: boolean;
+  reactions: ReactionSummary;
 };
 
 export function emptySummary(): ReactionSummary {
   return {
-    counts: { HEART: 0, CONDOLENCES: 0, CONGRATS: 0, SAD: 0 },
+    counts: { HEART: 0, THANKS: 0, CONDOLENCES: 0, CONGRATS: 0, SAD: 0 },
     mine: null,
   };
 }

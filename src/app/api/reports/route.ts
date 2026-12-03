@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { apiText } from "@/lib/api-locale";
+import { pushSoon } from "@/lib/push-soon";
 import { blockUser } from "@/lib/blocks";
 import { sendEmail } from "@/lib/email";
 import { newReportEmail } from "@/lib/email-templates";
@@ -68,5 +69,6 @@ export async function POST(req: Request) {
     );
   }
 
+  pushSoon();
   return NextResponse.json({ ok: true, blocked });
 }

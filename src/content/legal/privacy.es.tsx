@@ -59,6 +59,12 @@ export default function PrivacyEs() {
           suspendida.
         </li>
         <li>
+          <strong>Avisos en tu celular:</strong> si los activas, guardamos la
+          dirección y las claves que entrega tu navegador para enviártelos.
+          Pasan por el servicio de avisos de Google, Apple, Mozilla o Microsoft,
+          según tu aparato. Puedes desactivarlos cuando quieras.
+        </li>
+        <li>
           <strong>Datos técnicos:</strong> nuestros proveedores registran datos
           como la dirección IP y el navegador para operar y proteger el
           servicio. Para frenar abusos guardamos por poco tiempo un código
@@ -101,9 +107,11 @@ export default function PrivacyEs() {
       <h2>5. Quién puede ver tu contenido</h2>
       <ul>
         <li>
-          <strong>Perfil:</strong> tu nombre, foto, portada, texto y frase son
-          públicos en tu página. Tu ciudad solo se muestra si lo activas, y tu
-          cumpleaños solo a tus seguidores aprobados si lo activas.
+          <strong>Perfil:</strong> tu nombre, foto, portada, texto y frase los
+          ve quien tenga cuenta en Akashia. Sin cuenta, quien abra el enlace de
+          tu página solo ve tu nombre y tu foto. Tu ciudad solo se muestra si lo
+          activas, y tu cumpleaños solo a tus seguidores aprobados si lo
+          activas.
         </li>
         <li>
           <strong>Cápsulas:</strong> tú y, cuando se entreguen, sus
@@ -126,13 +134,14 @@ export default function PrivacyEs() {
           comparten contigo, y la foto de algunos de ellos.
         </li>
         <li>
-          <strong>Páginas memoriales y feed:</strong> son públicos, salvo los
-          mensajes marcados como privados, que solo ve la persona dueña de la
-          página.
+          <strong>Páginas memoriales y feed:</strong> los ven quienes tienen
+          cuenta, salvo los mensajes marcados como privados, que solo ve la
+          persona dueña de la página.
         </li>
         <li>
-          <strong>Huellitas (páginas de mascotas):</strong> son públicas, con
-          las mismas reglas de las páginas memoriales.
+          <strong>Huellitas (páginas de mascotas):</strong> siguen las mismas
+          reglas de las páginas memoriales; sin cuenta solo se ve el nombre y la
+          foto.
         </li>
         <li>
           <strong>Reacciones y comentarios:</strong> los comentarios, con tu

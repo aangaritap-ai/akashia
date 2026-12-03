@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { notifyFollowAccepted } from "@/lib/notifications";
 import { apiText } from "@/lib/api-locale";
+import { pushSoon } from "@/lib/push-soon";
 
 const patchSchema = z.object({ action: z.enum(["accept", "decline"]) });
 
@@ -64,6 +65,7 @@ export async function PATCH(
     fromId: me,
     fromName: meUser.name,
   });
+  pushSoon();
   return NextResponse.json({ ok: true });
 }
 

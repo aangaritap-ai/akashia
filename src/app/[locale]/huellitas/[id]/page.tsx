@@ -6,7 +6,9 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { petSubtitle } from "@/lib/pets";
 import { withActivity } from "@/lib/posts-db";
+import JoinGate from "@/components/JoinGate";
 import MemorialMessageForm from "@/components/MemorialMessageForm";
+import { requireContact } from "@/lib/require-contact";
 import MessageCard from "@/components/MessageCard";
 import ProfileHeader from "@/components/ProfileHeader";
 import ReportButton from "@/components/safety/ReportButton";
@@ -45,6 +47,24 @@ export default async function PetPage({
   const { id } = await params;
   const session = await auth();
   const viewerId = session?.user?.id ?? null;
+
+  // El contenido es solo para quien tiene cuenta.
+  if (!viewerId) {
+    const shared = await prisma.pet.findFirst({
+      where: { id, owner: { suspendedAt: null } },
+      select: { name: true, photoUrl: true },
+    });
+    if (!shared) notFound();
+    return (
+      <JoinGate
+        kind="pet"
+        name={shared.name}
+        photoUrl={shared.photoUrl}
+        path={`/huellitas/${id}`}
+      />
+    );
+  }
+  await requireContact(viewerId, `/huellitas/${id}`);
 
   const pet = await prisma.pet.findFirst({
     where: { id, owner: visibleUser(viewerId) },
@@ -119,7 +139,7 @@ export default async function PetPage({
         <MemorialMessageForm
           userId={pet.owner.id}
           petId={pet.id}
-          canAttachPhoto={Boolean(viewerId)}
+          myName={session!.user!.name ?? ""}
           ownerName={pet.owner.name}
           isOwner={isOwner}
         />

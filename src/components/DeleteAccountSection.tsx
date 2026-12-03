@@ -5,6 +5,7 @@ import { auth, signOut } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { removeAccount } from "@/lib/account";
 import { deleteFiles } from "@/lib/own-files";
+import { pushSoon } from "@/lib/push-soon";
 import { Callout, inputClass } from "@/components/ui";
 
 // Eliminar la propia cuenta, desde el perfil.
@@ -39,6 +40,7 @@ export default function DeleteAccountSection({
     }
 
     await deleteFiles(result.files);
+    pushSoon();
     await signOut({ redirectTo: localizedPath("/", locale) });
   }
 

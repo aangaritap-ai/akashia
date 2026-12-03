@@ -52,8 +52,18 @@ function Speaker({ muted }: { muted: boolean }) {
   );
 }
 
+function PauseIcon({ paused }: { paused: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
+      <path d={paused ? "M8 5.5v13l11-6.5z" : "M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"} />
+    </svg>
+  );
+}
+
 // Debe coincidir con la duración de .story-progress en globals.css.
 const STORY_MS = 5000;
+// A partir de cuánto un toque cuenta como "mantener presionado".
+const HOLD_MS = 220;
 
 const arrowClass =
   "absolute top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70";
@@ -94,6 +104,14 @@ export default function StoryViewer({
   const [broken, setBroken] = useState<string[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [reporting, setReporting] = useState(false);
+  // La pausa con el botón es de la historia en pantalla; la de mantener
+  // presionado dura lo que dure el dedo.
+  const [pausedKey, setPausedKey] = useState<string | null>(null);
+  const [holding, setHolding] = useState(false);
+  const holdTimer = useRef<number | undefined>(undefined);
+  const wasHeld = useRef(false);
+  // Cuánto lleva corriendo la foto en pantalla, para seguir donde iba.
+  const elapsed = useRef({ key: "", ms: 0 });
   const safety = useTranslations("safety");
 
   const group = groups[gi];
@@ -101,7 +119,14 @@ export default function StoryViewer({
   const videoUrl = broken.includes(story.id) ? null : story.videoUrl;
   const playKey = `${story.id}-${restart}`;
   const showingLikes = likesFor === story.id;
-  const paused = confirmingDelete || deleting || showingLikes || reporting;
+  const stoppedByButton = pausedKey === playKey;
+  const paused =
+    confirmingDelete ||
+    deleting ||
+    showingLikes ||
+    reporting ||
+    stoppedByButton ||
+    holding;
   const liked = likedNow[story.id] ?? story.liked;
   const isFirst = gi === 0 && si === 0;
 
@@ -131,6 +156,39 @@ export default function StoryViewer({
       setRestart((n) => n + 1);
     }
   }
+
+  function press() {
+    wasHeld.current = false;
+    window.clearTimeout(holdTimer.current);
+    holdTimer.current = window.setTimeout(() => {
+      wasHeld.current = true;
+      setHolding(true);
+    }, HOLD_MS);
+  }
+
+  function release() {
+    window.clearTimeout(holdTimer.current);
+    setHolding(false);
+  }
+
+  /** Un toque corto cambia de historia; soltar después de pausar, no. */
+  function tap(go: () => void) {
+    if (wasHeld.current) {
+      wasHeld.current = false;
+      return;
+    }
+    go();
+  }
+
+  const holdProps = {
+    onPointerDown: press,
+    onPointerUp: release,
+    onPointerLeave: release,
+    onPointerCancel: release,
+    onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+  };
+
+  useEffect(() => () => window.clearTimeout(holdTimer.current), []);
 
   async function remove() {
     setDeleting(true);
@@ -164,10 +222,18 @@ export default function StoryViewer({
 
   // Avance automático de las fotos; los videos avanzan al terminar.
   useEffect(() => {
+    if (elapsed.current.key !== playKey) {
+      elapsed.current = { key: playKey, ms: 0 };
+    }
     if (paused || videoUrl) return;
-    const t = setTimeout(() => onTimeout(), STORY_MS);
-    return () => clearTimeout(t);
-  }, [gi, si, restart, paused, videoUrl]);
+    const clock = elapsed.current;
+    const started = performance.now();
+    const timer = setTimeout(() => onTimeout(), STORY_MS - clock.ms);
+    return () => {
+      clearTimeout(timer);
+      clock.ms += performance.now() - started;
+    };
+  }, [playKey, paused, videoUrl]);
 
   // Reproduce o detiene el video. Si el navegador no deja reproducir con
   // sonido sin un toque, empieza en silencio.
@@ -249,17 +315,19 @@ export default function StoryViewer({
             teclado y lectores de pantalla están las flechas. */}
         <button
           type="button"
-          onClick={prev}
+          onClick={() => tap(prev)}
+          {...holdProps}
           tabIndex={-1}
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-1/3 z-0 cursor-w-resize"
+          className="absolute inset-y-0 left-0 w-1/3 z-0 cursor-w-resize select-none touch-none [-webkit-touch-callout:none]"
         />
         <button
           type="button"
-          onClick={next}
+          onClick={() => tap(next)}
+          {...holdProps}
           tabIndex={-1}
           aria-hidden="true"
-          className="absolute inset-y-0 right-0 w-2/3 z-0 cursor-e-resize"
+          className="absolute inset-y-0 right-0 w-2/3 z-0 cursor-e-resize select-none touch-none [-webkit-touch-callout:none]"
         />
 
         {!isFirst && (
@@ -301,7 +369,7 @@ export default function StoryViewer({
                   />
                 ) : i === si ? (
                   <div
-                    key={`${s.id}-${restart}-${paused}`}
+                    key={`${s.id}-${restart}`}
                     className="story-progress h-full w-full bg-white"
                     style={{
                       animationPlayState: paused ? "paused" : "running",
@@ -367,6 +435,15 @@ export default function StoryViewer({
                 <Speaker muted={muted} />
               </button>
             )}
+
+            <button
+              type="button"
+              onClick={() => setPausedKey(stoppedByButton ? null : playKey)}
+              aria-label={stoppedByButton ? t("resume") : t("pause")}
+              className="w-9 h-9 flex shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15"
+            >
+              <PauseIcon paused={stoppedByButton} />
+            </button>
 
             {!group.isMine && (
               <button

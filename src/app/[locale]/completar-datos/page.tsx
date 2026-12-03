@@ -9,6 +9,7 @@ import { auth } from "@/lib/auth";
 import { isAccountReady, readySelect } from "@/lib/account-ready";
 import { needsAgeCheck } from "@/lib/age";
 import { splitName } from "@/lib/contact";
+import { safeReturn } from "@/lib/return-to";
 import { prisma } from "@/lib/prisma";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function CompleteContactPage({
   searchParams,
 }: PageProps<"/[locale]/completar-datos">) {
-  const { eliminar } = await searchParams;
+  const { eliminar, callbackUrl } = await searchParams;
+  const back = safeReturn(callbackUrl);
   const locale = await getLocale();
   const session = await auth();
   if (!session?.user?.id) redirect(localizedPath("/login", locale));
@@ -31,13 +33,14 @@ export default async function CompleteContactPage({
     select: readySelect,
   });
   if (!user) redirect(localizedPath("/login", locale));
-  if (isAccountReady(user)) redirect(localizedPath("/inicio", locale));
+  if (isAccountReady(user)) redirect(localizedPath(back, locale));
 
   const t = await getTranslations("contact");
 
   return (
     <AuthShell title={t("completeTitle")} subtitle={t("completeSubtitle")}>
       <ContactForm
+        returnTo={back}
         askAge={needsAgeCheck(user)}
         values={{
           ...splitName(user.name, user.lastName),

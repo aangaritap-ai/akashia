@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { deliverCapsule, finalizePendingDeaths } from "@/lib/delivery";
 import { cleanupExpiredStories } from "@/lib/stories";
 import { cleanupOldReports } from "@/lib/reports-db";
+import { pushSoon } from "@/lib/push-soon";
 import { startOfTomorrow } from "@/lib/special-dates";
 import { createEventReminders } from "@/lib/special-dates-db";
 import { cleanupRateLimits } from "@/lib/rate-limit";
@@ -57,6 +58,8 @@ export async function GET(req: Request) {
   await cleanupRateLimits().catch((err) =>
     console.error("[Akashia] Falló la limpieza de contadores:", err?.message)
   );
+  // Los recordatorios de hoy, también al celular.
+  pushSoon();
   await cleanupOldReports().catch((err) =>
     console.error("[Akashia] Falló la limpieza de reportes:", err?.message)
   );

@@ -7,7 +7,7 @@ import DashboardNav from "@/components/DashboardNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NavHistoryButtons from "@/components/NavHistoryButtons";
 import NotificationBell from "@/components/notifications/NotificationBell";
-import { IconLogout } from "@/components/icons";
+import LogoutButton from "@/components/push/LogoutButton";
 import { Logo } from "@/components/Logo";
 
 export default async function AppHeader() {
@@ -104,15 +104,7 @@ export default async function AppHeader() {
             )}
           </Link>
 
-          <form action={logout}>
-            <button
-              type="submit"
-              aria-label={t("logout")}
-              className="w-9 h-9 flex items-center justify-center rounded-full text-muted hover:text-red-600 hover:bg-black/[0.04]"
-            >
-              <IconLogout />
-            </button>
-          </form>
+          <LogoutButton action={logout} label={t("logout")} />
         </div>
       </div>
 

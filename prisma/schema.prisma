@@ -69,6 +69,8 @@ model User {
   blocksReceived  Block[]   @relation("Blocked")
   reportsMade     Report[]  @relation("Reporter")
   reportsReceived Report[]  @relation("Reported")
+  commentReactions  CommentReaction[]
+  pushSubscriptions PushSubscription[]
 
   // Grace period between guardians reaching quorum and capsules actually
   // being delivered, so a mistaken or malicious confirmation can be undone.
@@ -85,6 +87,7 @@ enum NotificationType {
   POST_REACTION
   POST_COMMENT
   NEW_REPORT
+  COMMENT_REACTION
 }
 
 enum ConnectionStatus {
@@ -163,6 +166,9 @@ model Notification {
   commentId String?
   comment   PostComment?     @relation(fields: [commentId], references: [id], onDelete: Cascade)
 
+  // Cuándo se intentó enviar al celular (src/lib/push.ts).
+  pushedAt DateTime?
+
   @@index([actorId])
   @@index([messageId])
   @@index([commentId])
@@ -203,6 +209,7 @@ model MemorialMessage {
 
 enum ReactionType {
   HEART
+  THANKS
   CONDOLENCES
   CONGRATS
   SAD
@@ -235,8 +242,39 @@ model PostComment {
   createdAt DateTime        @default(now())
 
   notifications Notification[]
+  reactions     CommentReaction[]
 
   @@index([messageId, createdAt])
+  @@index([userId])
+}
+
+// La reacción de una persona a un comentario: una por persona.
+model CommentReaction {
+  id        String        @id @default(cuid())
+  commentId String
+  comment   PostComment   @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  // Vacío cuando la quita.
+  type      ReactionType?
+  // El autor ya fue avisado; quitarla y ponerla no repite el aviso.
+  notified  Boolean       @default(false)
+  createdAt DateTime      @default(now())
+
+  @@unique([commentId, userId])
+  @@index([userId])
+}
+
+// Un celular o navegador que pidió recibir los avisos.
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
   @@index([userId])
 }
 

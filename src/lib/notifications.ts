@@ -72,6 +72,19 @@ export async function listNotifications(
       })
     : [];
 
+  const onComments = rows.filter(
+    (n) => n.type === "COMMENT_REACTION" && n.commentId && n.actorId
+  );
+  const commentReactions = onComments.length
+    ? await db.commentReaction.findMany({
+        where: {
+          commentId: { in: onComments.map((n) => n.commentId!) },
+          userId: { in: onComments.map((n) => n.actorId!) },
+        },
+        select: { commentId: true, userId: true, type: true },
+      })
+    : [];
+
   // Los botones van solo en el aviso más nuevo de cada solicitud.
   const used = new Set<string>();
   const now = Date.now();
@@ -94,10 +107,16 @@ export async function listNotifications(
       recent: now - n.createdAt.getTime() < DAY,
       actor: n.actor,
       emoji: (() => {
-        if (n.type !== "POST_REACTION") return null;
-        const type = reactions.find(
-          (r) => r.messageId === n.messageId && r.userId === n.actorId
-        )?.type;
+        const type =
+          n.type === "POST_REACTION"
+            ? reactions.find(
+                (r) => r.messageId === n.messageId && r.userId === n.actorId
+              )?.type
+            : n.type === "COMMENT_REACTION"
+              ? commentReactions.find(
+                  (r) => r.commentId === n.commentId && r.userId === n.actorId
+                )?.type
+              : null;
         return type ? emojiFor(type) : null;
       })(),
       excerpt: n.comment?.text ?? null,

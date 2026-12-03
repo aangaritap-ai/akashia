@@ -171,7 +171,7 @@ Datos que se recopilan (marca *recopilados*, no *compartidos*):
 | Otros mensajes en la app | Cápsulas y mensajes en páginas | No | Funciones |
 | Otro contenido generado por el usuario | Publicaciones, comentarios, historias, reportes | No | Funciones, seguridad |
 | Interacciones en la app | Seguimientos, reacciones, historias vistas, último ingreso | Sí | Funciones |
+| IDs de dispositivo u otros | Dirección para enviar avisos al celular, solo si se activan | No | Funciones, comunicaciones |
 
 No marques: ubicación, datos financieros, salud, contactos del teléfono,
-archivos, calendario, historial web, diagnósticos ni identificadores del
-dispositivo.
+archivos, calendario, historial web ni diagnósticos.
