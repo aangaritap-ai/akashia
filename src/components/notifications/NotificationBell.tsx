@@ -49,7 +49,7 @@ export default function NotificationBell({ unread }: { unread: number }) {
           e.preventDefault();
           setOpenOn(open ? null : pathname);
         }}
-        className={`relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-black/[0.04] ${
+        className={`relative w-9 h-9 flex items-center justify-center rounded-full hover:bg-foreground/[0.04] ${
           open ? "bg-accent/10 text-accent" : "text-muted hover:text-foreground"
         }`}
       >

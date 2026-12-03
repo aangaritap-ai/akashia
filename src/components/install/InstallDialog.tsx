@@ -94,7 +94,7 @@ export default function InstallDialog({ onClose }: { onClose: () => void }) {
             <p className="text-sm leading-relaxed text-foreground">
               {platform === "inApp" ? t("inApp") : t("firefox")}
             </p>
-            <p className="select-all break-all rounded-lg bg-black/[0.04] px-3 py-2 text-sm">
+            <p className="select-all break-all rounded-lg bg-foreground/[0.04] px-3 py-2 text-sm">
               {address}
             </p>
             <button type="button" onClick={copy} className={blockPrimaryClass}>

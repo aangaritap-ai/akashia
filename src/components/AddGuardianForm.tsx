@@ -127,7 +127,7 @@ export default function AddGuardianForm() {
                   key={u.id}
                   type="button"
                   onMouseDown={() => pickUser(u)}
-                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-black/[0.03] flex flex-col"
+                  className="w-full text-left px-4 py-2.5 text-sm hover:bg-foreground/[0.03] flex flex-col"
                 >
                   <span className="text-foreground font-medium">
                     {u.name}

@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #faf6ef;
   --surface: #ffffff;
   --foreground: #221d16;
@@ -8,7 +9,11 @@
   --accent: #1b3a5c;
   --accent-foreground: #faf6ef;
   --gold: #b8935a;
+  --gold-strong: #7a5c2e;
   --border: rgba(31, 26, 15, 0.12);
+  /* Azul de la marca para bloques grandes: no cambia con el tema. */
+  --brand: #1b3a5c;
+  --brand-foreground: #faf6ef;
   --font-display: var(--font-outfit);
   --font-sans: var(--font-public-sans);
 }
@@ -21,9 +26,72 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-gold: var(--gold);
+  --color-gold-strong: var(--gold-strong);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-border: var(--border);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
+}
+
+/* Tema oscuro: como el celular, salvo que la persona elija uno en su perfil
+   (components/theme). */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #14120f;
+    --surface: #1f1c17;
+    --foreground: #f2ece1;
+    --muted: #ada392;
+    --accent: #9fc3ea;
+    --accent-foreground: #0f1c2b;
+    --gold: #d3ad72;
+    --gold-strong: #e6c998;
+    --border: rgba(255, 244, 225, 0.13);
+    --brand: #20456e;
+    /* Fondos de aviso, apagados, y sus textos, claros. */
+    --color-red-50: #3a1d1b;
+    --color-red-200: #6f2f2a;
+    --color-red-600: #ef5350;
+    --color-red-700: #f88f89;
+    --color-red-800: #fbc4c0;
+    --color-emerald-50: #12281f;
+    --color-emerald-200: #23553d;
+    --color-emerald-700: #6ed6a6;
+    --color-emerald-800: #aee9cd;
+    --color-amber-50: #2d2311;
+    --color-amber-200: #6a511b;
+    --color-amber-800: #f4d68f;
+    --color-sky-700: #86cdf5;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #14120f;
+  --surface: #1f1c17;
+  --foreground: #f2ece1;
+  --muted: #ada392;
+  --accent: #9fc3ea;
+  --accent-foreground: #0f1c2b;
+  --gold: #d3ad72;
+  --gold-strong: #e6c998;
+  --border: rgba(255, 244, 225, 0.13);
+  --brand: #20456e;
+  /* Fondos de aviso, apagados, y sus textos, claros. */
+  --color-red-50: #3a1d1b;
+  --color-red-200: #6f2f2a;
+  --color-red-600: #ef5350;
+  --color-red-700: #f88f89;
+  --color-red-800: #fbc4c0;
+  --color-emerald-50: #12281f;
+  --color-emerald-200: #23553d;
+  --color-emerald-700: #6ed6a6;
+  --color-emerald-800: #aee9cd;
+  --color-amber-50: #2d2311;
+  --color-amber-200: #6a511b;
+  --color-amber-800: #f4d68f;
+  --color-sky-700: #86cdf5;
 }
 
 html {
@@ -44,12 +112,6 @@ h3 {
 
 ::selection {
   background: color-mix(in srgb, var(--gold) 35%, transparent);
-}
-
-input,
-textarea,
-select {
-  color-scheme: light;
 }
 
 a,
@@ -128,6 +190,18 @@ button:not(:disabled):active {
   animation: float-soft 6s ease-in-out infinite;
 }
 
+/* Los paneles del celular suben desde abajo. */
+.sheet-up {
+  animation: sheet-up 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(40%);
+    opacity: 0.4;
+  }
+}
+
 /* Animación de entrada: solo en la aplicación instalada (components/AppIntro). */
 .app-intro {
   display: none;
@@ -204,6 +278,7 @@ html[data-intro="seen"] .app-intro {
     scroll-behavior: auto;
   }
   .reveal,
+  .sheet-up,
   .float-soft,
   .glow-pulse {
     animation: none;

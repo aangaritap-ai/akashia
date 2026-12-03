@@ -57,7 +57,7 @@ export default function PostActivity({
           className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition ${
             open
               ? "border-accent text-accent"
-              : "border-border text-muted hover:bg-black/[0.03]"
+              : "border-border text-muted hover:bg-foreground/[0.03]"
           }`}
         >
           <IconComment className="w-[18px] h-[18px]" />
@@ -69,7 +69,7 @@ export default function PostActivity({
             text={share("post")}
             label={share("sharePost")}
             iconOnly
-            className="flex items-center rounded-full border border-border px-3 py-1.5 text-muted transition hover:bg-black/[0.03]"
+            className="flex items-center rounded-full border border-border px-3 py-1.5 text-muted transition hover:bg-foreground/[0.03]"
           />
         )}
         {children && <div className="ml-auto">{children}</div>}

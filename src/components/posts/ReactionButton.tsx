@@ -179,7 +179,7 @@ export default function ReactionButton({
           } ${
             mine
               ? "border-accent bg-accent/15 font-semibold text-accent"
-              : "border-border text-muted hover:bg-black/[0.03]"
+              : "border-border text-muted hover:bg-foreground/[0.03]"
           }`}
         >
           <span aria-hidden="true">{emojiFor(shown)}</span>

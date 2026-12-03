@@ -923,5 +923,25 @@
     "allowing": "Activando...",
     "later": "Ahora no",
     "failed": "No se pudo activar. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "theme": {
+    "label": "Apariencia",
+    "hint": "Automático usa el tema de tu celular.",
+    "auto": "Automático",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "steps": {
+    "title": "Primeros pasos",
+    "progress": "{done} de {total} listos",
+    "photo": "Pon tu foto",
+    "photoHint": "Para que tu familia te reconozca.",
+    "follow": "Sigue a alguien",
+    "followHint": "Verás sus historias y podrás elegirlo en tus cápsulas.",
+    "share": "Comparte algo",
+    "shareHint": "Una foto o unas palabras en tu página.",
+    "capsule": "Crea tu primera cápsula",
+    "capsuleHint": "Un mensaje que llegará en el momento justo.",
+    "dismiss": "Cerrar la guía"
   }
 }

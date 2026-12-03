@@ -48,7 +48,7 @@ export default function Sheet({
       >
         <div
           aria-hidden="true"
-          className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-black/15"
+          className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-foreground/15"
         />
         {children}
       </div>

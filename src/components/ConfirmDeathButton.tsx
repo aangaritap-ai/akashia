@@ -57,7 +57,7 @@ export default function ConfirmDeathButton({ token }: { token: string }) {
           <button
             onClick={() => setState("idle")}
             disabled={state === "loading"}
-            className="rounded-lg border border-border px-5 py-2.5 text-sm text-muted hover:bg-black/[0.03]"
+            className="rounded-lg border border-border px-5 py-2.5 text-sm text-muted hover:bg-foreground/[0.03]"
           >
             {common("cancel")}
           </button>

@@ -116,7 +116,7 @@ export default async function DashboardPage() {
                 <div className="flex w-full min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-4 min-w-0">
                     <div
-                      className="w-11 h-11 shrink-0 rounded-full bg-gold/15 text-[#7a5c2e] flex items-center justify-center"
+                      className="w-11 h-11 shrink-0 rounded-full bg-gold/15 text-gold-strong flex items-center justify-center"
                       aria-hidden="true"
                     >
                       {isDeath ? (

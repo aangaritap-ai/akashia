@@ -121,7 +121,7 @@ export default function NotificationsCard({
           onClick={() => answer("card")}
           aria-label={t("dismiss")}
           title={t("dismiss")}
-          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xl leading-none text-muted hover:bg-black/[0.05] hover:text-foreground"
+          className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xl leading-none text-muted hover:bg-foreground/[0.05] hover:text-foreground"
         >
           ×
         </button>

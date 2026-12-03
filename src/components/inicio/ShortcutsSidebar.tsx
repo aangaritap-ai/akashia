@@ -15,7 +15,7 @@ import {
 type Person = { id: string; name: string; avatarUrl: string | null };
 
 const rowClass =
-  "flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground hover:bg-black/[0.04]";
+  "flex items-center gap-3 rounded-xl px-3 py-2 text-sm text-foreground hover:bg-foreground/[0.04]";
 
 function Badge({ count, label }: { count: number; label: string }) {
   if (count === 0) return null;

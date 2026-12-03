@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 // Piezas de interfaz compartidas, para que todas las pantallas se vean igual.
 
 export const inputClass =
-  "w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/10 placeholder:text-muted/60 disabled:bg-black/[0.03] disabled:text-muted";
+  "w-full rounded-xl border border-border bg-surface px-4 py-2.5 text-sm outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/10 placeholder:text-muted/60 disabled:bg-foreground/[0.03] disabled:text-muted";
 
 export const labelClass = "text-sm font-medium text-foreground";
 
@@ -19,7 +19,7 @@ export const blockPrimaryClass =
   "w-full rounded-lg bg-accent px-3 py-2 text-sm font-semibold text-accent-foreground hover:brightness-110 disabled:opacity-60";
 
 export const blockSecondaryClass =
-  "w-full rounded-lg bg-black/[0.06] px-3 py-2 text-sm font-semibold text-foreground hover:bg-black/[0.1] disabled:opacity-60";
+  "w-full rounded-lg bg-foreground/[0.06] px-3 py-2 text-sm font-semibold text-foreground hover:bg-foreground/[0.1] disabled:opacity-60";
 
 export function PageHeader({
   title,
@@ -51,8 +51,8 @@ const PILL_TONES = {
   success: "bg-emerald-50 text-emerald-700",
   warning: "bg-amber-50 text-amber-800",
   danger: "bg-red-50 text-red-700",
-  gold: "bg-gold/15 text-[#7a5c2e]",
-  neutral: "bg-black/[0.05] text-muted",
+  gold: "bg-gold/15 text-gold-strong",
+  neutral: "bg-foreground/[0.05] text-muted",
 } as const;
 
 export type PillTone = keyof typeof PILL_TONES;

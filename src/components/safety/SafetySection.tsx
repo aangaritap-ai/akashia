@@ -23,7 +23,7 @@ export default async function SafetySection({ userId }: { userId: string }) {
       {pending !== null && (
         <Link
           href="/dashboard/moderacion"
-          className="flex items-center justify-between rounded-xl border border-gold/60 px-4 py-3 text-sm font-semibold text-accent hover:bg-black/[0.03]"
+          className="flex items-center justify-between rounded-xl border border-gold/60 px-4 py-3 text-sm font-semibold text-accent hover:bg-foreground/[0.03]"
         >
           {t("moderation")}
           <span className="text-xs font-normal text-muted">

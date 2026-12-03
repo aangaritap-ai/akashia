@@ -98,8 +98,8 @@ function NameInput({
                 role="option"
                 aria-selected={i === active}
                 onClick={() => onPick(f)}
-                className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-foreground hover:bg-black/[0.05] ${
-                  i === active ? "bg-black/[0.05]" : ""
+                className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-foreground hover:bg-foreground/[0.05] ${
+                  i === active ? "bg-foreground/[0.05]" : ""
                 }`}
               >
                 <Avatar name={f.name} src={f.avatarUrl} size="sm" />

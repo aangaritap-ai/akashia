@@ -24,7 +24,7 @@ const KINDS = {
   CONNECTION_ACCEPTED: { icon: IconCheck, tone: "bg-emerald-600" },
   EVENT_REMINDER: { icon: IconCalendar, tone: "bg-pink-600" },
   STORY_LIKE: { icon: IconHeart, tone: "bg-red-600" },
-  GUARDIAN_INVITE: { icon: IconShield, tone: "bg-accent" },
+  GUARDIAN_INVITE: { icon: IconShield, tone: "bg-brand" },
   POST_REACTION: { icon: IconHeart, tone: "bg-red-600" },
   POST_COMMENT: { icon: IconComment, tone: "bg-emerald-600" },
   NEW_REPORT: { icon: IconShield, tone: "bg-red-600" },
@@ -32,7 +32,7 @@ const KINDS = {
 } as const;
 
 const menuItemClass =
-  "w-full rounded-lg px-3 py-2 text-left text-sm text-foreground hover:bg-black/[0.05]";
+  "w-full rounded-lg px-3 py-2 text-left text-sm text-foreground hover:bg-foreground/[0.05]";
 
 // El texto del aviso, en el idioma de quien mira y con el nombre de la persona
 // en negrilla. Los avisos sin persona muestran lo que se guardó.
@@ -74,7 +74,7 @@ function Item({
     "block w-full text-left text-sm leading-snug text-foreground [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-xl";
 
   return (
-    <li className="relative flex gap-3 rounded-xl p-2 hover:bg-black/[0.04]">
+    <li className="relative flex gap-3 rounded-xl p-2 hover:bg-foreground/[0.04]">
       <span className="relative shrink-0 self-start">
         {n.actor ? (
           <>
@@ -136,7 +136,7 @@ function Item({
           type="button"
           onClick={onRemove}
           aria-label={t("delete")}
-          className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs text-muted hover:bg-black/[0.06] hover:text-red-600"
+          className="relative z-10 flex h-6 w-6 items-center justify-center rounded-full text-xs text-muted hover:bg-foreground/[0.06] hover:text-red-600"
         >
           ✕
         </button>
@@ -264,7 +264,7 @@ export default function NotificationList({
             onClick={() => setMenu(menu === "closed" ? "open" : "closed")}
             aria-label={t("options")}
             aria-expanded={menu !== "closed"}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-black/[0.05]"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-muted hover:bg-foreground/[0.05]"
           >
             <IconDots />
           </button>
@@ -322,7 +322,7 @@ export default function NotificationList({
             className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
               onlyUnread === tab.unread
                 ? "bg-accent/10 text-accent"
-                : "text-foreground hover:bg-black/[0.05]"
+                : "text-foreground hover:bg-foreground/[0.05]"
             }`}
           >
             {tab.label}

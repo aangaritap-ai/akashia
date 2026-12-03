@@ -6,6 +6,7 @@ import { splitName } from "@/lib/contact";
 import { profileSelect } from "@/lib/profile";
 import InstallCard from "@/components/install/InstallCard";
 import NotificationsCard from "@/components/push/NotificationsCard";
+import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ProfileForm from "@/components/ProfileForm";
 import DeleteAccountSection from "@/components/DeleteAccountSection";
@@ -73,6 +74,7 @@ export default async function ProfilePage({
         </div>
         <LanguageSwitcher remember />
       </div>
+      <ThemeSwitcher />
       <NotificationsCard />
       <InstallCard />
       <SafetySection userId={user.id} />

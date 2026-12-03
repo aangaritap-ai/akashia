@@ -37,7 +37,7 @@ export default function ProfileHeader({
           className="h-36 sm:h-48 w-full object-cover"
         />
       ) : (
-        <div className="relative h-28 sm:h-36 bg-accent">
+        <div className="relative h-28 sm:h-36 bg-brand">
           <div
             aria-hidden="true"
             className="absolute -top-16 right-10 w-56 h-56 rounded-full bg-gold/30 blur-3xl"
@@ -70,7 +70,7 @@ export default function ProfileHeader({
             {name}
           </h1>
           {motto && (
-            <p className="font-display text-lg text-[#7a5c2e] mt-1 [overflow-wrap:anywhere]">
+            <p className="font-display text-lg text-gold-strong mt-1 [overflow-wrap:anywhere]">
               “{motto}”
             </p>
           )}

@@ -32,7 +32,7 @@ export default function LogoutButton({
           await action();
         })
       }
-      className="w-9 h-9 flex items-center justify-center rounded-full text-muted hover:text-red-600 hover:bg-black/[0.04] disabled:opacity-50"
+      className="w-9 h-9 flex items-center justify-center rounded-full text-muted hover:text-red-600 hover:bg-foreground/[0.04] disabled:opacity-50"
     >
       <IconLogout />
     </button>

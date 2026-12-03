@@ -44,7 +44,7 @@ export default function GoogleSignIn({ callbackUrl }: { callbackUrl: string }) {
       <form action={continueWithGoogle} className="flex flex-col gap-2">
         <button
           type="submit"
-          className="flex items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:bg-black/[0.03]"
+          className="flex items-center justify-center gap-3 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-foreground shadow-sm hover:bg-foreground/[0.03]"
         >
           <GoogleMark />
           {t("continueGoogle")}

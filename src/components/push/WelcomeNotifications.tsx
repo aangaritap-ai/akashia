@@ -97,7 +97,7 @@ export default function WelcomeNotifications() {
         <button
           type="button"
           onClick={later}
-          className="rounded-xl px-4 py-3 text-sm text-muted hover:bg-black/[0.04]"
+          className="rounded-xl px-4 py-3 text-sm text-muted hover:bg-foreground/[0.04]"
         >
           {t("later")}
         </button>

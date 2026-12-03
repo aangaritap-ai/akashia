@@ -36,7 +36,7 @@ export default async function GuardianConfirmPage({
       </Link>
       <Link
         href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}&email=${encodeURIComponent(guardian.email)}`}
-        className="rounded-lg border border-border px-5 py-3 text-sm font-semibold hover:bg-black/[0.03]"
+        className="rounded-lg border border-border px-5 py-3 text-sm font-semibold hover:bg-foreground/[0.03]"
       >
         {t("haveAccount")}
       </Link>

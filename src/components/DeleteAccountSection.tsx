@@ -82,7 +82,7 @@ export default function DeleteAccountSection({
           </label>
           <button
             type="submit"
-            className="self-start rounded-xl bg-red-700 px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110"
+            className="self-start rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:brightness-110"
           >
             {t("submit")}
           </button>

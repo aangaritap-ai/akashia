@@ -219,7 +219,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-6 py-20 bg-accent text-accent-foreground">
+      <section className="px-6 py-20 bg-brand text-brand-foreground">
         <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col gap-4">
             <div className="text-xs font-semibold tracking-[0.16em] uppercase text-gold">
@@ -228,17 +228,17 @@ export default function Home() {
             <h2 className="font-display font-medium text-3xl sm:text-4xl leading-tight">
               {t("trustTitle")}
             </h2>
-            <p className="text-accent-foreground/75 leading-relaxed">
+            <p className="text-brand-foreground/75 leading-relaxed">
               {t("trustBody")}
             </p>
           </div>
           <ul className="flex flex-col gap-4">
             {safeguards.map((s) => (
               <li key={s} className="flex gap-3 items-start">
-                <span className="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-gold text-accent flex items-center justify-center">
+                <span className="mt-0.5 w-6 h-6 shrink-0 rounded-full bg-gold text-brand flex items-center justify-center">
                   <IconCheck className="w-3.5 h-3.5" />
                 </span>
-                <span className="text-sm leading-relaxed text-accent-foreground/90">
+                <span className="text-sm leading-relaxed text-brand-foreground/90">
                   {t(s)}
                 </span>
               </li>

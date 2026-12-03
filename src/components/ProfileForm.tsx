@@ -150,7 +150,7 @@ export default function ProfileForm({
       onSubmit={onSubmit}
       className="reveal rounded-2xl border border-border bg-surface overflow-hidden shadow-sm"
     >
-      <div className="relative h-32 sm:h-40 bg-accent overflow-hidden">
+      <div className="relative h-32 sm:h-40 bg-brand overflow-hidden">
         {values.coverUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img

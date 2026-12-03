@@ -84,7 +84,7 @@ export default async function ModerationPage() {
             </dl>
 
             {r.excerpt && (
-              <blockquote className="max-h-48 overflow-y-auto rounded-xl bg-black/[0.04] px-3 py-2 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
+              <blockquote className="max-h-48 overflow-y-auto rounded-xl bg-foreground/[0.04] px-3 py-2 text-sm whitespace-pre-line [overflow-wrap:anywhere]">
                 {r.excerpt}
               </blockquote>
             )}

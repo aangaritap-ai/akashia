@@ -158,7 +158,7 @@ export default function PostComposer({
                 setDone(null);
                 setOpen(true);
               }}
-              className="min-w-0 flex-1 truncate rounded-full bg-black/[0.05] px-4 py-2.5 text-left text-sm text-muted hover:bg-black/[0.08]"
+              className="min-w-0 flex-1 truncate rounded-full bg-foreground/[0.05] px-4 py-2.5 text-left text-sm text-muted hover:bg-foreground/[0.08]"
             >
               {/* En celular no cabe el nombre. */}
               <span className="sm:hidden">{t("promptShort")}</span>

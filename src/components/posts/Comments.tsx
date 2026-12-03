@@ -117,7 +117,7 @@ export default function Comments({
             <li key={c.id} className="flex gap-2.5">
               <Avatar name={c.author.name} src={c.author.avatarUrl} size="sm" />
               <div className="min-w-0">
-                <div className="rounded-2xl bg-black/[0.04] px-3 py-2">
+                <div className="rounded-2xl bg-foreground/[0.04] px-3 py-2">
                   <Link
                     href={`/memorial/${c.author.id}`}
                     className="text-sm font-semibold text-foreground hover:underline"

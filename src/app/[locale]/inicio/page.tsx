@@ -19,6 +19,8 @@ import InstallCard from "@/components/install/InstallCard";
 import NotificationsCard from "@/components/push/NotificationsCard";
 import WelcomeNotifications from "@/components/push/WelcomeNotifications";
 import FeedMore from "@/components/inicio/FeedMore";
+import FirstSteps from "@/components/inicio/FirstSteps";
+import { firstSteps } from "@/lib/first-steps-db";
 import { FEED_MAX, FEED_PAGE, feedSize } from "@/lib/feed-size";
 import ShortcutsSidebar from "@/components/inicio/ShortcutsSidebar";
 import UpcomingEvents from "@/components/inicio/UpcomingEvents";
@@ -77,6 +79,7 @@ export default async function HomePage({
     ]);
 
   if (!me) redirect("/login");
+  const steps = await firstSteps(userId);
   const hasMore = messages.length > size && size < FEED_MAX;
   const shown = messages.slice(0, size);
   const t = await getTranslations("home");
@@ -101,6 +104,7 @@ export default async function HomePage({
 
         <div className="min-w-0 flex flex-col gap-4 lg:col-start-2 lg:row-start-1">
           <NotificationsCard dismissible />
+          <FirstSteps userId={userId} done={steps} />
           <InstallCard dismissible />
           <div className="rounded-2xl border border-border bg-surface px-4 py-4 shadow-sm">
             <StoriesBar groups={storyGroups} me={me} />

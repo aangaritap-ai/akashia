@@ -60,7 +60,7 @@ export default function UpcomingEvents({ events }: { events: UpcomingDate[] }) {
                 <span
                   className={`block text-xs ${
                     event.daysUntil === 0
-                      ? "font-semibold text-[#7a5c2e]"
+                      ? "font-semibold text-gold-strong"
                       : "text-muted"
                   }`}
                 >

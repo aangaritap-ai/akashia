@@ -40,7 +40,7 @@ export default function JoinGate({
         </Link>
         <Link
           href={`/login?callbackUrl=${back}`}
-          className="w-full rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-black/[0.03]"
+          className="w-full rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-foreground/[0.03]"
         >
           {t("haveAccount")}
         </Link>

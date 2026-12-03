@@ -41,7 +41,7 @@ export default function DashboardNav() {
             className={`flex flex-col items-center gap-0.5 px-0.5 sm:px-3 py-1.5 rounded-lg text-[10px] sm:text-[11px] whitespace-nowrap ${
               active
                 ? "bg-accent/10 text-accent"
-                : "text-muted hover:text-foreground hover:bg-black/[0.03]"
+                : "text-muted hover:text-foreground hover:bg-foreground/[0.03]"
             }`}
           >
             <Icon className="w-5 h-5" />

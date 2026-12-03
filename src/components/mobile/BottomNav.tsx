@@ -24,7 +24,7 @@ import { Link, usePathname, useRouter } from "@/i18n/navigation";
 type Icon = ComponentType<{ className?: string }>;
 
 const row =
-  "flex w-full items-center gap-4 rounded-2xl px-3 py-3 text-left text-[15px] hover:bg-black/[0.04]";
+  "flex w-full items-center gap-4 rounded-2xl px-3 py-3 text-left text-[15px] hover:bg-foreground/[0.04]";
 
 function RowIcon({ icon: Glyph }: { icon: Icon }) {
   return (

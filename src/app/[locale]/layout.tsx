@@ -6,6 +6,8 @@ import { Outfit, Public_Sans } from "next/font/google";
 import "../globals.css";
 import AppHeader from "@/components/AppHeader";
 import AppIntro from "@/components/AppIntro";
+import { THEME_SCRIPT } from "@/components/theme/theme";
+import { ThemeSync } from "@/components/theme/ThemeSwitcher";
 import InstallCapture from "@/components/install/InstallCapture";
 import OfflineSupport from "@/components/OfflineSupport";
 import { routing } from "@/i18n/routing";
@@ -44,7 +46,10 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#faf6ef",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#faf6ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#14120f" },
+  ],
 };
 
 export default async function RootLayout({
@@ -62,8 +67,10 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <AppIntro />
         <NextIntlClientProvider>
+          <ThemeSync />
           <InstallCapture />
           <OfflineSupport />
           <AppHeader />

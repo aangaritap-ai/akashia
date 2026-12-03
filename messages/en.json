@@ -923,5 +923,25 @@
     "allowing": "Turning on...",
     "later": "Not now",
     "failed": "It couldn’t be turned on. Check your connection and try again."
+  },
+  "theme": {
+    "label": "Appearance",
+    "hint": "Automatic follows your phone’s theme.",
+    "auto": "Automatic",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "steps": {
+    "title": "Getting started",
+    "progress": "{done} of {total} done",
+    "photo": "Add your photo",
+    "photoHint": "So your family recognizes you.",
+    "follow": "Follow someone",
+    "followHint": "See their stories and choose them for your capsules.",
+    "share": "Share something",
+    "shareHint": "A photo or a few words on your page.",
+    "capsule": "Create your first capsule",
+    "capsuleHint": "A message that arrives at the right moment.",
+    "dismiss": "Dismiss the guide"
   }
 }

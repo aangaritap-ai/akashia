@@ -49,7 +49,7 @@ export default async function AppHeader() {
           </span>
           <Link
             href="/login"
-            className="px-2 sm:px-3 py-1.5 rounded-lg whitespace-nowrap text-muted hover:text-foreground hover:bg-black/[0.04]"
+            className="px-2 sm:px-3 py-1.5 rounded-lg whitespace-nowrap text-muted hover:text-foreground hover:bg-foreground/[0.04]"
           >
             {common("signIn")}
           </Link>
@@ -92,7 +92,7 @@ export default async function AppHeader() {
           href="/dashboard/connections"
           aria-label={t("search")}
           title={t("search")}
-          className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-black/[0.04] hover:text-foreground lg:hidden"
+          className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-foreground/[0.04] hover:text-foreground lg:hidden"
         >
           <IconSearch />
         </Link>
