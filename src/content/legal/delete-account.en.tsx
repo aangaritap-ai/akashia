@@ -42,6 +42,7 @@ export default function DeleteAccountEn() {
           dates, reactions, comments, follows and notifications.
         </li>
         <li>Your personal page and the messages left on it.</li>
+        <li>Your chat conversations, for the other person too.</li>
       </ul>
 
       <h2>What is kept</h2>

@@ -71,6 +71,9 @@ model User {
   reportsReceived Report[]  @relation("Reported")
   commentReactions  CommentReaction[]
   pushSubscriptions PushSubscription[]
+  conversationsA     Conversation[]     @relation("ConversationA")
+  conversationsB     Conversation[]     @relation("ConversationB")
+  chatMessages       ChatMessage[]
 
   // Grace period between guardians reaching quorum and capsules actually
   // being delivered, so a mistaken or malicious confirmation can be undone.
@@ -278,6 +281,48 @@ model PushSubscription {
   @@index([userId])
 }
 
+enum ConversationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+// Chat entre dos personas. Los identificadores van en orden (userA < userB):
+// una sola conversación por pareja. Las reglas están en src/lib/chat-db.ts.
+model Conversation {
+  id            String             @id @default(cuid())
+  userAId       String
+  userA         User               @relation("ConversationA", fields: [userAId], references: [id], onDelete: Cascade)
+  userBId       String
+  userB         User               @relation("ConversationB", fields: [userBId], references: [id], onDelete: Cascade)
+  // Quién escribió primero (una de las dos).
+  requesterId   String
+  status        ConversationStatus @default(PENDING)
+  createdAt     DateTime           @default(now())
+  lastMessageAt DateTime           @default(now())
+  userAReadAt   DateTime?
+  userBReadAt   DateTime?
+  messages      ChatMessage[]
+
+  @@unique([userAId, userBId])
+  @@index([userAId, lastMessageAt])
+  @@index([userBId, lastMessageAt])
+}
+
+model ChatMessage {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  text           String
+  imageUrl       String?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+  @@index([senderId])
+}
+
 model PasswordResetToken {
   id        String    @id @default(cuid())
   userId    String
@@ -443,6 +488,7 @@ enum ReportTarget {
   COMMENT
   STORY
   PET
+  MESSAGE
 }
 
 enum ReportReason {

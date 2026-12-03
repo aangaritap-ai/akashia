@@ -42,6 +42,9 @@ Familia y amigos pueden dejarte mensajes y fotos, hoy o después. Tú decides qu
 HUELLITAS
 Una página para tu mascota, en vida o en su memoria.
 
+CHAT
+Escríbele a quien quieras, con texto y fotos. Si aún no se siguen, tu mensaje llega como solicitud y la otra persona decide si la acepta.
+
 HISTORIAS Y FECHAS ESPECIALES
 Comparte fotos y videos cortos con quienes te siguen, durante 24 horas. Guarda los cumpleaños y aniversarios para no olvidarlos.
 
@@ -80,6 +83,9 @@ Family and friends can leave you messages and photos, today or later. You decide
 PAW PRINTS
 A page for your pet, in life or in their memory.
 
+CHAT
+Message anyone, with text and photos. If you don’t follow each other yet, your message arrives as a request and the other person decides whether to accept it.
+
 STORIES AND SPECIAL DATES
 Share photos and short videos with your followers for 24 hours. Keep birthdays and anniversaries so you never forget them.
 
@@ -108,7 +114,7 @@ una contraseña nueva, y completa sus datos. Pega el correo y la contraseña en
 Play Console (no me los mandes) con estas instrucciones:
 
 ```
-Sign in with email and password (not with Google). Open https://akashia.app/en/login if the app shows Spanish. Report and block buttons appear on every post, comment, story, profile and pet page. Blocked users and account deletion are in Profile (your photo, top right).
+Sign in with email and password (not with Google). Open https://akashia.app/en/login if the app shows Spanish. Report and block buttons appear on every post, comment, story, chat message, profile and pet page. Blocked users and account deletion are in Profile (your photo, top right).
 ```
 
 ### Anuncios
@@ -165,10 +171,10 @@ Datos que se recopilan (marca *recopilados*, no *compartidos*):
 | Número de teléfono | Solo para temas de la cuenta | Sí | Cuenta |
 | Dirección | Ciudad | Sí | Cuenta, funciones |
 | Otra información personal | Fecha de nacimiento (solo comprobar edad, **no se guarda**: marca procesamiento efímero), cumpleaños opcional, frase y texto del perfil | Sí la edad; lo demás no | Cuenta, seguridad |
-| Fotos | Perfil, portada, publicaciones, historias, mascotas | No | Funciones |
+| Fotos | Perfil, portada, publicaciones, historias, mascotas, chat | No | Funciones |
 | Videos | Historias y cápsulas | No | Funciones |
 | Grabaciones de voz o sonido | Cápsulas de audio | No | Funciones |
-| Otros mensajes en la app | Cápsulas y mensajes en páginas | No | Funciones |
+| Otros mensajes en la app | Cápsulas, mensajes en páginas y chat | No | Funciones |
 | Otro contenido generado por el usuario | Publicaciones, comentarios, historias, reportes | No | Funciones, seguridad |
 | Interacciones en la app | Seguimientos, reacciones, historias vistas, último ingreso | Sí | Funciones |
 | IDs de dispositivo u otros | Dirección para enviar avisos al celular, solo si se activan | No | Funciones, comunicaciones |

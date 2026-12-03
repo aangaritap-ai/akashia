@@ -46,14 +46,23 @@ self.addEventListener("push", (event) => {
     data = {};
   }
   event.waitUntil(
-    self.registration.showNotification(data.title || "Akashia", {
-      body: data.body || "",
-      icon: "/icons/192",
-      badge: "/icons/badge",
-      tag: data.tag,
-      vibrate: [200, 100, 200],
-      data: { url: data.url || "/inicio" },
-    })
+    Promise.all([
+      self.registration.showNotification(data.title || "Akashia", {
+        body: data.body || "",
+        icon: "/icons/192",
+        badge: "/icons/badge",
+        tag: data.tag,
+        renotify: Boolean(data.renotify && data.tag),
+        vibrate: [200, 100, 200],
+        data: { url: data.url || "/inicio" },
+      }),
+      // Las pantallas abiertas se actualizan enseguida.
+      self.clients
+        .matchAll({ type: "window", includeUncontrolled: true })
+        .then((windows) =>
+          windows.forEach((w) => w.postMessage({ type: "akashia:aviso" }))
+        ),
+    ])
   );
 });
 

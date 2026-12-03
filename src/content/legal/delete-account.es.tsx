@@ -45,6 +45,7 @@ export default function DeleteAccountEs() {
           seguimientos y avisos.
         </li>
         <li>Tu página personal y los mensajes que había en ella.</li>
+        <li>Tus conversaciones del chat, también para la otra persona.</li>
       </ul>
 
       <h2>Qué se conserva</h2>

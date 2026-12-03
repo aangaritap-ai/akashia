@@ -55,6 +55,8 @@ export type PushMessage = {
   body: string;
   url: string;
   tag: string;
+  /** Que vuelva a sonar aunque reemplace otro con la misma etiqueta. */
+  renotify?: boolean;
 };
 
 type Device = { endpoint: string; p256dh: string; auth: string };

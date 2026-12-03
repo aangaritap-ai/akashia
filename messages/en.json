@@ -613,7 +613,10 @@
     "tooManyReports": "Too many requests in a row. Try again later.",
     "ownReport": "You can’t report your own content.",
     "cannotSuspendModerator": "A moderator can’t be suspended.",
-    "noAccountToSuspend": "There’s no known account to suspend."
+    "noAccountToSuspend": "There’s no known account to suspend.",
+    "chatWaiting": "Your request hasn’t been accepted yet.",
+    "chatTextOnly": "A request can only contain text.",
+    "tooManyChat": "You sent many messages in a row. Wait a moment."
   },
   "language": {
     "label": "Language",
@@ -630,7 +633,8 @@
     "sharePost": "Share post",
     "page": "{name}’s page on Akashia",
     "pet": "{name}’s paw print on Akashia",
-    "mine": "Leave me a message on my Akashia page"
+    "mine": "Leave me a message on my Akashia page",
+    "message": "Message"
   },
   "email": {
     "hello": "Hello {name},",
@@ -683,7 +687,10 @@
     "adoption": "{name}'s adoption",
     "reportTitle": "New report",
     "reportBody": "There’s something to review in Moderation.",
-    "pushTest": "This is how Akashia’s notifications will reach you."
+    "pushTest": "This is how Akashia’s notifications will reach you.",
+    "chatRequest": "{name} wants to send you a message.",
+    "chatAccepted": "{name} accepted your message request.",
+    "chatPhoto": "Sent you a photo."
   },
   "mail": {
     "language": "Email language",
@@ -831,7 +838,8 @@
     "noBlocked": "You haven’t blocked anyone.",
     "contact": "Write to us: help, ideas or problems",
     "privacy": "Privacy policy",
-    "terms": "Terms of use"
+    "terms": "Terms of use",
+    "titleMESSAGE": "Report message"
   },
   "moderation": {
     "title": "Moderation",
@@ -871,7 +879,10 @@
     "resolvedTitle": "Recently handled",
     "doneREMOVED": "Removed",
     "doneSUSPENDED": "Account suspended",
-    "doneDISMISSED": "Dismissed"
+    "doneDISMISSED": "Dismissed",
+    "kindMESSAGE": "Chat message",
+    "removeMESSAGE": "Delete message",
+    "confirmRemoveMESSAGE": "The message will be deleted for both people. This can’t be undone."
   },
   "join": {
     "person": "Create your account to see {name}’s page and leave a message.",
@@ -922,7 +933,8 @@
     "allow": "Turn on notifications",
     "allowing": "Turning on...",
     "later": "Not now",
-    "failed": "It couldn’t be turned on. Check your connection and try again."
+    "failed": "It couldn’t be turned on. Check your connection and try again.",
+    "messages": "When someone messages you"
   },
   "theme": {
     "label": "Appearance",
@@ -943,5 +955,41 @@
     "capsule": "Create your first capsule",
     "capsuleHint": "A message that arrives at the right moment.",
     "dismiss": "Dismiss the guide"
+  },
+  "chat": {
+    "title": "Chat",
+    "open": "Chat",
+    "openUnread": "Chat: {count} to check",
+    "messages": "Messages",
+    "requests": "{count, plural, =0 {Requests} other {Requests (#)}}",
+    "requestsHint": "These are people you don’t follow and who don’t follow you. They won’t know you saw their message until you accept.",
+    "noRequests": "You have no message requests.",
+    "empty": "No conversations yet. Search for someone above to write to them.",
+    "searchPlaceholder": "Search someone to write to",
+    "noResults": "We couldn’t find anyone with that name.",
+    "you": "You: {text}",
+    "photo": "📷 Photo",
+    "unread": "Unread",
+    "waitingShort": "Request sent",
+    "back": "Back to chat",
+    "options": "Options",
+    "seeProfile": "See {name}’s page",
+    "older": "See earlier messages",
+    "asRequest": "Since you don’t follow each other yet, your message will reach {name} as a request: text only, and just one until it’s accepted.",
+    "startHint": "Write the first message to {name}.",
+    "waiting": "Request sent. You’ll be able to write more once {name} accepts.",
+    "incoming": "{name} wants to send you messages. If you accept, you can write to each other.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "blockOrReport": "Block or report",
+    "placeholder": "Write a message",
+    "send": "Send",
+    "addPhoto": "Add photo",
+    "removePhoto": "Remove photo",
+    "seePhoto": "View the photo",
+    "closePhoto": "Close the photo",
+    "seen": "Seen",
+    "deleteForBoth": "Delete for both",
+    "failed": "That didn’t work. Please try again."
   }
 }

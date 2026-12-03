@@ -21,7 +21,8 @@ type Target = {
   reportedId: string | null;
   excerpt: string | null;
   imageUrl: string | null;
-  linkUrl: string;
+  /** Vacío en los mensajes del chat: nadie más puede abrirlos. */
+  linkUrl: string | null;
 };
 
 const MAX_EXCERPT = 2000;
@@ -62,6 +63,31 @@ async function findTarget(
         excerpt: joined(pet.name, pet.story),
         imageUrl: pet.photoUrl,
         linkUrl: `/huellitas/${id}`,
+      }
+    );
+  }
+
+  if (type === "MESSAGE") {
+    // Solo quien lo recibió, y solo ese mensaje.
+    const message = await db.chatMessage.findFirst({
+      where: {
+        id,
+        sender: visibleUser(viewerId),
+        conversation: { OR: [{ userAId: viewerId }, { userBId: viewerId }] },
+      },
+      select: {
+        senderId: true,
+        text: true,
+        imageUrl: true,
+        sender: { select: { name: true } },
+      },
+    });
+    return (
+      message && {
+        reportedId: message.senderId,
+        excerpt: joined(`${message.sender.name}: ${message.text}`),
+        imageUrl: message.imageUrl,
+        linkUrl: null,
       }
     );
   }
@@ -251,6 +277,15 @@ async function removeTarget(
   if (type === "COMMENT") {
     await db.postComment.deleteMany({ where: { id } });
     return [];
+  }
+  if (type === "MESSAGE") {
+    const message = await db.chatMessage.findUnique({
+      where: { id },
+      select: { imageUrl: true },
+    });
+    if (!message) return [];
+    await db.chatMessage.delete({ where: { id } });
+    return stored([message.imageUrl]);
   }
   if (type === "POST") {
     const message = await db.memorialMessage.findUnique({

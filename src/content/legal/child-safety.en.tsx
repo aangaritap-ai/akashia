@@ -42,7 +42,7 @@ export default function ChildSafetyEn() {
       <ul>
         <li>
           <strong>In the app:</strong> tap “Report” on a post, comment, story,
-          profile or pet page and choose “Puts a child at risk”. These reports
+          chat message, profile or pet page and choose “Puts a child at risk”. These reports
           are reviewed before any other.
         </li>
         <li>

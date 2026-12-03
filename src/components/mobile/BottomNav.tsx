@@ -118,6 +118,9 @@ export default function BottomNav({
       active ? "font-semibold text-accent" : "text-muted"
     }`;
 
+  // Dentro de una conversación, la pantalla es para escribir.
+  if (pathname.startsWith("/chat/")) return null;
+
   return (
     <>
       <nav

@@ -7,6 +7,8 @@ import DashboardNav from "@/components/DashboardNav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NavHistoryButtons from "@/components/NavHistoryButtons";
 import BottomNav from "@/components/mobile/BottomNav";
+import ChatLink from "@/components/chat/ChatLink";
+import { chatPending } from "@/lib/chat-db";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { IconSearch } from "@/components/icons";
 import { pendingReceivedCount } from "@/lib/connections";
@@ -27,6 +29,7 @@ export default async function AppHeader() {
           select: { name: true, avatarUrl: true, isModerator: true },
         }),
         pendingReceivedCount(session.user.id),
+        chatPending(session.user.id),
       ]).catch(() => null)
     : null;
   const me = data?.[1];
@@ -96,8 +99,10 @@ export default async function AppHeader() {
         >
           <IconSearch />
         </Link>
+        <ChatLink initial={data[3]} className="-ml-1 lg:hidden" />
 
         <div className="hidden lg:flex items-center gap-2 shrink-0">
+          <ChatLink initial={data[3]} />
           <NotificationBell unread={unreadCount} />
 
           <Link

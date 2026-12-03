@@ -44,7 +44,7 @@ export default function ChildSafetyEs() {
       <ul>
         <li>
           <strong>Dentro de la app:</strong> toca “Reportar” en una publicación,
-          comentario, historia, perfil o página de mascota y elige “Pone en
+          comentario, historia, mensaje del chat, perfil o página de mascota y elige “Pone en
           riesgo a un menor”. Estos reportes se revisan antes que los demás.
         </li>
         <li>

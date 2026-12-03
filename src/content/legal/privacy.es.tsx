@@ -31,7 +31,7 @@ export default function PrivacyEs() {
         <li>
           <strong>Lo que creas:</strong> cápsulas (texto, audio o video),
           mensajes y fotos en páginas memoriales, historias, fechas especiales,
-          reacciones y comentarios.
+          reacciones, comentarios y los mensajes y fotos del chat.
         </li>
         <li>
           <strong>Edad:</strong> al crear la cuenta pedimos tu fecha de
@@ -151,6 +151,12 @@ export default function PrivacyEs() {
         </li>
         <li>
           <strong>Fechas especiales:</strong> solo tú.
+        </li>
+        <li>
+          <strong>Chat:</strong> solo las dos personas de la conversación. Si
+          reportas un mensaje, quien modera ve ese mensaje. No está cifrado de
+          extremo a extremo. Al borrar un mensaje desaparece para ambas; al
+          eliminar una cuenta se borran sus conversaciones.
         </li>
         <li>
           <strong>Bloqueos y reportes:</strong> solo tú ves a quién bloqueaste.

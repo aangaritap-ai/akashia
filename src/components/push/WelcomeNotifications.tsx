@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { answer, useAnswered } from "@/components/push/invite";
 import { usePush } from "@/components/push/store";
-import { IconComment, IconHeart, IconUsers } from "@/components/icons";
+import { IconChat, IconComment, IconHeart, IconUsers } from "@/components/icons";
 import { LogoMark } from "@/components/Logo";
 import { primaryButtonClass } from "@/components/ui";
 
@@ -27,6 +27,7 @@ const reasons = [
   { icon: IconHeart, key: "reactions" },
   { icon: IconComment, key: "comments" },
   { icon: IconUsers, key: "followers" },
+  { icon: IconChat, key: "messages" },
 ] as const;
 
 /**

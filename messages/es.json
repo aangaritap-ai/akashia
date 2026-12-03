@@ -613,7 +613,10 @@
     "tooManyReports": "Hiciste muchas solicitudes seguidas. Intenta de nuevo más tarde.",
     "ownReport": "No puedes reportar algo tuyo.",
     "cannotSuspendModerator": "No se puede suspender a quien modera.",
-    "noAccountToSuspend": "No hay una cuenta conocida para suspender."
+    "noAccountToSuspend": "No hay una cuenta conocida para suspender.",
+    "chatWaiting": "Tu solicitud aún no ha sido aceptada.",
+    "chatTextOnly": "En una solicitud solo se puede enviar texto.",
+    "tooManyChat": "Enviaste muchos mensajes seguidos. Espera un momento."
   },
   "language": {
     "label": "Idioma",
@@ -630,7 +633,8 @@
     "sharePost": "Compartir publicación",
     "page": "La página de {name} en Akashia",
     "pet": "La huellita de {name} en Akashia",
-    "mine": "Déjame un mensaje en mi página de Akashia"
+    "mine": "Déjame un mensaje en mi página de Akashia",
+    "message": "Mensaje"
   },
   "email": {
     "hello": "Hola {name},",
@@ -683,7 +687,10 @@
     "adoption": "Adopción de {name}",
     "reportTitle": "Reporte nuevo",
     "reportBody": "Hay algo por revisar en Moderación.",
-    "pushTest": "Así te llegarán los avisos de Akashia."
+    "pushTest": "Así te llegarán los avisos de Akashia.",
+    "chatRequest": "{name} quiere enviarte un mensaje.",
+    "chatAccepted": "{name} aceptó tu solicitud de mensaje.",
+    "chatPhoto": "Te envió una foto."
   },
   "mail": {
     "language": "Idioma del correo",
@@ -831,7 +838,8 @@
     "noBlocked": "No has bloqueado a nadie.",
     "contact": "Escríbenos: ayuda, ideas o problemas",
     "privacy": "Política de privacidad",
-    "terms": "Términos de uso"
+    "terms": "Términos de uso",
+    "titleMESSAGE": "Reportar mensaje"
   },
   "moderation": {
     "title": "Moderación",
@@ -871,7 +879,10 @@
     "resolvedTitle": "Atendidos recientemente",
     "doneREMOVED": "Retirado",
     "doneSUSPENDED": "Cuenta suspendida",
-    "doneDISMISSED": "Descartado"
+    "doneDISMISSED": "Descartado",
+    "kindMESSAGE": "Mensaje del chat",
+    "removeMESSAGE": "Borrar mensaje",
+    "confirmRemoveMESSAGE": "Se borra el mensaje para las dos personas. No se puede deshacer."
   },
   "join": {
     "person": "Crea tu cuenta para ver la página de {name} y dejarle un mensaje.",
@@ -922,7 +933,8 @@
     "allow": "Activar avisos",
     "allowing": "Activando...",
     "later": "Ahora no",
-    "failed": "No se pudo activar. Revisa tu conexión e inténtalo de nuevo."
+    "failed": "No se pudo activar. Revisa tu conexión e inténtalo de nuevo.",
+    "messages": "Cuando te escriban"
   },
   "theme": {
     "label": "Apariencia",
@@ -943,5 +955,41 @@
     "capsule": "Crea tu primera cápsula",
     "capsuleHint": "Un mensaje que llegará en el momento justo.",
     "dismiss": "Cerrar la guía"
+  },
+  "chat": {
+    "title": "Chat",
+    "open": "Chat",
+    "openUnread": "Chat: {count} por revisar",
+    "messages": "Mensajes",
+    "requests": "{count, plural, =0 {Solicitudes} other {Solicitudes (#)}}",
+    "requestsHint": "Son personas que aún no sigues ni te siguen. No sabrán que viste su mensaje hasta que aceptes.",
+    "noRequests": "No tienes solicitudes de mensaje.",
+    "empty": "Todavía no tienes conversaciones. Busca a alguien arriba para escribirle.",
+    "searchPlaceholder": "Buscar a quién escribirle",
+    "noResults": "No encontramos a nadie con ese nombre.",
+    "you": "Tú: {text}",
+    "photo": "📷 Foto",
+    "unread": "Sin leer",
+    "waitingShort": "Solicitud enviada",
+    "back": "Volver al chat",
+    "options": "Opciones",
+    "seeProfile": "Ver la página de {name}",
+    "older": "Ver mensajes anteriores",
+    "asRequest": "Como aún no se siguen, tu mensaje le llegará a {name} como solicitud: solo texto, y uno hasta que la acepte.",
+    "startHint": "Escribe el primer mensaje para {name}.",
+    "waiting": "Solicitud enviada. Podrás escribir más cuando {name} la acepte.",
+    "incoming": "{name} quiere enviarte mensajes. Si aceptas, podrán escribirse.",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "blockOrReport": "Bloquear o reportar",
+    "placeholder": "Escribe un mensaje",
+    "send": "Enviar",
+    "addPhoto": "Agregar foto",
+    "removePhoto": "Quitar foto",
+    "seePhoto": "Ver la foto",
+    "closePhoto": "Cerrar la foto",
+    "seen": "Visto",
+    "deleteForBoth": "Eliminar para ambos",
+    "failed": "No se pudo completar. Inténtalo de nuevo."
   }
 }

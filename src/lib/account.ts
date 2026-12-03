@@ -88,6 +88,19 @@ export async function removeAccount(
     });
   }
 
+  const photos = await db.chatMessage.findMany({
+    where: {
+      imageUrl: { not: null },
+      conversation: { OR: [{ userAId: userId }, { userBId: userId }] },
+    },
+    select: { imageUrl: true },
+  });
+  for (const { imageUrl } of photos) {
+    if (imageUrl && isStorageUrl(imageUrl) && new URL(imageUrl).pathname.startsWith("/chat/")) {
+      files.push(imageUrl);
+    }
+  }
+
   await db.user.delete({ where: { id: userId } });
   return { files };
 }

@@ -37,7 +37,7 @@ export default function PrivacyEn() {
         <li>
           <strong>What you create:</strong> capsules (text, audio or video),
           messages and photos on memorial pages, stories, special dates,
-          reactions and comments.
+          reactions, comments, and chat messages and photos.
         </li>
         <li>
           <strong>Age:</strong> when you create your account we ask for your date
@@ -154,6 +154,12 @@ export default function PrivacyEn() {
         </li>
         <li>
           <strong>Special dates:</strong> only you.
+        </li>
+        <li>
+          <strong>Chat:</strong> only the two people in the conversation. If you
+          report a message, whoever moderates sees that message. It is not
+          end-to-end encrypted. Deleting a message removes it for both; deleting
+          an account deletes its conversations.
         </li>
         <li>
           <strong>Blocks and reports:</strong> only you can see who you blocked.

@@ -350,6 +350,31 @@ export function IconDots({ className = base }: IconProps) {
   );
 }
 
+export function IconChat({ className = base }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M12 3.5c-4.8 0-8.5 3.4-8.5 7.8 0 2.5 1.2 4.6 3.1 6.1V21l3.2-1.8c.7.1 1.4.2 2.2.2 4.8 0 8.5-3.4 8.5-7.9S16.8 3.5 12 3.5z" />
+      <path d="M8.2 13.3l2.8-3 2.2 2 2.6-2.8" />
+    </svg>
+  );
+}
+
+export function IconSend({ className = base }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
+      <path d="M3.4 20.4l18-8.4-18-8.4v6.5L15 12 3.4 13.9z" />
+    </svg>
+  );
+}
+
 export function IconSearch({ className = base }: IconProps) {
   return (
     <svg

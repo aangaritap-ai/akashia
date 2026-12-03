@@ -6,6 +6,7 @@ export const REPORT_TARGETS = [
   "COMMENT",
   "STORY",
   "PET",
+  "MESSAGE",
 ] as const;
 
 export type ReportKind = (typeof REPORT_TARGETS)[number];
