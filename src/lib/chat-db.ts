@@ -9,6 +9,7 @@ import {
   type Inbox,
   type InboxRow,
 } from "@/lib/chat";
+import { isOnline } from "@/lib/presence";
 import { isStorageUrl } from "@/lib/uploads";
 import { visibleUser } from "@/lib/visibility";
 
@@ -24,6 +25,17 @@ import { visibleUser } from "@/lib/visibility";
 type Db = Prisma.TransactionClient;
 
 const personSelect = { id: true, name: true, avatarUrl: true } as const;
+const presentSelect = { ...personSelect, onlineAt: true, showOnline: true } as const;
+
+type Present = ChatPerson & { onlineAt: Date | null; showOnline: boolean };
+
+/** La persona tal como se muestra; "en línea" solo si ya conversamos. */
+const shown = (p: Present, accepted: boolean): ChatPerson => ({
+  id: p.id,
+  name: p.name,
+  avatarUrl: p.avatarUrl,
+  online: accepted && isOnline(p),
+});
 
 const pairOf = (a: string, b: string) =>
   a < b ? { userAId: a, userBId: b } : { userAId: b, userBId: a };
@@ -211,9 +223,9 @@ export async function openConversation(
 ): Promise<ConversationView | null> {
   const conversation = await myConversation(me, conversationId, db);
   if (!conversation) return null;
-  const person = await db.user.findUniqueOrThrow({
+  const other = await db.user.findUniqueOrThrow({
     where: { id: otherId(conversation, me) },
-    select: personSelect,
+    select: presentSelect,
   });
   const take = Math.min(Math.max(limit, CHAT_PAGE), CHAT_MAX);
   const rows = await db.chatMessage.findMany({
@@ -235,7 +247,7 @@ export async function openConversation(
   const state = stateFor(conversation, me)!;
   return {
     id: conversation.id,
-    person,
+    person: shown(other, state === "accepted"),
     state,
     asRequest: false,
     hasOlder: rows.length > take && take < CHAT_MAX,
@@ -249,6 +261,10 @@ export async function openConversation(
       text: m.text,
       imageUrl: m.imageUrl,
       createdAt: m.createdAt.toISOString(),
+      likes:
+        m.senderId === me
+          ? { mine: m.senderLiked, theirs: m.recipientLiked }
+          : { mine: m.recipientLiked, theirs: m.senderLiked },
     })),
   };
 }
@@ -276,8 +292,8 @@ async function myRows(me: string, db: Db) {
   return db.conversation.findMany({
     where: mineWhere(me),
     include: {
-      userA: { select: personSelect },
-      userB: { select: personSelect },
+      userA: { select: presentSelect },
+      userB: { select: presentSelect },
       messages: { orderBy: { createdAt: "desc" }, take: 1 },
     },
     orderBy: { lastMessageAt: "desc" },
@@ -287,16 +303,18 @@ async function myRows(me: string, db: Db) {
 
 /** Mis conversaciones y las solicitudes que esperan respuesta. */
 export async function inbox(me: string, db: Db = prisma): Promise<Inbox> {
-  const result: Inbox = { conversations: [], requests: [] };
+  const result: Inbox = { conversations: [], requests: [], contacts: [] };
   for (const c of await myRows(me, db)) {
     const state = stateFor(c, me);
     const last = c.messages[0];
     if (!state || !last) continue;
     const read = myReadAt(c, me);
     const mine = last.senderId === me;
+    const person = shown(c.userAId === me ? c.userB : c.userA, state === "accepted");
+    if (state === "accepted") result.contacts.push(person);
     const row: InboxRow = {
       id: c.id,
-      person: c.userAId === me ? c.userB : c.userA,
+      person,
       text: last.text,
       hasPhoto: Boolean(last.imageUrl),
       mine,
@@ -306,6 +324,8 @@ export async function inbox(me: string, db: Db = prisma): Promise<Inbox> {
     };
     result[state === "incoming" ? "requests" : "conversations"].push(row);
   }
+  // En línea primero; el resto sigue por la conversación más reciente.
+  result.contacts.sort((a, b) => Number(b.online) - Number(a.online));
   return result;
 }
 
@@ -313,6 +333,37 @@ export async function inbox(me: string, db: Db = prisma): Promise<Inbox> {
 export async function chatPending(me: string, db: Db = prisma) {
   const { conversations, requests } = await inbox(me, db);
   return conversations.filter((c) => c.unread).length + requests.length;
+}
+
+/**
+ * Pone o quita mi corazón en un mensaje de una conversación aceptada. Dice si
+ * hay que avisarle a quien lo escribió (solo la primera vez).
+ */
+export async function likeMessage(
+  me: string,
+  messageId: string,
+  liked: boolean,
+  db: Db = prisma
+): Promise<{ notify: boolean } | null> {
+  const message = await db.chatMessage.findFirst({
+    where: {
+      id: messageId,
+      conversation: { AND: [{ status: "ACCEPTED" }, mineWhere(me)] },
+    },
+    select: { senderId: true },
+  });
+  if (!message) return null;
+  const own = message.senderId === me;
+  await db.chatMessage.update({
+    where: { id: messageId },
+    data: own ? { senderLiked: liked } : { recipientLiked: liked },
+  });
+  if (own || !liked) return { notify: false };
+  const claimed = await db.chatMessage.updateMany({
+    where: { id: messageId, likeNotified: false },
+    data: { likeNotified: true },
+  });
+  return { notify: claimed.count > 0 };
 }
 
 /**

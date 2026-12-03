@@ -7,6 +7,7 @@ import { profileSelect } from "@/lib/profile";
 import InstallCard from "@/components/install/InstallCard";
 import NotificationsCard from "@/components/push/NotificationsCard";
 import ThemeSwitcher from "@/components/theme/ThemeSwitcher";
+import OnlineToggle from "@/components/chat/OnlineToggle";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ProfileForm from "@/components/ProfileForm";
 import DeleteAccountSection from "@/components/DeleteAccountSection";
@@ -30,6 +31,7 @@ export default async function ProfilePage({
       phone: true,
       avatarUrl: true,
       createdAt: true,
+      showOnline: true,
       ...profileSelect,
     },
   });
@@ -75,6 +77,7 @@ export default async function ProfilePage({
         <LanguageSwitcher remember />
       </div>
       <ThemeSwitcher />
+      <OnlineToggle initial={user.showOnline} />
       <NotificationsCard />
       <InstallCard />
       <SafetySection userId={user.id} />

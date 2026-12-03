@@ -1,47 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { useLive } from "@/components/chat/useLive";
+import { toggleDock } from "@/components/chat/dock-store";
+import { refreshPending, usePending } from "@/components/chat/pending-store";
 import { IconChat } from "@/components/icons";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /** El ícono del chat en la cabecera, con cuántas conversaciones esperan. */
 export default function ChatLink({
   initial,
+  dock = false,
   className = "",
 }: {
   initial: number;
+  /** En el computador abre el panel de mensajes en lugar de ir a la página. */
+  dock?: boolean;
   className?: string;
 }) {
   const t = useTranslations("chat");
   const pathname = usePathname();
-  const [count, setCount] = useState(initial);
-
-  async function refresh() {
-    const res = await fetch("/api/chat/unread").catch(() => null);
-    if (res?.ok) setCount((await res.json()).count);
-  }
+  const count = usePending(initial);
 
   // Al cambiar de página puede haber cambiado (por ejemplo, tras leer).
   useEffect(() => {
-    let alive = true;
-    fetch("/api/chat/unread")
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => alive && setCount(data.count))
-      .catch(() => {});
-    return () => {
-      alive = false;
-    };
+    refreshPending();
   }, [pathname]);
-
-  useLive(refresh, () => 60_000);
 
   return (
     <Link
       href="/chat"
-      aria-label={count > 0 ? t("openUnread", { count }) : t("open")}
+      aria-label={count > 0 ? t("openUnread", { count }) : t("title")}
       title={t("title")}
+      onClick={(e) => {
+        const modified = e.metaKey || e.ctrlKey || e.shiftKey;
+        if (!dock || modified || pathname.startsWith("/chat")) return;
+        e.preventDefault();
+        toggleDock();
+      }}
       className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted hover:bg-foreground/[0.04] hover:text-foreground ${className}`}
     >
       <IconChat />

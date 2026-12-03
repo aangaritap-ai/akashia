@@ -44,6 +44,9 @@ model User {
   guardians           Guardian[]           @relation("OwnerGuardians")
   guardianRoles       Guardian[]           @relation("GuardianAccount")
   isDeceased          Boolean              @default(false)
+  // "En línea": cuándo se le vio usando la app, y si deja que se muestre.
+  onlineAt            DateTime?
+  showOnline          Boolean              @default(true)
   passwordResetTokens PasswordResetToken[]
   memorialMessages    MemorialMessage[]    @relation("MessageOwner")
   messagesWritten     MemorialMessage[]    @relation("MessageAuthor")
@@ -318,6 +321,11 @@ model ChatMessage {
   text           String
   imageUrl       String?
   createdAt      DateTime     @default(now())
+  // El corazón de cada una de las dos personas (doble toque).
+  senderLiked    Boolean      @default(false)
+  recipientLiked Boolean      @default(false)
+  // El autor ya fue avisado; quitarlo y ponerlo no repite el aviso.
+  likeNotified   Boolean      @default(false)
 
   @@index([conversationId, createdAt])
   @@index([senderId])

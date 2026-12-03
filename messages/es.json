@@ -690,7 +690,8 @@
     "pushTest": "Así te llegarán los avisos de Akashia.",
     "chatRequest": "{name} quiere enviarte un mensaje.",
     "chatAccepted": "{name} aceptó tu solicitud de mensaje.",
-    "chatPhoto": "Te envió una foto."
+    "chatPhoto": "Te envió una foto.",
+    "chatLiked": "A {name} le gustó tu mensaje."
   },
   "mail": {
     "language": "Idioma del correo",
@@ -990,6 +991,25 @@
     "closePhoto": "Cerrar la foto",
     "seen": "Visto",
     "deleteForBoth": "Eliminar para ambos",
-    "failed": "No se pudo completar. Inténtalo de nuevo."
+    "failed": "No se pudo completar. Inténtalo de nuevo.",
+    "online": "En línea",
+    "activeNow": "Activo ahora",
+    "viewProfile": "Ver perfil",
+    "like": "Me gusta",
+    "unlike": "Quitar me gusta",
+    "sendHeart": "Enviar un corazón",
+    "compose": "Mensaje nuevo",
+    "contacts": "Con quienes conversas",
+    "requestsTitle": "Solicitudes",
+    "backToMessages": "Ver mensajes",
+    "backHome": "Volver a Inicio",
+    "people": "Escribir a alguien",
+    "searchMessages": "Buscar mensajes",
+    "expand": "Abrir en grande",
+    "closeWindow": "Cerrar la conversación",
+    "collapse": "Recoger mensajes",
+    "unfold": "Desplegar mensajes",
+    "onlineLabel": "Mostrar cuando estoy en línea",
+    "onlineHint": "Un punto verde, solo para quienes tienen una conversación contigo."
   }
 }

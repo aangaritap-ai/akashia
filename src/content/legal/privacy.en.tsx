@@ -162,6 +162,11 @@ export default function PrivacyEn() {
           an account deletes its conversations.
         </li>
         <li>
+          <strong>Online status:</strong> we keep when you have the app open to
+          show a green dot to people who have an accepted conversation with you.
+          You can hide it in your profile.
+        </li>
+        <li>
           <strong>Blocks and reports:</strong> only you can see who you blocked.
           Reports are seen by whoever moderates Akashia; the reported person
           isn’t told who sent them. We share them with the authorities when the

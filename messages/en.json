@@ -690,7 +690,8 @@
     "pushTest": "This is how Akashia’s notifications will reach you.",
     "chatRequest": "{name} wants to send you a message.",
     "chatAccepted": "{name} accepted your message request.",
-    "chatPhoto": "Sent you a photo."
+    "chatPhoto": "Sent you a photo.",
+    "chatLiked": "{name} liked your message."
   },
   "mail": {
     "language": "Email language",
@@ -990,6 +991,25 @@
     "closePhoto": "Close the photo",
     "seen": "Seen",
     "deleteForBoth": "Delete for both",
-    "failed": "That didn’t work. Please try again."
+    "failed": "That didn’t work. Please try again.",
+    "online": "Online",
+    "activeNow": "Active now",
+    "viewProfile": "View profile",
+    "like": "Like",
+    "unlike": "Remove like",
+    "sendHeart": "Send a heart",
+    "compose": "New message",
+    "contacts": "People you chat with",
+    "requestsTitle": "Requests",
+    "backToMessages": "See messages",
+    "backHome": "Back to Home",
+    "people": "Message someone",
+    "searchMessages": "Search messages",
+    "expand": "Open full screen",
+    "closeWindow": "Close conversation",
+    "collapse": "Minimize messages",
+    "unfold": "Expand messages",
+    "onlineLabel": "Show when I’m online",
+    "onlineHint": "A green dot, only for people you have a conversation with."
   }
 }

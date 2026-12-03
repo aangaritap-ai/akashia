@@ -16,6 +16,8 @@ export type ChatPerson = {
   id: string;
   name: string;
   avatarUrl: string | null;
+  /** Está usando la app ahora (solo en conversaciones aceptadas). */
+  online?: boolean;
 };
 
 export type ChatMessageView = {
@@ -24,6 +26,8 @@ export type ChatMessageView = {
   text: string;
   imageUrl: string | null;
   createdAt: string;
+  /** El corazón de cada quien. */
+  likes: { mine: boolean; theirs: boolean };
 };
 
 export type ConversationView = {
@@ -51,4 +55,9 @@ export type InboxRow = {
   waiting: boolean;
 };
 
-export type Inbox = { conversations: InboxRow[]; requests: InboxRow[] };
+export type Inbox = {
+  conversations: InboxRow[];
+  requests: InboxRow[];
+  /** Con quienes ya converso, primero quienes están en línea. */
+  contacts: ChatPerson[];
+};

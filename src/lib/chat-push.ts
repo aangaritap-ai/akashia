@@ -15,7 +15,8 @@ const MAX_PREVIEW = 120;
 
 export type ChatNotice =
   | { kind: "message"; messageId: string }
-  | { kind: "accepted"; conversationId: string; by: string };
+  | { kind: "accepted"; conversationId: string; by: string }
+  | { kind: "liked"; messageId: string; by: string };
 
 export async function sendChatNotice(
   notice: ChatNotice,
@@ -36,6 +37,14 @@ export async function sendChatNotice(
     conversationId = row.conversationId;
     fromId = row.senderId;
     message = row;
+  } else if (notice.kind === "liked") {
+    const row = await db.chatMessage.findUnique({
+      where: { id: notice.messageId },
+      select: { conversationId: true },
+    });
+    if (!row) return 0;
+    conversationId = row.conversationId;
+    fromId = notice.by;
   } else {
     conversationId = notice.conversationId;
     fromId = notice.by;
@@ -50,7 +59,11 @@ export async function sendChatNotice(
   // Rechazada: no se avisa nada.
   if (conversation.status === "DECLINED") return 0;
   const readAt = toA ? conversation.userAReadAt : conversation.userBReadAt;
-  if (message && readAt && Date.now() - readAt.getTime() < WATCHING_MS) {
+  if (
+    notice.kind !== "accepted" &&
+    readAt &&
+    Date.now() - readAt.getTime() < WATCHING_MS
+  ) {
     return 0;
   }
 
@@ -83,10 +96,12 @@ export async function sendChatNotice(
   const body =
     notice.kind === "accepted"
       ? texts("chatAccepted", { name: from.name })
-      : // Una solicitud no muestra lo escrito hasta que se acepta.
-        request
-        ? texts("chatRequest", { name: from.name })
-        : preview || texts("chatPhoto");
+      : notice.kind === "liked"
+        ? texts("chatLiked", { name: from.name })
+        : // Una solicitud no muestra lo escrito hasta que se acepta.
+          request
+          ? texts("chatRequest", { name: from.name })
+          : preview || texts("chatPhoto");
 
   return sendToUser(
     toId,

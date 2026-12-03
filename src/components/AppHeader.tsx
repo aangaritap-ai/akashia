@@ -8,6 +8,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import NavHistoryButtons from "@/components/NavHistoryButtons";
 import BottomNav from "@/components/mobile/BottomNav";
 import ChatLink from "@/components/chat/ChatLink";
+import ChatDock from "@/components/chat/dock/ChatDock";
 import { chatPending } from "@/lib/chat-db";
 import NotificationBell from "@/components/notifications/NotificationBell";
 import { IconSearch } from "@/components/icons";
@@ -26,7 +27,7 @@ export default async function AppHeader() {
         }),
         prisma.user.findUnique({
           where: { id: session.user.id },
-          select: { name: true, avatarUrl: true, isModerator: true },
+          select: { id: true, name: true, avatarUrl: true, isModerator: true },
         }),
         pendingReceivedCount(session.user.id),
         chatPending(session.user.id),
@@ -102,7 +103,7 @@ export default async function AppHeader() {
         <ChatLink initial={data[3]} className="-ml-1 lg:hidden" />
 
         <div className="hidden lg:flex items-center gap-2 shrink-0">
-          <ChatLink initial={data[3]} />
+          <ChatLink initial={data[3]} dock />
           <NotificationBell unread={unreadCount} />
 
           <Link
@@ -129,6 +130,10 @@ export default async function AppHeader() {
       </div>
 
     </header>
+    <ChatDock
+      me={{ id: me.id, name: me.name, avatarUrl: me.avatarUrl }}
+      initialCount={data[3]}
+    />
     <BottomNav
       me={{ name: me.name, avatarUrl: me.avatarUrl }}
       unread={unreadCount}

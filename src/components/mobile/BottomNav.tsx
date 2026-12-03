@@ -118,8 +118,8 @@ export default function BottomNav({
       active ? "font-semibold text-accent" : "text-muted"
     }`;
 
-  // Dentro de una conversación, la pantalla es para escribir.
-  if (pathname.startsWith("/chat/")) return null;
+  // El chat ocupa toda la pantalla, como una aplicación de mensajes.
+  if (pathname === "/chat" || pathname.startsWith("/chat/")) return null;
 
   return (
     <>

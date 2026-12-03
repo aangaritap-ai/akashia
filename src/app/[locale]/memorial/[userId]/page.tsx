@@ -10,7 +10,7 @@ import { withActivity } from "@/lib/posts-db";
 import FollowButton from "@/components/FollowButton";
 import JoinGate from "@/components/JoinGate";
 import ShareButton from "@/components/ShareButton";
-import { IconChat } from "@/components/icons";
+import MessageButton from "@/components/chat/MessageButton";
 import { requireContact } from "@/lib/require-contact";
 import MemorialMessageForm from "@/components/MemorialMessageForm";
 import MessageCard from "@/components/MessageCard";
@@ -158,13 +158,7 @@ export default async function MemorialPage({
               />
             )}
             <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-              <Link
-                href={`/chat/nuevo/${owner.id}`}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-accent hover:border-accent"
-              >
-                <IconChat className="h-4 w-4" />
-                {share("message")}
-              </Link>
+              <MessageButton userId={owner.id} />
               <ShareButton
                 path={`/memorial/${owner.id}`}
                 text={share("page", { name: owner.name })}

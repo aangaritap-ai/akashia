@@ -159,6 +159,11 @@ export default function PrivacyEs() {
           eliminar una cuenta se borran sus conversaciones.
         </li>
         <li>
+          <strong>En línea:</strong> guardamos cuándo tienes la app abierta para
+          mostrar un punto verde a quienes tienen una conversación aceptada
+          contigo. Puedes ocultarlo en tu perfil.
+        </li>
+        <li>
           <strong>Bloqueos y reportes:</strong> solo tú ves a quién bloqueaste.
           Los reportes los ve quien modera Akashia; a la persona reportada no se
           le dice quién fue. Los compartimos con las autoridades si la ley lo
