@@ -9,6 +9,7 @@ import { followBetween } from "@/lib/connections";
 import { withActivity } from "@/lib/posts-db";
 import FollowButton from "@/components/FollowButton";
 import JoinGate from "@/components/JoinGate";
+import ShareButton from "@/components/ShareButton";
 import { requireContact } from "@/lib/require-contact";
 import MemorialMessageForm from "@/components/MemorialMessageForm";
 import MessageCard from "@/components/MessageCard";
@@ -120,6 +121,7 @@ export default async function MemorialPage({
   if (!owner) notFound();
   const posts = await withActivity(owner.memorialMessages, viewerId);
   const t = await getTranslations("personPage");
+  const share = await getTranslations("share");
   const locale = await getLocale();
 
   // Solo quien tiene sesión puede seguir.
@@ -155,6 +157,10 @@ export default async function MemorialPage({
               />
             )}
             <div className="flex flex-wrap items-start justify-end gap-x-4 gap-y-2">
+              <ShareButton
+                path={`/memorial/${owner.id}`}
+                text={share("page", { name: owner.name })}
+              />
               <ReportButton
                 type="USER"
                 id={owner.id}

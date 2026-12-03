@@ -36,7 +36,13 @@ export default function Avatar({
   if (src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={name} className={`${base} object-cover`} />
+      <img
+        src={src}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        className={`${base} object-cover`}
+      />
     );
   }
 

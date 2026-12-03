@@ -36,7 +36,8 @@
     "logout": "Salir",
     "back": "Atrás",
     "forward": "Adelante",
-    "logoHome": "Akashia, inicio"
+    "logoHome": "Akashia, inicio",
+    "search": "Buscar personas"
   },
   "nav": {
     "home": "Inicio",
@@ -169,7 +170,9 @@
     "noDatesSoon": "No tienes fechas en los próximos {days} días.",
     "addDate": "Agregar una fecha",
     "seeAllDates": "Ver las {count} fechas",
-    "seeAndAdd": "Ver todas y agregar"
+    "seeAndAdd": "Ver todas y agregar",
+    "more": "Ver más",
+    "loadingMore": "Cargando..."
   },
   "stories": {
     "label": "Historias",
@@ -619,7 +622,15 @@
   "share": {
     "imageAlt": "Akashia — Deja tu huella en quienes amas",
     "imageText": "Deja mensajes para las personas que amas, entregados en el momento que elijas.",
-    "appDescription": "Deja tu huella en quienes amas."
+    "appDescription": "Deja tu huella en quienes amas.",
+    "share": "Compartir",
+    "copied": "Enlace copiado",
+    "copyThis": "Copia este enlace:",
+    "post": "Mira esta publicación en Akashia",
+    "sharePost": "Compartir publicación",
+    "page": "La página de {name} en Akashia",
+    "pet": "La huellita de {name} en Akashia",
+    "mine": "Déjame un mensaje en mi página de Akashia"
   },
   "email": {
     "hello": "Hola {name},",
@@ -883,5 +894,34 @@
     "disable": "Desactivar en este aparato",
     "failed": "No se pudo completar. Revisa tu conexión e inténtalo de nuevo.",
     "dismiss": "Cerrar la invitación"
+  },
+  "tabs": {
+    "label": "Menú principal",
+    "create": "Crear",
+    "createTitle": "¿Qué quieres crear?",
+    "newPost": "Publicación",
+    "newStory": "Historia (dura 24 horas)",
+    "newCapsule": "Cápsula para el futuro",
+    "newPet": "Página de una mascota",
+    "newDate": "Fecha especial",
+    "notices": "Avisos",
+    "noticesUnread": "Avisos: {count} sin leer",
+    "profile": "Perfil",
+    "seeMyPage": "Ver mi página",
+    "settings": "Mi perfil y ajustes",
+    "moderation": "Moderación",
+    "logout": "Cerrar sesión",
+    "confirmLogout": "¿Cerrar sesión?"
+  },
+  "welcome": {
+    "title": "Activa los avisos",
+    "body": "Para que tu celular suene cuando pase algo importante. Puedes apagarlos cuando quieras desde tu perfil.",
+    "reactions": "Cuando reaccionen a lo que compartes",
+    "comments": "Cuando te comenten",
+    "followers": "Cuando alguien quiera seguirte",
+    "allow": "Activar avisos",
+    "allowing": "Activando...",
+    "later": "Ahora no",
+    "failed": "No se pudo activar. Revisa tu conexión e inténtalo de nuevo."
   }
 }

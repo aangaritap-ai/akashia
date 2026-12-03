@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import { cloneElement, type ReactElement, type SVGProps } from "react";
 
 // Logo de Akashia: una huella dactilar con forma de corazón.
 // Una sola fuente de verdad para el encabezado, la landing, el favicon,
@@ -80,6 +80,7 @@ export function heartPrintSvg({
   variant = "simple",
   size,
   className,
+  draw = false,
 }: {
   clipId: string;
   ridge: string;
@@ -87,6 +88,8 @@ export function heartPrintSvg({
   variant?: HeartPrintVariant;
   size?: number;
   className?: string;
+  /** Las crestas se dibujan una tras otra (animación de entrada). */
+  draw?: boolean;
 }): ReactElement {
   const c = CONFIG[variant];
   const paths: ReactElement[] = [];
@@ -155,7 +158,17 @@ export function heartPrintSvg({
         strokeLinecap="round"
         clipPath={`url(#${clipId})`}
       >
-        {paths}
+        {draw
+          ? paths.map((path, i) =>
+              cloneElement(path as ReactElement<SVGProps<SVGPathElement>>, {
+                pathLength: 1,
+                // La animación usa los trazos: sin los cortes decorativos.
+                strokeDasharray: undefined,
+                className: "intro-ridge",
+                style: { animationDelay: `${i * 40}ms` },
+              })
+            )
+          : paths}
       </g>
     </svg>
   );

@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { petSubtitle } from "@/lib/pets";
 import { withActivity } from "@/lib/posts-db";
 import JoinGate from "@/components/JoinGate";
+import ShareButton from "@/components/ShareButton";
 import MemorialMessageForm from "@/components/MemorialMessageForm";
 import { requireContact } from "@/lib/require-contact";
 import MessageCard from "@/components/MessageCard";
@@ -88,6 +89,7 @@ export default async function PetPage({
 
   const t = await getTranslations("petsPage");
   const common = await getTranslations("common");
+  const share = await getTranslations("share");
   const petText = await getTranslations("pets");
   const locale = await getLocale();
 
@@ -111,6 +113,12 @@ export default async function PetPage({
             >
               {pet.owner.name}
             </Link>
+          </span>
+          <span className="ml-auto">
+            <ShareButton
+              path={`/huellitas/${pet.id}`}
+              text={share("pet", { name: pet.name })}
+            />
           </span>
           {isOwner ? (
             <Link

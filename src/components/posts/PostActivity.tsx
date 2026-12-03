@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { IconComment } from "@/components/icons";
 import Comments from "@/components/posts/Comments";
+import ShareButton from "@/components/ShareButton";
 import ReactionButton from "@/components/posts/ReactionButton";
 import { postAnchor, type Activity } from "@/lib/posts";
 
@@ -17,15 +18,19 @@ export default function PostActivity({
   messageId,
   initial,
   signedIn,
+  sharePath,
   children,
 }: {
   messageId: string;
   initial: Activity;
   signedIn: boolean;
+  /** La dirección de la publicación, si se puede compartir. */
+  sharePath?: string;
   /** Lo que va a la derecha (borrar la publicación). */
   children?: ReactNode;
 }) {
   const t = useTranslations("comments");
+  const share = useTranslations("share");
   const [count, setCount] = useState(initial.comments);
   // Al llegar desde un aviso, los comentarios ya salen abiertos.
   const linked = useSyncExternalStore(
@@ -58,6 +63,15 @@ export default function PostActivity({
           <IconComment className="w-[18px] h-[18px]" />
           <span>{count}</span>
         </button>
+        {sharePath && (
+          <ShareButton
+            path={sharePath}
+            text={share("post")}
+            label={share("sharePost")}
+            iconOnly
+            className="flex items-center rounded-full border border-border px-3 py-1.5 text-muted transition hover:bg-black/[0.03]"
+          />
+        )}
         {children && <div className="ml-auto">{children}</div>}
       </div>
       {open && (

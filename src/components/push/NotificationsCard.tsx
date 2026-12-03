@@ -2,44 +2,17 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
+import { answer, useAnswered } from "@/components/push/invite";
 import { usePush } from "@/components/push/store";
 import { IconBell } from "@/components/icons";
 import { blockSecondaryClass, primaryButtonClass } from "@/components/ui";
 
-const HIDDEN_KEY = "akashia:avisos-oculto";
-const listeners = new Set<() => void>();
-let hiddenNow = false;
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-function readHidden() {
-  if (hiddenNow) return true;
-  try {
-    return localStorage.getItem(HIDDEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function hide() {
-  hiddenNow = true;
-  try {
-    localStorage.setItem(HIDDEN_KEY, "1");
-  } catch {
-    // Sin almacenamiento, queda oculta hasta recargar.
-  }
-  listeners.forEach((listener) => listener());
-}
+const noChanges = () => () => {};
 
 /** En iPhone solo hay avisos con la aplicación instalada. */
 function useIsApple() {
   return useSyncExternalStore(
-    subscribe,
+    noChanges,
     () => /iPhone|iPad|iPod/.test(navigator.userAgent),
     () => false
   );
@@ -56,7 +29,7 @@ export default function NotificationsCard({
 }) {
   const t = useTranslations("push");
   const { state, busy, failed, enable, disable } = usePush();
-  const hidden = useSyncExternalStore(subscribe, readHidden, () => true);
+  const hidden = useAnswered("card");
   const apple = useIsApple();
   const [test, setTest] = useState<"idle" | "sending" | "sent" | "failed">(
     "idle"
@@ -145,7 +118,7 @@ export default function NotificationsCard({
       {dismissible && (
         <button
           type="button"
-          onClick={hide}
+          onClick={() => answer("card")}
           aria-label={t("dismiss")}
           title={t("dismiss")}
           className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xl leading-none text-muted hover:bg-black/[0.05] hover:text-foreground"

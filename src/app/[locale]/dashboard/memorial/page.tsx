@@ -2,6 +2,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import CopyLinkButton from "@/components/CopyLinkButton";
+import ShareButton from "@/components/ShareButton";
 import MessageCard from "@/components/MessageCard";
 import PostComposer from "@/components/PostComposer";
 import ProfileHeader from "@/components/ProfileHeader";
@@ -27,6 +28,7 @@ export default async function MemorialSettingsPage() {
 
   const posts = await withActivity(messages, userId);
   const t = await getTranslations("myPage");
+  const share = await getTranslations("share");
   const locale = await getLocale();
   const url = `${process.env.APP_URL || "http://localhost:3000"}/memorial/${userId}`;
 
@@ -48,7 +50,10 @@ export default async function MemorialSettingsPage() {
           </div>
           <code className="block mt-1 text-sm text-muted truncate">{url}</code>
         </div>
-        <CopyLinkButton url={url} />
+        <div className="flex shrink-0 flex-col items-end gap-2">
+          <CopyLinkButton url={url} />
+          <ShareButton path={`/memorial/${userId}`} text={share("mine")} />
+        </div>
       </div>
 
       <Link

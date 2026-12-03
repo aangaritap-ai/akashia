@@ -36,7 +36,8 @@
     "logout": "Log out",
     "back": "Back",
     "forward": "Forward",
-    "logoHome": "Akashia, home"
+    "logoHome": "Akashia, home",
+    "search": "Find people"
   },
   "nav": {
     "home": "Home",
@@ -169,7 +170,9 @@
     "noDatesSoon": "No dates in the next {days} days.",
     "addDate": "Add a date",
     "seeAllDates": "See all {count} dates",
-    "seeAndAdd": "See all and add"
+    "seeAndAdd": "See all and add",
+    "more": "See more",
+    "loadingMore": "Loading..."
   },
   "stories": {
     "label": "Stories",
@@ -619,7 +622,15 @@
   "share": {
     "imageAlt": "Akashia — Leave your mark on those you love",
     "imageText": "Leave messages for the people you love, delivered at the moment you choose.",
-    "appDescription": "Leave your mark on those you love."
+    "appDescription": "Leave your mark on those you love.",
+    "share": "Share",
+    "copied": "Link copied",
+    "copyThis": "Copy this link:",
+    "post": "See this post on Akashia",
+    "sharePost": "Share post",
+    "page": "{name}’s page on Akashia",
+    "pet": "{name}’s paw print on Akashia",
+    "mine": "Leave me a message on my Akashia page"
   },
   "email": {
     "hello": "Hello {name},",
@@ -883,5 +894,34 @@
     "disable": "Turn off on this device",
     "failed": "That didn’t work. Check your connection and try again.",
     "dismiss": "Dismiss"
+  },
+  "tabs": {
+    "label": "Main menu",
+    "create": "Create",
+    "createTitle": "What do you want to create?",
+    "newPost": "Post",
+    "newStory": "Story (lasts 24 hours)",
+    "newCapsule": "Capsule for the future",
+    "newPet": "A pet’s page",
+    "newDate": "Special date",
+    "notices": "Alerts",
+    "noticesUnread": "Alerts: {count} unread",
+    "profile": "Profile",
+    "seeMyPage": "See my page",
+    "settings": "My profile and settings",
+    "moderation": "Moderation",
+    "logout": "Log out",
+    "confirmLogout": "Log out?"
+  },
+  "welcome": {
+    "title": "Turn on notifications",
+    "body": "So your phone lets you know when something matters. You can turn them off any time from your profile.",
+    "reactions": "When someone reacts to what you share",
+    "comments": "When someone comments",
+    "followers": "When someone wants to follow you",
+    "allow": "Turn on notifications",
+    "allowing": "Turning on...",
+    "later": "Not now",
+    "failed": "It couldn’t be turned on. Check your connection and try again."
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 /**
  * unsupported: este navegador no puede. unavailable: faltan las claves en el
@@ -14,14 +14,49 @@ export type PushState =
   | "off"
   | "on";
 
+// Marca de "los apagué a propósito": sin ella, con el permiso ya dado, los
+// avisos se vuelven a activar solos al entrar.
+const DISABLED_KEY = "akashia:avisos-desactivados";
+
+type Snapshot = { state: PushState; busy: boolean; failed: boolean };
+
+const initial: Snapshot = { state: "checking", busy: false, failed: false };
+let snapshot = initial;
+let checking: Promise<void> | null = null;
+const listeners = new Set<() => void>();
+
+function update(next: Partial<Snapshot>) {
+  snapshot = { ...snapshot, ...next };
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 const supported = () =>
   "serviceWorker" in navigator &&
   "PushManager" in window &&
   "Notification" in window;
 
-async function currentSubscription() {
-  const registration = await navigator.serviceWorker.ready;
-  return registration.pushManager.getSubscription();
+function turnedOff() {
+  try {
+    return localStorage.getItem(DISABLED_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function rememberTurnedOff(value: boolean) {
+  try {
+    if (value) localStorage.setItem(DISABLED_KEY, "1");
+    else localStorage.removeItem(DISABLED_KEY);
+  } catch {
+    // Sin almacenamiento, se decide en cada visita.
+  }
 }
 
 async function publicKey(): Promise<string | null> {
@@ -35,12 +70,63 @@ function keyBytes(key: string) {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
-function save(subscription: PushSubscription) {
-  return fetch("/api/push", {
+/** Registra este aparato. El permiso ya tiene que estar dado. */
+async function register(key: string) {
+  const registration = await navigator.serviceWorker.ready;
+  const subscription =
+    (await registration.pushManager.getSubscription()) ??
+    (await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: keyBytes(key),
+    }));
+  const res = await fetch("/api/push", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(subscription.toJSON()),
   });
+  if (!res.ok) throw new Error("no se guardó");
+}
+
+async function currentState(): Promise<PushState> {
+  if (!supported()) return "unsupported";
+  const key = await publicKey();
+  if (!key) return "unavailable";
+  if (Notification.permission === "denied") return "blocked";
+  if (Notification.permission !== "granted" || turnedOff()) return "off";
+  // Con el permiso dado queda activo; y si en este aparato entró otra cuenta,
+  // los avisos pasan a la de ahora.
+  await register(key);
+  return "on";
+}
+
+function refresh() {
+  checking ??= currentState()
+    .then((state) => update({ state }))
+    .catch(() => update({ state: "off" }))
+    .finally(() => {
+      checking = null;
+    });
+}
+
+async function enable() {
+  update({ busy: true, failed: false });
+  try {
+    // Aquí el celular muestra su pregunta de permiso.
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+      update({ state: permission === "denied" ? "blocked" : "off" });
+      return;
+    }
+    const key = await publicKey();
+    if (!key) throw new Error("sin clave");
+    rememberTurnedOff(false);
+    await register(key);
+    update({ state: "on" });
+  } catch {
+    update({ failed: true });
+  } finally {
+    update({ busy: false });
+  }
 }
 
 /** Deja de recibir en este aparato. Se usa también al cerrar sesión. */
@@ -56,73 +142,30 @@ export async function forgetDevice() {
     keepalive: true,
   });
   await subscription.unsubscribe();
+  update(initial);
+}
+
+async function disable() {
+  update({ busy: true, failed: false });
+  try {
+    rememberTurnedOff(true);
+    await forgetDevice();
+    update({ state: "off" });
+  } catch {
+    update({ failed: true });
+  } finally {
+    update({ busy: false });
+  }
 }
 
 export function usePush() {
-  const [state, setState] = useState<PushState>("checking");
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const check = useCallback(async (): Promise<PushState> => {
-    if (!supported()) return "unsupported";
-    if (!(await publicKey())) return "unavailable";
-    if (Notification.permission === "denied") return "blocked";
-    const subscription = await currentSubscription();
-    if (!subscription || Notification.permission !== "granted") return "off";
-    // Si en este aparato entró otra cuenta, los avisos pasan a la de ahora.
-    await save(subscription);
-    return "on";
-  }, []);
-
+  const current = useSyncExternalStore(
+    subscribe,
+    () => snapshot,
+    () => initial
+  );
   useEffect(() => {
-    let alive = true;
-    check()
-      .then((next) => alive && setState(next))
-      .catch(() => alive && setState("unsupported"));
-    return () => {
-      alive = false;
-    };
-  }, [check]);
-
-  async function enable() {
-    setBusy(true);
-    setFailed(false);
-    try {
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") {
-        setState(permission === "denied" ? "blocked" : "off");
-        return;
-      }
-      const key = await publicKey();
-      if (!key) throw new Error("sin clave");
-      const registration = await navigator.serviceWorker.ready;
-      const subscription =
-        (await registration.pushManager.getSubscription()) ??
-        (await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: keyBytes(key),
-        }));
-      if (!(await save(subscription)).ok) throw new Error("no se guardó");
-      setState("on");
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function disable() {
-    setBusy(true);
-    setFailed(false);
-    try {
-      await forgetDevice();
-      setState("off");
-    } catch {
-      setFailed(true);
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return { state, busy, failed, enable, disable };
+    refresh();
+  }, []);
+  return { ...current, enable, disable };
 }

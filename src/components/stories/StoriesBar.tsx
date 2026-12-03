@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Avatar from "@/components/Avatar";
+import { requestCreate, useCreateRequest } from "@/components/mobile/create-store";
 import StoryComposer from "@/components/stories/StoryComposer";
 import StoryViewer from "@/components/stories/StoryViewer";
 import type { StoryGroup } from "@/lib/stories";
@@ -88,6 +89,8 @@ export default function StoriesBar({
 }) {
   const [viewing, setViewing] = useState<number | null>(null);
   const [composing, setComposing] = useState(false);
+  // "Crear → Historia" en el menú de abajo.
+  const requested = useCreateRequest("story");
   const t = useTranslations("stories");
 
   const mine = groups.find((g) => g.isMine);
@@ -158,7 +161,14 @@ export default function StoriesBar({
           onClose={() => setViewing(null)}
         />
       )}
-      {composing && <StoryComposer onClose={() => setComposing(false)} />}
+      {(composing || requested) && (
+        <StoryComposer
+          onClose={() => {
+            setComposing(false);
+            if (requested) requestCreate(null);
+          }}
+        />
+      )}
     </section>
   );
 }

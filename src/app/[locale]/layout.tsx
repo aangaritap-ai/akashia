@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { Outfit, Public_Sans } from "next/font/google";
 import "../globals.css";
 import AppHeader from "@/components/AppHeader";
+import AppIntro from "@/components/AppIntro";
 import InstallCapture from "@/components/install/InstallCapture";
 import OfflineSupport from "@/components/OfflineSupport";
 import { routing } from "@/i18n/routing";
@@ -57,8 +58,11 @@ export default async function RootLayout({
     <html
       lang={locale}
       className={`${outfit.variable} ${publicSans.variable} h-full antialiased`}
+      // El script de la animación de entrada marca <html> antes de cargar.
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <AppIntro />
         <NextIntlClientProvider>
           <InstallCapture />
           <OfflineSupport />

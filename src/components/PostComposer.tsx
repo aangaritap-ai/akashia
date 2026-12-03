@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import Avatar from "@/components/Avatar";
 import { IconCamera, IconImage } from "@/components/icons";
+import { requestCreate, useCreateRequest } from "@/components/mobile/create-store";
 import { inputClass, primaryButtonClass } from "@/components/ui";
 import { useRouter } from "@/i18n/navigation";
 import { shrinkImage } from "@/lib/shrink-image";
@@ -15,14 +16,24 @@ const MAX_LENGTH = 2000;
 
 // "Crear publicación": escribe en la propia página; si es pública, aparece en el
 // feed.
-export default function PostComposer({ me }: { me: Me }) {
+export default function PostComposer({
+  me,
+  creatable = false,
+}: {
+  me: Me;
+  /** Es el que abre "Crear → Publicación" del menú de abajo (Inicio). */
+  creatable?: boolean;
+}) {
   const router = useRouter();
   const t = useTranslations("composer");
   const common = useTranslations("common");
   const messages = useTranslations("messages");
   const uploads = useTranslations("uploads");
   const camera = useTranslations("camera");
-  const [open, setOpen] = useState(false);
+  const [opened, setOpen] = useState(false);
+  const asked = useCreateRequest("post");
+  const requested = creatable && asked;
+  const open = opened || requested;
   const [text, setText] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [photo, setPhoto] = useState<{ file: File; preview: string } | null>(
@@ -47,6 +58,7 @@ export default function PostComposer({ me }: { me: Me }) {
   }
 
   function reset() {
+    if (requested) requestCreate(null);
     removePhoto();
     setText("");
     setIsPublic(true);

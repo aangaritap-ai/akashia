@@ -6,11 +6,12 @@ import PostActivity from "@/components/posts/PostActivity";
 import ReportButton from "@/components/safety/ReportButton";
 import { IconLock, IconPaw } from "@/components/icons";
 import { timeAgo } from "@/lib/format";
-import { postAnchor, type Activity } from "@/lib/posts";
+import { postAnchor, postLink, type Activity } from "@/lib/posts";
 
 type Message = {
   id: string;
   ownerId: string;
+  petId: string | null;
   authorId: string | null;
   authorName: string;
   message: string;
@@ -118,12 +119,20 @@ export default function MessageCard({
           <img
             src={m.imageUrl}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="w-full max-h-[28rem] object-cover rounded-xl"
           />
         </div>
       )}
 
-      <PostActivity messageId={m.id} initial={m.activity} signedIn={signedIn}>
+      <PostActivity
+        messageId={m.id}
+        initial={m.activity}
+        signedIn={signedIn}
+        // Lo privado no se comparte.
+        sharePath={m.isPublic ? postLink(m) : undefined}
+      >
         {(!mine || canDelete) && (
           <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
             {!mine && (

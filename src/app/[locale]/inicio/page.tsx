@@ -17,6 +17,9 @@ import { requireContact } from "@/lib/require-contact";
 import FollowRequests from "@/components/inicio/FollowRequests";
 import InstallCard from "@/components/install/InstallCard";
 import NotificationsCard from "@/components/push/NotificationsCard";
+import WelcomeNotifications from "@/components/push/WelcomeNotifications";
+import FeedMore from "@/components/inicio/FeedMore";
+import { FEED_MAX, FEED_PAGE, feedSize } from "@/lib/feed-size";
 import ShortcutsSidebar from "@/components/inicio/ShortcutsSidebar";
 import UpcomingEvents from "@/components/inicio/UpcomingEvents";
 import MessageCard from "@/components/MessageCard";
@@ -28,12 +31,14 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("home") };
 }
 
-const FEED_SIZE = 100;
 const MAX_SHORTCUTS = 8;
 const MAX_REQUESTS = 2;
 const personSelect = { id: true, name: true, avatarUrl: true } as const;
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: PageProps<"/[locale]/inicio">) {
+  const size = feedSize((await searchParams).ver);
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
   const userId = session.user.id;
@@ -64,13 +69,16 @@ export default async function HomePage() {
       }),
       getVisibleStories(userId),
       upcomingDates(userId),
-      publicMessages(FEED_SIZE, userId).then((list) =>
+      // Una de más, para saber si quedan.
+      publicMessages(size + 1, userId).then((list) =>
         withActivity(list, userId)
       ),
       followRequests(userId, MAX_REQUESTS),
     ]);
 
   if (!me) redirect("/login");
+  const hasMore = messages.length > size && size < FEED_MAX;
+  const shown = messages.slice(0, size);
   const t = await getTranslations("home");
 
   // En el celular las piezas van en una columna en este orden: instalar la app
@@ -80,6 +88,7 @@ export default async function HomePage() {
   return (
     <main className="flex-1 px-4 sm:px-6 py-6 sm:py-8">
       <h1 className="sr-only">{t("title")}</h1>
+      <WelcomeNotifications />
       <div className="mx-auto w-full max-w-xl lg:max-w-6xl grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)_300px] lg:grid-rows-[auto_1fr] gap-6 items-start">
         <aside className="hidden lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
           <ShortcutsSidebar
@@ -96,7 +105,7 @@ export default async function HomePage() {
           <div className="rounded-2xl border border-border bg-surface px-4 py-4 shadow-sm">
             <StoriesBar groups={storyGroups} me={me} />
           </div>
-          <PostComposer me={me} />
+          <PostComposer me={me} creatable />
         </div>
 
         <aside className="min-w-0 flex flex-col gap-6 lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
@@ -117,7 +126,7 @@ export default async function HomePage() {
               {t("emptyFeed")}
             </div>
           ) : (
-            messages.map((m, i) => (
+            shown.map((m, i) => (
               <MessageCard
                 key={m.id}
                 m={m}
@@ -129,6 +138,7 @@ export default async function HomePage() {
               />
             ))
           )}
+          {hasMore && <FeedMore next={size + FEED_PAGE} />}
         </section>
       </div>
     </main>
