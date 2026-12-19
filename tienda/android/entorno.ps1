@@ -1,6 +1,6 @@
 # Rutas de las herramientas de Android. Lo usan compilar.ps1 y firmar-app.ps1.
 $ErrorActionPreference = "Stop"
-$Base = Join-Path $env:USERPROFILE "Documents\Akashia-android"
+$Base = Join-Path $env:USERPROFILE "Akashia\android"
 if (-not (Test-Path $Base)) { throw "No esta la carpeta $Base" }
 $Jdk = (Get-ChildItem (Join-Path $Base "jdk") -Directory | Select-Object -First 1).FullName
 $Herramientas = Join-Path $Base "sdk\build-tools\36.1.0"

@@ -101,7 +101,7 @@ Akashia is free and available in Spanish and English. For adults 18 and over. It
 |---|---|
 | Ícono (512×512) | `icono-512.png` |
 | Gráfico de funciones (1024×500) | `imagen-destacada.png` |
-| Capturas de teléfono | `capturas/` (6 imágenes, en orden) |
+| Capturas de teléfono | `capturas/` (8 imágenes, en orden; Google permite de 2 a 8) |
 
 Las capturas usan personas inventadas.
 
@@ -114,7 +114,7 @@ una contraseña nueva, y completa sus datos. Pega el correo y la contraseña en
 Play Console (no me los mandes) con estas instrucciones:
 
 ```
-Sign in with email and password (not with Google). Open https://akashia.app/en/login if the app shows Spanish. Report and block buttons appear on every post, comment, story, chat message, profile and pet page. Blocked users and account deletion are in Profile (your photo, top right).
+Sign in with email and password (not with Google). Open https://akashia.app/en/login if the app shows Spanish. Report and block buttons appear on every post, comment, story, chat message, profile and pet page. Blocked users and account deletion are in Profile (your photo, bottom bar).
 ```
 
 ### Anuncios

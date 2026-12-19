@@ -1,9 +1,9 @@
 // Genera el proyecto Android de Akashia (una "Trusted Web Activity": la app
-// abre akashia.app a pantalla completa) en Documentos/Akashia-android/proyecto.
+// abre akashia.app a pantalla completa) en Akashia/android/proyecto.
 //
 //   node tienda/android/generar.mjs
 //
-// El empaquetador (@bubblewrap/cli) está en Documentos/Akashia-android.
+// El empaquetador (@bubblewrap/cli) está en Akashia/android.
 //
 // Para publicar una versión nueva en Play Store, sube versionCode y vuelve a
 // ejecutar este archivo antes de compilar. El resto del contenido se
@@ -13,7 +13,7 @@ import os from "node:os";
 import { rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-const root = path.join(os.homedir(), "Documents", "Akashia-android");
+const root = path.join(os.homedir(), "Akashia", "android");
 const require = createRequire(path.join(root, "empaquetador", "package.json"));
 const { TwaManifest, TwaGenerator, ConsoleLog } = require("@bubblewrap/core");
 

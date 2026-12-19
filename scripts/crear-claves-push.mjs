@@ -12,7 +12,7 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const webpush = require("web-push");
 
-const folder = path.join(os.homedir(), "Documents", "Akashia-claves");
+const folder = path.join(os.homedir(), "Akashia", "claves");
 const file = path.join(folder, "avisos-para-vercel.env");
 
 if (existsSync(file)) {

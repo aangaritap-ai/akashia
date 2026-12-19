@@ -17,12 +17,12 @@
 Abre PowerShell y ejecuta:
 
 ```powershell
-& "$env:USERPROFILE\Documents\akashia\tienda\android\firmar-app.ps1"
+& "$env:USERPROFILE\Akashia\pagina\tienda\android\firmar-app.ps1"
 ```
 
 Te pide inventar una contraseña (dos veces). No se ve al escribir.
 
-**La llave es importante.** Queda en `Documentos\Akashia-android\llave`.
+**La llave es importante.** Queda en `Akashia\android\llave`.
 Guarda una copia de ese archivo y la contraseña en otro lugar (una memoria USB
 o tu gestor de contraseñas). No la mandes por chat ni la subas a GitHub.
 
@@ -33,7 +33,7 @@ para que la app se abra a pantalla completa, sin barra de dirección.
 
 Después de que yo publique la huella:
 
-1. Pasa al celular el archivo `Documentos\Akashia-android\salida\akashia-1.1.0.apk`
+1. Pasa al celular el archivo `Akashia\android\salida\akashia-1.1.0.apk`
    (por cable o por tu Drive).
 2. Ábrelo y acepta instalar de esa fuente.
 3. Prueba entrar, publicar, subir una foto, grabar un video y abrirla sin internet.
@@ -80,7 +80,7 @@ Textos e imágenes de las secciones 2, 3 y 4.
 ### B5. Prueba cerrada
 
 1. *Pruebas* → *Prueba cerrada* → crea una versión.
-2. Sube `Documentos\Akashia-android\salida\akashia-1.1.0.aab`.
+2. Sube `Akashia\android\salida\akashia-1.1.0.aab`.
 3. Acepta **Firma de apps de Play** (Google guarda la llave final; la tuya
    sirve para subir versiones).
 4. Agrega la lista de correos de tus probadores y los países.
@@ -118,9 +118,9 @@ node tienda/android/generar.mjs
 ```
 
 ```powershell
-& "$env:USERPROFILE\Documents\akashia\tienda\android\compilar.ps1"
+& "$env:USERPROFILE\Akashia\pagina\tienda\android\compilar.ps1"
 ```
 
 ```powershell
-& "$env:USERPROFILE\Documents\akashia\tienda\android\firmar-app.ps1"
+& "$env:USERPROFILE\Akashia\pagina\tienda\android\firmar-app.ps1"
 ```

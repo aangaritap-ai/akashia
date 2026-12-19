@@ -1,6 +1,6 @@
 // Copia de respaldo de Akashia: todas las tablas y los archivos subidos.
 //
-//   npm run respaldo                 (guarda en Documentos/Akashia-respaldos)
+//   npm run respaldo                 (guarda en Akashia/respaldos)
 //   node scripts/backup.mjs <carpeta>
 //
 // Solo lee de la base y del almacenamiento. La copia contiene datos personales:
@@ -32,7 +32,7 @@ loadEnv(path.join(root, ".env.local"));
 const dest = path.resolve(
   process.argv[2] ||
     process.env.AKASHIA_BACKUP_DIR ||
-    path.join(os.homedir(), "Documents", "Akashia-respaldos")
+    path.join(os.homedir(), "Akashia", "respaldos")
 );
 const filesDir = path.join(dest, "archivos");
 fs.mkdirSync(filesDir, { recursive: true });
