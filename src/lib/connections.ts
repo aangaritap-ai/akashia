@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import { LEGAL } from "@/lib/legal";
 import { prisma } from "@/lib/prisma";
 import { visibleUser } from "@/lib/visibility";
 
@@ -241,7 +242,8 @@ export async function suggestions(
 export const NEWCOMER_DAYS = 30;
 
 /** "Nuevos en Akashia": quienes se registraron hace poco y con quienes no tengo
- * relación ni solicitud. Solo nombre y foto. */
+ * relación ni solicitud. Solo nombre y foto. La cuenta del correo de contacto
+ * (la que usa Google para revisar la app) no se sugiere. */
 export async function newcomers(
   me: string,
   exclude: string[] = [],
@@ -251,6 +253,7 @@ export async function newcomers(
   return db.user.findMany({
     where: {
       id: { notIn: [me, ...exclude] },
+      email: { not: LEGAL.contact },
       isDeceased: false,
       createdAt: { gte: new Date(Date.now() - NEWCOMER_DAYS * 86_400_000) },
       connectionsSent: { none: { addresseeId: me } },
