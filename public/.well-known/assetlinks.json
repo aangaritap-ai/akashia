@@ -5,7 +5,10 @@
       "namespace": "android_app",
       "package_name": "app.akashia",
       "sha256_cert_fingerprints": [
-        "49:FE:37:04:84:01:E1:14:F5:C8:EC:F2:14:49:92:6D:FB:72:BE:F5:55:D8:49:25:AC:80:47:3E:09:A7:CF:FC"
+        "49:FE:37:04:84:01:E1:14:F5:C8:EC:F2:14:49:92:6D:FB:72:BE:F5:55:D8:49:25:AC:80:47:3E:09:A7:CF:FC",
+        "36:60:51:B2:9C:E7:86:C2:DE:A3:2D:DC:57:63:9B:4A:93:6B:20:70:EA:2A:BE:90:41:9B:F3:55:C3:DC:DB:06",
+        "4A:F0:CC:73:B7:D4:A3:1A:09:03:D2:7B:D5:3C:1F:C0:60:CE:F4:59:3C:F1:42:E6:7A:B2:B2:6F:F3:FC:AA:F0",
+        "F3:0F:6F:C1:6A:9C:6A:8B:C5:6B:E8:A6:96:64:EE:6E:EC:5F:F4:06:D3:DA:F1:13:DB:95:5E:28:7B:BD:F2:52"
       ]
     }
   }
