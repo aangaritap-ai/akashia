@@ -122,7 +122,8 @@ export default function PrivacyEs() {
         <li>
           <strong>Historias</strong> (fotos y videos): tú y los seguidores que
           apruebes, durante 24 horas. Luego se ocultan y se borran en la siguiente limpieza
-          diaria.
+          diaria. Una publicación pública se puede compartir en historias con el
+          nombre de quien la escribió; si se borra, sale también de ellas.
         </li>
         <li>
           <strong>Nuevos en Akashia:</strong> quienes tienen cuenta pueden ver

@@ -125,14 +125,20 @@ model Story {
   id        String      @id @default(cuid())
   authorId  String
   author    User        @relation("StoryAuthor", fields: [authorId], references: [id], onDelete: Cascade)
-  // La foto; en las historias de video, la imagen de portada.
-  imageUrl  String
+  // La foto; en las historias de video, la imagen de portada. Vacío en las que
+  // comparten una publicación: esas no tienen archivos propios.
+  imageUrl  String?
   videoUrl  String?
   caption   String?
   createdAt DateTime    @default(now())
   expiresAt DateTime
   views     StoryView[]
 
+  // La publicación que se compartió; si se borra, la historia también.
+  sharedMessageId String?
+  shared          MemorialMessage? @relation("SharedStory", fields: [sharedMessageId], references: [id], onDelete: Cascade)
+
+  @@index([sharedMessageId])
   @@index([authorId, expiresAt])
   @@index([expiresAt])
 }
@@ -208,6 +214,7 @@ model MemorialMessage {
 
   reactions     PostReaction[]
   hiddenBy      HiddenPost[]
+  sharedIn      Story[]         @relation("SharedStory")
   comments      PostComment[]
   notifications Notification[]
 

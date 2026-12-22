@@ -3,8 +3,9 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
+import SharedCard from "@/components/stories/SharedCard";
 import ReportDialog from "@/components/safety/ReportDialog";
 import {
   IconChevronLeft,
@@ -282,12 +283,14 @@ export default function StoryViewer({
       className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center"
     >
       <div className="relative w-full max-w-[420px] h-full sm:h-[min(92vh,760px)] sm:rounded-2xl overflow-hidden bg-black">
-        {videoUrl ? (
+        {story.shared ? (
+          <SharedCard shared={story.shared} />
+        ) : videoUrl ? (
           <video
             key={playKey}
             ref={videoRef}
             src={videoUrl}
-            poster={story.imageUrl}
+            poster={story.imageUrl ?? undefined}
             muted={muted}
             playsInline
             preload="auto"
@@ -305,7 +308,7 @@ export default function StoryViewer({
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={story.imageUrl}
+            src={story.imageUrl ?? undefined}
             alt={story.caption || t("storyOf", { name: group.authorName })}
             className="absolute inset-0 w-full h-full object-contain"
           />
@@ -488,6 +491,16 @@ export default function StoryViewer({
               {story.caption}
             </p>
           </div>
+        )}
+
+        {story.shared && (
+          <Link
+            href={story.shared.href}
+            onClick={onClose}
+            className="absolute bottom-[4.75rem] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-neutral-900 shadow-lg"
+          >
+            {t("seePost")}
+          </Link>
         )}
 
         {!group.isMine && (

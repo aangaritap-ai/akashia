@@ -215,7 +215,8 @@
     "unmute": "Unmute",
     "video": "Video",
     "pause": "Pause",
-    "resume": "Resume"
+    "resume": "Resume",
+    "seePost": "View post"
   },
   "uploads": {
     "tooBig": "The image can't be larger than 4 MB."
@@ -644,7 +645,11 @@
     "page": "{name}’s page on Akashia",
     "pet": "{name}’s paw print on Akashia",
     "mine": "Leave me a message on my Akashia page",
-    "message": "Message"
+    "message": "Message",
+    "inStory": "Share to my story",
+    "inStoryHint": "Your followers will see it for 24 hours.",
+    "inStoryDone": "Done: it’s in your story.",
+    "sendLink": "Send the link"
   },
   "email": {
     "hello": "Hello {name},",

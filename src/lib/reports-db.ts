@@ -101,15 +101,31 @@ async function findTarget(
         caption: true,
         imageUrl: true,
         videoUrl: true,
+        sharedMessageId: true,
+        shared: {
+          select: {
+            id: true,
+            ownerId: true,
+            petId: true,
+            authorName: true,
+            message: true,
+            imageUrl: true,
+          },
+        },
       },
     });
     if (!story || !(await canViewStory(viewerId, story, db))) return null;
+    const { shared } = story;
     return {
       reportedId: story.authorId,
-      excerpt: story.caption,
-      imageUrl: story.imageUrl,
+      excerpt: shared
+        ? `Compartida de ${shared.authorName}: ${shared.message}`
+        : story.caption,
+      imageUrl: shared ? shared.imageUrl : story.imageUrl,
       // En los videos, el enlace abre el video.
-      linkUrl: story.videoUrl ?? `/memorial/${story.authorId}`,
+      linkUrl: shared
+        ? postLink(shared)
+        : (story.videoUrl ?? `/memorial/${story.authorId}`),
     };
   }
 

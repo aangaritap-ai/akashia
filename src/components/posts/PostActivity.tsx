@@ -8,6 +8,7 @@ import {
 import { useTranslations } from "next-intl";
 import { IconComment } from "@/components/icons";
 import Comments from "@/components/posts/Comments";
+import PostShare from "@/components/posts/PostShare";
 import ShareButton from "@/components/ShareButton";
 import ReactionButton from "@/components/posts/ReactionButton";
 import ReactionStack from "@/components/posts/ReactionStack";
@@ -75,15 +76,18 @@ export default function PostActivity({
           <IconComment className="w-[18px] h-[18px]" />
           <span>{count}</span>
         </button>
-        {sharePath && (
-          <ShareButton
-            path={sharePath}
-            text={share("post")}
-            label={share("sharePost")}
-            iconOnly
-            className="flex items-center rounded-full border border-border px-3 py-1.5 text-muted transition hover:bg-foreground/[0.03]"
-          />
-        )}
+        {sharePath &&
+          (signedIn ? (
+            <PostShare messageId={messageId} path={sharePath} />
+          ) : (
+            <ShareButton
+              path={sharePath}
+              text={share("post")}
+              label={share("sharePost")}
+              iconOnly
+              className="flex items-center rounded-full border border-border px-3 py-1.5 text-muted transition hover:bg-foreground/[0.03]"
+            />
+          ))}
         <div className="ml-auto">
           <ReactionStack
             messageId={messageId}

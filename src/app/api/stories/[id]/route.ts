@@ -21,13 +21,18 @@ export async function DELETE(
   }
 
   await prisma.story.delete({ where: { id } });
-  const files = [story.imageUrl, ...(story.videoUrl ? [story.videoUrl] : [])];
-  await del(files).catch((err) => {
-    console.error(
-      "[Akashia] No se pudieron borrar los archivos de la historia:",
-      err instanceof Error ? err.message : err
-    );
-  });
+  // Las compartidas no tienen archivos: los de la publicación no se tocan.
+  const files = [story.imageUrl, story.videoUrl].filter(
+    (url): url is string => Boolean(url)
+  );
+  if (files.length > 0) {
+    await del(files).catch((err) => {
+      console.error(
+        "[Akashia] No se pudieron borrar los archivos de la historia:",
+        err instanceof Error ? err.message : err
+      );
+    });
+  }
 
   return NextResponse.json({ ok: true });
 }

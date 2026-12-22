@@ -17,6 +17,7 @@ export default function ShareButton({
   text,
   label,
   iconOnly = false,
+  caption,
   className = quiet,
 }: {
   /** Dirección dentro de Akashia, sin idioma. */
@@ -26,6 +27,8 @@ export default function ShareButton({
   /** Nombre para lectores de pantalla, si "Compartir" no basta. */
   label?: string;
   iconOnly?: boolean;
+  /** El texto visible, si no es "Compartir". */
+  caption?: string;
   className?: string;
 }) {
   const t = useTranslations("share");
@@ -53,16 +56,20 @@ export default function ShareButton({
   }
 
   return (
-    <span className="relative inline-flex">
+    <span className={`relative ${caption ? "flex" : "inline-flex"}`}>
       <button
         type="button"
         onClick={share}
-        aria-label={label ?? t("share")}
-        title={t("share")}
+        aria-label={label ?? caption ?? t("share")}
+        title={caption ?? t("share")}
         className={className}
       >
-        <IconShare className={iconOnly ? "h-[18px] w-[18px]" : "h-3.5 w-3.5"} />
-        {!iconOnly && t("share")}
+        <IconShare
+          className={
+            iconOnly ? "h-[18px] w-[18px]" : caption ? "mx-1 h-4 w-4" : "h-3.5 w-3.5"
+          }
+        />
+        {!iconOnly && (caption ?? t("share"))}
       </button>
       {copied && (
         <span

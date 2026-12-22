@@ -42,12 +42,19 @@ function StoryCard({
       }
       className={`${cardClass} bg-black`}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={cover.imageUrl}
-        alt=""
-        className="absolute inset-0 w-full h-full object-cover transition duration-300 group-hover:scale-105"
-      />
+      {(cover.imageUrl ?? cover.shared?.imageUrl) ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={(cover.imageUrl ?? cover.shared?.imageUrl)!}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover transition duration-300 group-hover:scale-105"
+        />
+      ) : (
+        // Publicación compartida sin foto: se asoma su texto.
+        <span className="absolute inset-0 flex items-center justify-center bg-neutral-700 px-2 text-center text-[11px] leading-snug text-white">
+          <span className="line-clamp-5">{cover.shared?.message}</span>
+        </span>
+      )}
       <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
       {cover.videoUrl && (
         <span

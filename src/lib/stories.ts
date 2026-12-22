@@ -3,7 +3,8 @@ import type { Prisma } from "@prisma/client";
 import { MAX_UPLOAD_BYTES } from "@/lib/uploads";
 import { prisma } from "@/lib/prisma";
 import { getFollowingIds, isFollowing } from "@/lib/connections";
-import { visibleUser } from "@/lib/visibility";
+import { notHidden, visibleMessage, visibleUser } from "@/lib/visibility";
+import { postLink } from "@/lib/posts";
 
 export const STORY_HOURS = 24;
 export const MAX_CAPTION = 140;
@@ -18,8 +19,16 @@ export const STORY_IMAGE_TYPES: Record<string, string> = {
 
 export type StoryDTO = {
   id: string;
-  /** La foto; en los videos, su portada. */
-  imageUrl: string;
+  /** La foto; en los videos, su portada. Vacío si comparte una publicación. */
+  imageUrl: string | null;
+  /** La publicación compartida, con el nombre de quien la escribió. */
+  shared: {
+    name: string;
+    avatarUrl: string | null;
+    message: string;
+    imageUrl: string | null;
+    href: string;
+  } | null;
   videoUrl: string | null;
   caption: string | null;
   createdAt: string;
@@ -49,9 +58,34 @@ export async function getVisibleStories(userId: string): Promise<StoryGroup[]> {
     where: {
       authorId: { in: [userId, ...followingIds] },
       expiresAt: { gt: new Date() },
+      // Lo compartido solo se ve si quien mira puede ver la publicación.
+      OR: [
+        { sharedMessageId: null },
+        {
+          shared: {
+            AND: [
+              { isPublic: true },
+              visibleMessage(userId),
+              notHidden(userId),
+            ],
+          },
+        },
+      ],
     },
     orderBy: { createdAt: "asc" },
     include: {
+      shared: {
+        select: {
+          id: true,
+          ownerId: true,
+          petId: true,
+          byOwner: true,
+          authorName: true,
+          message: true,
+          imageUrl: true,
+          owner: { select: { name: true, avatarUrl: true } },
+        },
+      },
       author: { select: { id: true, name: true, avatarUrl: true } },
       views: { where: { viewerId: userId }, select: { likedAt: true } },
     },
@@ -95,6 +129,15 @@ export async function getVisibleStories(userId: string): Promise<StoryGroup[]> {
       id: s.id,
       imageUrl: s.imageUrl,
       videoUrl: s.videoUrl,
+      shared: s.shared
+        ? {
+            name: s.shared.byOwner ? s.shared.owner.name : s.shared.authorName,
+            avatarUrl: s.shared.byOwner ? s.shared.owner.avatarUrl : null,
+            message: s.shared.message,
+            imageUrl: s.shared.imageUrl,
+            href: postLink(s.shared),
+          }
+        : null,
       caption: s.caption,
       createdAt: s.createdAt.toISOString(),
       seen,
@@ -115,12 +158,64 @@ export async function getVisibleStories(userId: string): Promise<StoryGroup[]> {
  * autor o lo sigue (con su aprobación). */
 export async function canViewStory(
   viewerId: string,
-  story: { authorId: string; expiresAt: Date },
+  story: {
+    authorId: string;
+    expiresAt: Date;
+    sharedMessageId: string | null;
+  },
   db: Prisma.TransactionClient = prisma
 ): Promise<boolean> {
   if (story.expiresAt.getTime() <= Date.now()) return false;
+  if (story.sharedMessageId) {
+    const post = await publicPost(story.sharedMessageId, viewerId, db);
+    if (!post) return false;
+  }
   if (viewerId === story.authorId) return true;
   return isFollowing(viewerId, story.authorId, db);
+}
+
+/** Solo lo público se comparte, y solo lo ve quien puede ver a su autor. */
+function publicPost(
+  messageId: string,
+  viewerId: string,
+  db: Prisma.TransactionClient
+) {
+  return db.memorialMessage.findFirst({
+    where: {
+      id: messageId,
+      isPublic: true,
+      AND: [visibleMessage(viewerId)],
+    },
+    select: { id: true },
+  });
+}
+
+/** Pone una publicación pública en las historias de quien la comparte. */
+export async function shareToStory(
+  userId: string,
+  messageId: string,
+  db: Prisma.TransactionClient = prisma
+): Promise<"ok" | "notFound" | "tooMany"> {
+  const post = await publicPost(messageId, userId, db);
+  if (!post) return "notFound";
+  const active = { authorId: userId, expiresAt: { gt: new Date() } };
+  // Ya está: no se repite.
+  const already = await db.story.findFirst({
+    where: { ...active, sharedMessageId: post.id },
+    select: { id: true },
+  });
+  if (already) return "ok";
+  if ((await db.story.count({ where: active })) >= MAX_ACTIVE_STORIES) {
+    return "tooMany";
+  }
+  await db.story.create({
+    data: {
+      authorId: userId,
+      sharedMessageId: post.id,
+      expiresAt: new Date(Date.now() + STORY_HOURS * 60 * 60 * 1000),
+    },
+  });
+  return "ok";
 }
 
 /**
@@ -187,10 +282,12 @@ export async function cleanupExpiredStories(): Promise<number> {
   });
   if (expired.length === 0) return 0;
 
+  // Las compartidas no tienen archivos: los de la publicación no se tocan.
+  const files = expired
+    .flatMap((s) => [s.imageUrl, s.videoUrl])
+    .filter((url): url is string => Boolean(url));
   try {
-    await del(
-      expired.flatMap((s) => [s.imageUrl, ...(s.videoUrl ? [s.videoUrl] : [])])
-    );
+    if (files.length > 0) await del(files);
   } catch (err) {
     // Si falla el borrado de archivos, se deja la fila para reintentar mañana.
     console.error(

@@ -215,7 +215,8 @@
     "unmute": "Activar sonido",
     "video": "Video",
     "pause": "Pausar",
-    "resume": "Reanudar"
+    "resume": "Reanudar",
+    "seePost": "Ver publicación"
   },
   "uploads": {
     "tooBig": "La imagen no puede pesar más de 4 MB."
@@ -644,7 +645,11 @@
     "page": "La página de {name} en Akashia",
     "pet": "La huellita de {name} en Akashia",
     "mine": "Déjame un mensaje en mi página de Akashia",
-    "message": "Mensaje"
+    "message": "Mensaje",
+    "inStory": "Compartir en mi historia",
+    "inStoryHint": "La verán tus seguidores durante 24 horas.",
+    "inStoryDone": "Lista: ya está en tu historia.",
+    "sendLink": "Enviar el enlace"
   },
   "email": {
     "hello": "Hola {name},",

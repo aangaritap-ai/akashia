@@ -27,7 +27,12 @@ export async function POST(
   const { id } = await params;
   const story = await prisma.story.findUnique({
     where: { id },
-    select: { id: true, authorId: true, expiresAt: true },
+    select: {
+      id: true,
+      authorId: true,
+      expiresAt: true,
+      sharedMessageId: true,
+    },
   });
   // Misma respuesta si no existe o si no tienes permiso: no revela nada.
   if (!story || !(await canViewStory(me, story))) {

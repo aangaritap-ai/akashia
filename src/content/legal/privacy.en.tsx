@@ -129,6 +129,8 @@ export default function PrivacyEn() {
         <li>
           <strong>Stories</strong> (photos and videos): you and the followers you
           approve, for 24 hours. They are then hidden and deleted in the next daily cleanup.
+          A public post can be shared to stories with the name of the person who
+          wrote it; if the post is deleted, it leaves them too.
         </li>
         <li>
           <strong>New on Akashia:</strong> people with an account can see the
