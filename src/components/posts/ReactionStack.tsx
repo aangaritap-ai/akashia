@@ -5,8 +5,8 @@ import { useTranslations } from "next-intl";
 import ReactorsSheet from "@/components/posts/ReactorsSheet";
 import { REACTIONS, totalReactions, type ReactionSummary } from "@/lib/posts";
 
-/** Los íconos de las reacciones que tiene una publicación. Quien la publicó
- * puede tocarlos para ver de quién son. */
+/** Los íconos de las reacciones que tiene una publicación. Con sesión se
+ * pueden tocar para ver de quién son. */
 export default function ReactionStack({
   messageId,
   summary,

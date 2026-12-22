@@ -95,6 +95,7 @@ enum NotificationType {
   POST_COMMENT
   NEW_REPORT
   COMMENT_REACTION
+  FOLLOW_INVITE
 }
 
 enum ConnectionStatus {

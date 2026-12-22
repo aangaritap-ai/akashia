@@ -13,7 +13,7 @@ const schema = z.object({
   type: z.enum(REACTIONS.map((r) => r.type)).nullable(),
 });
 
-// Los nombres de quienes reaccionaron, para quien publicó.
+// Quiénes reaccionaron, para cualquiera que pueda ver la publicación.
 export async function GET(
   _req: Request,
   { params }: RouteContext<"/api/reactions/[id]">

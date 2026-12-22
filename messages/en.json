@@ -261,7 +261,14 @@
     "undoHide": "Undo",
     "blockPerson": "Block {name}",
     "deletePost": "Delete post",
-    "reactorsAll": "All"
+    "reactorsAll": "All",
+    "follow": "Follow",
+    "followSent": "Request sent",
+    "following": "Following",
+    "followsMe": "Follows you",
+    "wantsToFollow": "Wants to follow you: reply",
+    "invite": "Invite to follow me",
+    "invited": "Invitation sent"
   },
   "profileHeader": {
     "birthday": "Birthday: {date}",
@@ -447,7 +454,8 @@
     "textPOST_REACTION": "<b>{name}</b> reacted to your post {emoji}",
     "textPOST_COMMENT": "<b>{name}</b> commented on your post.",
     "textNEW_REPORT": "<b>{name}</b> sent a report{emoji}.",
-    "textCOMMENT_REACTION": "<b>{name}</b> reacted to your comment {emoji}"
+    "textCOMMENT_REACTION": "<b>{name}</b> reacted to your comment {emoji}",
+    "textFOLLOW_INVITE": "<b>{name}</b> invited you to follow them."
   },
   "capsules": {
     "typeTEXT": "Text",
@@ -627,7 +635,8 @@
     "noAccountToSuspend": "There’s no known account to suspend.",
     "chatWaiting": "Your request hasn’t been accepted yet.",
     "chatTextOnly": "A request can only contain text.",
-    "tooManyChat": "You sent many messages in a row. Wait a moment."
+    "tooManyChat": "You sent many messages in a row. Wait a moment.",
+    "tooManyInvites": "You sent many invitations today. Try again tomorrow."
   },
   "language": {
     "label": "Language",

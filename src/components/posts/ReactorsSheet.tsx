@@ -5,14 +5,13 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
 import Sheet from "@/components/mobile/Sheet";
-import { emojiFor, REACTIONS, type ReactionKind } from "@/lib/posts";
-
-type Person = {
-  id: string;
-  name: string;
-  avatarUrl: string | null;
-  type: ReactionKind;
-};
+import ReactorActions from "@/components/posts/ReactorActions";
+import {
+  emojiFor,
+  REACTIONS,
+  type ReactionKind,
+  type Reactor,
+} from "@/lib/posts";
 
 /** Quiénes reaccionaron, todos o por reacción; se pide al abrirla. */
 export default function ReactorsSheet({
@@ -23,7 +22,7 @@ export default function ReactorsSheet({
   onClose: () => void;
 }) {
   const t = useTranslations("messages");
-  const [people, setPeople] = useState<Person[] | null>(null);
+  const [people, setPeople] = useState<Reactor[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [filter, setFilter] = useState<ReactionKind | null>(null);
 
@@ -37,6 +36,12 @@ export default function ReactorsSheet({
       alive = false;
     };
   }, [messageId]);
+
+  // Se guarda en la lista para que no se pierda al cambiar de pestaña.
+  const change = (id: string, next: Partial<Reactor>) =>
+    setPeople(
+      (list) => list?.map((p) => (p.id === id ? { ...p, ...next } : p)) ?? list
+    );
 
   const count = (type: ReactionKind) =>
     people?.filter((p) => p.type === type).length ?? 0;
@@ -88,7 +93,7 @@ export default function ReactorsSheet({
           </div>
           <ul className="flex min-h-40 flex-col pt-2">
             {shown.map((person) => (
-              <li key={person.id}>
+              <li key={person.id} className="pb-1">
                 <Link
                   href={`/memorial/${person.id}`}
                   onClick={onClose}
@@ -107,6 +112,13 @@ export default function ReactorsSheet({
                     {person.name}
                   </span>
                 </Link>
+                {!person.isMe && (
+                  <ReactorActions
+                    person={person}
+                    onChange={(next) => change(person.id, next)}
+                    onLeave={onClose}
+                  />
+                )}
               </li>
             ))}
           </ul>

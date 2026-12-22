@@ -21,6 +21,7 @@ import type { NotificationView } from "@/lib/notifications";
 // Distintivo que va sobre la foto, según el tipo de aviso.
 const KINDS = {
   CONNECTION_REQUEST: { icon: IconUsers, tone: "bg-sky-600" },
+  FOLLOW_INVITE: { icon: IconUsers, tone: "bg-violet-600" },
   CONNECTION_ACCEPTED: { icon: IconCheck, tone: "bg-emerald-600" },
   EVENT_REMINDER: { icon: IconCalendar, tone: "bg-pink-600" },
   STORY_LIKE: { icon: IconHeart, tone: "bg-red-600" },

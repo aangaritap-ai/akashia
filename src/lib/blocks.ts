@@ -31,7 +31,9 @@ export async function blockUser(me: string, other: string, db: Db = prisma) {
   // Sin relación, los avisos de solicitudes ya no tienen sentido.
   await db.notification.deleteMany({
     where: {
-      type: { in: ["CONNECTION_REQUEST", "CONNECTION_ACCEPTED"] },
+      type: {
+        in: ["CONNECTION_REQUEST", "CONNECTION_ACCEPTED", "FOLLOW_INVITE"],
+      },
       OR: [
         { userId: me, actorId: other },
         { userId: other, actorId: me },

@@ -152,9 +152,9 @@ export default function PrivacyEn() {
         </li>
         <li>
           <strong>Reactions and comments:</strong> comments, with your name and
-          photo, and the number of reactions are seen by anyone who can see the
-          post. Who reacted is seen by the person who
-          wrote the post and the page owner.
+          photo, the number of reactions and who reacted (name and photo) are seen
+          by anyone who can see the post. From that list you can invite someone to
+          follow you: they get a notice with your name.
         </li>
         <li>
           <strong>Special dates:</strong> only you.

@@ -147,9 +147,9 @@ export default function PrivacyEs() {
         </li>
         <li>
           <strong>Reacciones y comentarios:</strong> los comentarios, con tu
-          nombre y foto, y el número de reacciones los ve quien pueda ver la
-          publicación. Quién reaccionó lo ven quien escribió la
-          publicación y la persona dueña de la página.
+          nombre y foto, el número de reacciones y quién reaccionó (nombre y foto)
+          los ve quien pueda ver la publicación. Desde esa lista puedes invitar a
+          alguien a seguirte: recibe un aviso con tu nombre.
         </li>
         <li>
           <strong>Fechas especiales:</strong> solo tú.

@@ -25,15 +25,12 @@ export default function PostActivity({
   initial,
   signedIn,
   sharePath,
-  showWho = false,
 }: {
   messageId: string;
   initial: Activity;
   signedIn: boolean;
   /** La dirección de la publicación, si se puede compartir. */
   sharePath?: string;
-  /** Si quien mira puede ver los nombres de quienes reaccionaron. */
-  showWho?: boolean;
 }) {
   const t = useTranslations("comments");
   const share = useTranslations("share");
@@ -92,7 +89,7 @@ export default function PostActivity({
           <ReactionStack
             messageId={messageId}
             summary={reactions}
-            showWho={showWho}
+            showWho={signedIn}
           />
         </div>
       </div>

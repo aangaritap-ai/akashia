@@ -177,6 +177,24 @@ export async function notifyFollowRequest(opts: {
   });
 }
 
+export async function notifyFollowInvite(opts: {
+  toUserId: string;
+  fromId: string;
+  fromName: string;
+}) {
+  await prisma.notification.create({
+    data: {
+      userId: opts.toUserId,
+      actorId: opts.fromId,
+      type: "FOLLOW_INVITE",
+      title: "Invitación para seguir",
+      body: `${opts.fromName} te invita a seguirle en Akashia.`,
+      // Su página, donde está el botón "Seguir".
+      linkUrl: `/memorial/${opts.fromId}`,
+    },
+  });
+}
+
 export async function notifyFollowAccepted(opts: {
   toUserId: string;
   fromId: string;

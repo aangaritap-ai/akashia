@@ -21,6 +21,20 @@ export type ReactionSummary = {
 
 export type Activity = { reactions: ReactionSummary; comments: number };
 
+/** Una persona que reaccionó, vista por quien abre la lista. */
+export type Reactor = {
+  id: string;
+  name: string;
+  avatarUrl: string | null;
+  type: ReactionKind;
+  isMe: boolean;
+  /** Si la sigo. */
+  follow: "none" | "sent" | "following";
+  /** Si me sigue, o me lo está pidiendo. */
+  followsMe: "no" | "asked" | "yes";
+  invited: boolean;
+};
+
 export type CommentView = {
   id: string;
   text: string;

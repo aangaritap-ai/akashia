@@ -261,7 +261,14 @@
     "undoHide": "Deshacer",
     "blockPerson": "Bloquear a {name}",
     "deletePost": "Borrar publicación",
-    "reactorsAll": "Todas"
+    "reactorsAll": "Todas",
+    "follow": "Seguir",
+    "followSent": "Solicitud enviada",
+    "following": "Siguiendo",
+    "followsMe": "Te sigue",
+    "wantsToFollow": "Quiere seguirte: responder",
+    "invite": "Invitar a seguirme",
+    "invited": "Invitación enviada"
   },
   "profileHeader": {
     "birthday": "Cumple el {date}",
@@ -447,7 +454,8 @@
     "textPOST_REACTION": "<b>{name}</b> reaccionó a tu publicación {emoji}",
     "textPOST_COMMENT": "<b>{name}</b> comentó tu publicación.",
     "textNEW_REPORT": "<b>{name}</b> envió un reporte{emoji}.",
-    "textCOMMENT_REACTION": "<b>{name}</b> reaccionó a tu comentario {emoji}"
+    "textCOMMENT_REACTION": "<b>{name}</b> reaccionó a tu comentario {emoji}",
+    "textFOLLOW_INVITE": "<b>{name}</b> te invita a seguirle."
   },
   "capsules": {
     "typeTEXT": "Texto",
@@ -627,7 +635,8 @@
     "noAccountToSuspend": "No hay una cuenta conocida para suspender.",
     "chatWaiting": "Tu solicitud aún no ha sido aceptada.",
     "chatTextOnly": "En una solicitud solo se puede enviar texto.",
-    "tooManyChat": "Enviaste muchos mensajes seguidos. Espera un momento."
+    "tooManyChat": "Enviaste muchos mensajes seguidos. Espera un momento.",
+    "tooManyInvites": "Enviaste muchas invitaciones hoy. Intenta mañana."
   },
   "language": {
     "label": "Idioma",

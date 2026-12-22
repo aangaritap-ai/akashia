@@ -6,6 +6,7 @@ import {
   type Activity,
   type CommentView,
   type ReactionKind,
+  type Reactor,
 } from "@/lib/posts";
 import { visibleMessage, visibleUser } from "@/lib/visibility";
 
@@ -303,27 +304,44 @@ export async function deleteComment(
   return result.count > 0;
 }
 
-/** Quién reaccionó, solo para quien la escribió o la dueña de la página.
- * Devuelve null a cualquier otra persona. */
+/** Quién reaccionó, para cualquiera que pueda ver la publicación, con lo que
+ * cada quien es para mí (si la sigo, si me sigue). Null si no la puede ver. */
 export async function listReactors(
   messageId: string,
   viewerId: string,
   db: Db = prisma
-) {
-  const post = await db.memorialMessage.findFirst({
-    where: {
-      id: messageId,
-      OR: [{ ownerId: viewerId }, { authorId: viewerId }],
-      AND: [visibleMessage(viewerId)],
-    },
-    select: { id: true },
-  });
-  if (!post) return null;
+): Promise<Reactor[] | null> {
+  if (!(await findVisiblePost(messageId, viewerId, db))) return null;
   const rows = await db.postReaction.findMany({
     where: { messageId, type: { not: null }, user: visibleUser(viewerId) },
     orderBy: { createdAt: "desc" },
     take: MAX_LISTED,
     select: { type: true, user: { select: personSelect } },
   });
-  return rows.map((r) => ({ ...r.user, type: r.type as ReactionKind }));
+  const ids = rows.map((r) => r.user.id).filter((id) => id !== viewerId);
+  const following = await db.connection.findMany({
+    where: { requesterId: viewerId, addresseeId: { in: ids } },
+    select: { addresseeId: true, status: true },
+  });
+  const followers = await db.connection.findMany({
+    where: { addresseeId: viewerId, requesterId: { in: ids } },
+    select: { requesterId: true, status: true },
+  });
+  const invites = await db.notification.findMany({
+    where: { type: "FOLLOW_INVITE", actorId: viewerId, userId: { in: ids } },
+    select: { userId: true },
+  });
+
+  return rows.map((r) => {
+    const mine = following.find((c) => c.addresseeId === r.user.id);
+    const theirs = followers.find((c) => c.requesterId === r.user.id);
+    return {
+      ...r.user,
+      type: r.type as ReactionKind,
+      isMe: r.user.id === viewerId,
+      follow: !mine ? "none" : mine.status === "ACCEPTED" ? "following" : "sent",
+      followsMe: !theirs ? "no" : theirs.status === "ACCEPTED" ? "yes" : "asked",
+      invited: invites.some((i) => i.userId === r.user.id),
+    };
+  });
 }
