@@ -62,6 +62,7 @@ model User {
   specialDates        SpecialDate[]
   pets                Pet[]
   reactions           PostReaction[]
+  hiddenPosts   HiddenPost[]
   comments            PostComment[]
 
   // Revisa los reportes (ver src/lib/reports-db.ts).
@@ -206,6 +207,7 @@ model MemorialMessage {
   pet   Pet?    @relation(fields: [petId], references: [id], onDelete: Cascade)
 
   reactions     PostReaction[]
+  hiddenBy      HiddenPost[]
   comments      PostComment[]
   notifications Notification[]
 
@@ -554,4 +556,16 @@ model RateLimit {
   resetAt DateTime
 
   @@index([resetAt])
+}
+
+// Publicaciones que alguien ocultó con "No me interesa".
+model HiddenPost {
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messageId String
+  message   MemorialMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  createdAt DateTime        @default(now())
+
+  @@id([userId, messageId])
+  @@index([messageId])
 }

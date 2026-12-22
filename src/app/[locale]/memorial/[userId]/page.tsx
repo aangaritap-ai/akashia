@@ -19,7 +19,7 @@ import ProfileHeader from "@/components/ProfileHeader";
 import { BlockButton, UnblockButton } from "@/components/safety/BlockButtons";
 import ReportButton from "@/components/safety/ReportButton";
 import { hasBlocked } from "@/lib/blocks";
-import { visibleMessage, visibleUser } from "@/lib/visibility";
+import { notHidden, visibleMessage, visibleUser } from "@/lib/visibility";
 import { profileDetails, profileSelect } from "@/lib/profile";
 
 // Al compartir el enlace salen solo la foto y el nombre de la persona. Las
@@ -108,6 +108,7 @@ export default async function MemorialPage({
           AND: [
             { petId: null, ...(isOwner ? {} : { isPublic: true }) },
             visibleMessage(viewerId),
+            notHidden(viewerId),
           ],
         },
         orderBy: { createdAt: "desc" },

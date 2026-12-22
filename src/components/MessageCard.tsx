@@ -1,9 +1,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Avatar from "@/components/Avatar";
-import DeleteMessageButton from "@/components/DeleteMessageButton";
 import PostActivity from "@/components/posts/PostActivity";
-import ReportButton from "@/components/safety/ReportButton";
+import HideablePost from "@/components/posts/HideablePost";
+import PostMenu from "@/components/posts/PostMenu";
 import { IconLock, IconPaw } from "@/components/icons";
 import { timeAgo } from "@/lib/format";
 import { postAnchor, postLink, type Activity } from "@/lib/posts";
@@ -52,8 +52,11 @@ export default function MessageCard({
   const mine =
     signedIn &&
     (m.authorId === viewerId || (m.byOwner && m.ownerId === viewerId));
+  // La cuenta responsable, si la hay.
+  const account = m.authorId ?? (m.byOwner ? m.ownerId : undefined);
 
   return (
+    <HideablePost messageId={m.id}>
     <article
       id={postAnchor(m.id)}
       className="reveal scroll-mt-32 rounded-2xl border border-border bg-surface shadow-sm hover:shadow-md transition-shadow"
@@ -105,6 +108,18 @@ export default function MessageCard({
             {t("private")}
           </span>
         )}
+        {(!mine || canDelete) && (
+          <PostMenu
+            messageId={m.id}
+            name={name}
+            signedIn={signedIn}
+            // En la página propia se borra; no hace falta ocultar.
+            canHide={!mine && m.ownerId !== viewerId}
+            canReport={!mine}
+            blockUserId={mine ? undefined : account}
+            canDelete={canDelete}
+          />
+        )}
       </div>
 
       {m.message && (
@@ -135,22 +150,8 @@ export default function MessageCard({
         }
         // Lo privado no se comparte.
         sharePath={m.isPublic ? postLink(m) : undefined}
-      >
-        {(!mine || canDelete) && (
-          <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-            {!mine && (
-              <ReportButton
-                type="POST"
-                id={m.id}
-                signedIn={signedIn}
-                canBlock={Boolean(m.authorId) || m.byOwner}
-                label={t("reportLabel", { name })}
-              />
-            )}
-            {canDelete && <DeleteMessageButton id={m.id} author={name} />}
-          </div>
-        )}
-      </PostActivity>
+      />
     </article>
+    </HideablePost>
   );
 }

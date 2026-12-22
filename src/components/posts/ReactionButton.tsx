@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import ReactorsSheet from "@/components/posts/ReactorsSheet";
 import { useAccountGate } from "@/components/posts/useAccountGate";
 import {
   emojiFor,
@@ -26,22 +25,21 @@ export default function ReactionButton({
   commentId,
   initial,
   signedIn,
-  showWho = false,
+  onChange,
 }: {
   messageId: string;
   /** Si la reacción es a un comentario de esa publicación. */
   commentId?: string;
   initial: ReactionSummary;
   signedIn: boolean;
-  /** Quien publicó puede ver los nombres. */
-  showWho?: boolean;
+  /** Para quien muestra los íconos aparte. */
+  onChange?: (summary: ReactionSummary) => void;
 }) {
   const t = useTranslations("messages");
   const gate = useAccountGate(messageId);
   const [summary, setSummary] = useState(initial);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [listing, setListing] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -72,6 +70,11 @@ export default function ReactionButton({
     return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
 
+  function update(next: ReactionSummary) {
+    setSummary(next);
+    onChange?.(next);
+  }
+
   async function react(type: ReactionKind | null) {
     stopWaiting();
     setOpen(false);
@@ -82,7 +85,7 @@ export default function ReactionButton({
     }
     const before = summary;
     const turn = ++sent.current;
-    setSummary(withMine(before, type));
+    update(withMine(before, type));
     try {
       const url = commentId
         ? `/api/comments/${commentId}/reactions`
@@ -95,14 +98,14 @@ export default function ReactionButton({
       const data = await res.json().catch(() => null);
       if (turn !== sent.current) return;
       if (res.ok && data?.reactions) {
-        setSummary(data.reactions);
+        update(data.reactions);
         return;
       }
-      setSummary(before);
+      update(before);
       if (!gate(res.status)) setFailed(true);
     } catch {
       if (turn !== sent.current) return;
-      setSummary(before);
+      update(before);
       setFailed(true);
     }
   }
@@ -219,7 +222,8 @@ export default function ReactionButton({
         )}
       </div>
 
-      {others.length > 0 && (
+      {/* En las publicaciones van aparte, al otro lado (ReactionStack). */}
+      {small && others.length > 0 && (
         <span className={`flex gap-0.5 ${small ? "text-xs" : "text-sm"}`}>
           {others.map((r) => (
             <span
@@ -232,20 +236,6 @@ export default function ReactionButton({
             </span>
           ))}
         </span>
-      )}
-
-      {showWho && total > 0 && (
-        <button
-          type="button"
-          onClick={() => setListing(true)}
-          aria-haspopup="dialog"
-          className="py-1.5 text-xs font-semibold text-accent hover:underline"
-        >
-          {t("seeReactors")}
-        </button>
-      )}
-      {listing && (
-        <ReactorsSheet messageId={messageId} onClose={() => setListing(false)} />
       )}
 
       {failed && (

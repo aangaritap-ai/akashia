@@ -28,6 +28,13 @@ export function visibleMessage(
   };
 }
 
+/** Para las listas: sin lo que quien mira ocultó con "No me interesa". */
+export function notHidden(
+  viewerId: string | null
+): Prisma.MemorialMessageWhereInput {
+  return viewerId ? { hiddenBy: { none: { userId: viewerId } } } : {};
+}
+
 /** Mis avisos, sin los de quienes ya no veo. */
 export function visibleNotifications(
   userId: string

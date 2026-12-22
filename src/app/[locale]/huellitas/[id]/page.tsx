@@ -13,7 +13,7 @@ import { requireContact } from "@/lib/require-contact";
 import MessageCard from "@/components/MessageCard";
 import ProfileHeader from "@/components/ProfileHeader";
 import ReportButton from "@/components/safety/ReportButton";
-import { visibleMessage, visibleUser } from "@/lib/visibility";
+import { notHidden, visibleMessage, visibleUser } from "@/lib/visibility";
 
 // Vista previa al compartir el enlace (WhatsApp y redes).
 export async function generateMetadata({
@@ -79,7 +79,8 @@ export default async function PetPage({
     where: {
       AND: [
         { petId: pet.id, ...(isOwner ? {} : { isPublic: true }) },
-        visibleMessage(viewerId),
+            visibleMessage(viewerId),
+            notHidden(viewerId),
       ],
     },
     orderBy: { createdAt: "desc" },

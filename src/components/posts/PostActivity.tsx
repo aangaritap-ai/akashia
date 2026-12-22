@@ -4,13 +4,13 @@ import {
   useEffect,
   useState,
   useSyncExternalStore,
-  type ReactNode,
 } from "react";
 import { useTranslations } from "next-intl";
 import { IconComment } from "@/components/icons";
 import Comments from "@/components/posts/Comments";
 import ShareButton from "@/components/ShareButton";
 import ReactionButton from "@/components/posts/ReactionButton";
+import ReactionStack from "@/components/posts/ReactionStack";
 import { postAnchor, type Activity } from "@/lib/posts";
 
 function onHashChange(listener: () => void) {
@@ -24,8 +24,7 @@ export default function PostActivity({
   initial,
   signedIn,
   sharePath,
-  showWho,
-  children,
+  showWho = false,
 }: {
   messageId: string;
   initial: Activity;
@@ -34,12 +33,11 @@ export default function PostActivity({
   sharePath?: string;
   /** Si quien mira puede ver los nombres de quienes reaccionaron. */
   showWho?: boolean;
-  /** Lo que va a la derecha (borrar la publicación). */
-  children?: ReactNode;
 }) {
   const t = useTranslations("comments");
   const share = useTranslations("share");
   const [count, setCount] = useState(initial.comments);
+  const [reactions, setReactions] = useState(initial.reactions);
   // Al llegar desde un aviso, los comentarios ya salen abiertos.
   const linked = useSyncExternalStore(
     onHashChange,
@@ -61,7 +59,7 @@ export default function PostActivity({
           messageId={messageId}
           initial={initial.reactions}
           signedIn={signedIn}
-          showWho={showWho}
+          onChange={setReactions}
         />
         <button
           type="button"
@@ -86,7 +84,13 @@ export default function PostActivity({
             className="flex items-center rounded-full border border-border px-3 py-1.5 text-muted transition hover:bg-foreground/[0.03]"
           />
         )}
-        {children && <div className="ml-auto">{children}</div>}
+        <div className="ml-auto">
+          <ReactionStack
+            messageId={messageId}
+            summary={reactions}
+            showWho={showWho}
+          />
+        </div>
       </div>
       {open && (
         <div className="px-5 pb-4">

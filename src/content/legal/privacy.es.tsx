@@ -31,7 +31,8 @@ export default function PrivacyEs() {
         <li>
           <strong>Lo que creas:</strong> cápsulas (texto, audio o video),
           mensajes y fotos en páginas memoriales, historias, fechas especiales,
-          reacciones, comentarios y los mensajes y fotos del chat.
+          reacciones, comentarios, los mensajes y fotos del chat y las
+          publicaciones que ocultas con «No me interesa».
         </li>
         <li>
           <strong>Edad:</strong> al crear la cuenta pedimos tu fecha de

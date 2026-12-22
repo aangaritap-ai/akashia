@@ -37,7 +37,8 @@ export default function PrivacyEn() {
         <li>
           <strong>What you create:</strong> capsules (text, audio or video),
           messages and photos on memorial pages, stories, special dates,
-          reactions, comments, and chat messages and photos.
+          reactions, comments, chat messages and photos, and the posts you hide
+          with “Not interested”.
         </li>
         <li>
           <strong>Age:</strong> when you create your account we ask for your date
