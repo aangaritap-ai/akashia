@@ -3,8 +3,8 @@ import { MAX_UPLOAD_BYTES } from "@/lib/uploads";
 // Reduce una foto en el navegador antes de subirla: las de celular suelen pasar
 // el límite de subida, y así además ocupan menos almacenamiento.
 
-const LIGHT_BYTES = 1024 * 1024;
-const QUALITIES = [0.85, 0.75, 0.65];
+const LIGHT_BYTES = 300 * 1024;
+const QUALITIES = [0.82, 0.72, 0.62];
 const SHRINKABLE = ["image/jpeg", "image/png", "image/webp"];
 
 /**
@@ -13,7 +13,7 @@ const SHRINKABLE = ["image/jpeg", "image/png", "image/webp"];
  * procesar (GIF, que perdería la animación, o un formato que el navegador no
  * abre). Quien llama debe seguir revisando el límite de tamaño.
  */
-export async function shrinkImage(file: File, maxSide = 1920): Promise<File> {
+export async function shrinkImage(file: File, maxSide = 1600): Promise<File> {
   if (!SHRINKABLE.includes(file.type)) return file;
 
   let bitmap: ImageBitmap;

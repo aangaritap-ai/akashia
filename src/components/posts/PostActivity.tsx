@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { useTranslations } from "next-intl";
 import { IconComment } from "@/components/icons";
 import Comments from "@/components/posts/Comments";
@@ -41,6 +46,11 @@ export default function PostActivity({
     () => window.location.hash === `#${postAnchor(messageId)}`,
     () => false
   );
+  // Con la pantalla de carga, el navegador no siempre encuentra la publicación
+  // del enlace: se baja hasta ella cuando ya está en la página.
+  useEffect(() => {
+    if (linked) document.getElementById(postAnchor(messageId))?.scrollIntoView();
+  }, [linked, messageId]);
   const [toggled, setToggled] = useState<boolean | null>(null);
   const open = toggled ?? (linked && initial.comments > 0);
 

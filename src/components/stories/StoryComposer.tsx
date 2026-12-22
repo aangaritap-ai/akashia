@@ -126,7 +126,7 @@ export default function StoryComposer({ onClose }: { onClose: () => void }) {
     }
     const turn = ++pickRef.current;
     setPreparing(true);
-    const ready = await shrinkImage(picked).catch(() => picked);
+    const ready = await shrinkImage(picked, 1920).catch(() => picked);
     if (turn !== pickRef.current) return;
     setPreparing(false);
     if (ready.size > MAX_UPLOAD_BYTES) {
