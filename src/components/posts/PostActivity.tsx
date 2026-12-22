@@ -19,6 +19,7 @@ export default function PostActivity({
   initial,
   signedIn,
   sharePath,
+  showWho,
   children,
 }: {
   messageId: string;
@@ -26,6 +27,8 @@ export default function PostActivity({
   signedIn: boolean;
   /** La dirección de la publicación, si se puede compartir. */
   sharePath?: string;
+  /** Si quien mira puede ver los nombres de quienes reaccionaron. */
+  showWho?: boolean;
   /** Lo que va a la derecha (borrar la publicación). */
   children?: ReactNode;
 }) {
@@ -48,6 +51,7 @@ export default function PostActivity({
           messageId={messageId}
           initial={initial.reactions}
           signedIn={signedIn}
+          showWho={showWho}
         />
         <button
           type="button"

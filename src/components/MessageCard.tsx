@@ -130,6 +130,9 @@ export default function MessageCard({
         messageId={m.id}
         initial={m.activity}
         signedIn={signedIn}
+        showWho={
+          signedIn && (m.authorId === viewerId || m.ownerId === viewerId)
+        }
         // Lo privado no se comparte.
         sharePath={m.isPublic ? postLink(m) : undefined}
       >

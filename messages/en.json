@@ -250,7 +250,12 @@
     "chooseReaction": "Choose a reaction",
     "reactionFailed": "We couldn’t save your reaction",
     "reportLabel": "Report {name}’s post",
-    "thanks_reaction": "Thanks"
+    "thanks_reaction": "Thanks",
+    "seeReactors": "See who",
+    "reactorsTitle": "Reactions",
+    "reactorsLoading": "Loading…",
+    "reactorsEmpty": "No reactions yet.",
+    "reactorsFailed": "Couldn’t load. Try again."
   },
   "profileHeader": {
     "birthday": "Birthday: {date}",

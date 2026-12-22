@@ -302,3 +302,28 @@ export async function deleteComment(
   });
   return result.count > 0;
 }
+
+/** Quién reaccionó, solo para quien la escribió o la dueña de la página.
+ * Devuelve null a cualquier otra persona. */
+export async function listReactors(
+  messageId: string,
+  viewerId: string,
+  db: Db = prisma
+) {
+  const post = await db.memorialMessage.findFirst({
+    where: {
+      id: messageId,
+      OR: [{ ownerId: viewerId }, { authorId: viewerId }],
+      AND: [visibleMessage(viewerId)],
+    },
+    select: { id: true },
+  });
+  if (!post) return null;
+  const rows = await db.postReaction.findMany({
+    where: { messageId, type: { not: null }, user: visibleUser(viewerId) },
+    orderBy: { createdAt: "desc" },
+    take: MAX_LISTED,
+    select: { type: true, user: { select: personSelect } },
+  });
+  return rows.map((r) => ({ ...r.user, type: r.type as ReactionKind }));
+}

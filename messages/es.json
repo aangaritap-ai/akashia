@@ -250,7 +250,12 @@
     "chooseReaction": "Elige una reacción",
     "reactionFailed": "No se pudo guardar la reacción",
     "reportLabel": "Reportar la publicación de {name}",
-    "thanks_reaction": "Gracias"
+    "thanks_reaction": "Gracias",
+    "seeReactors": "Ver quiénes",
+    "reactorsTitle": "Reacciones",
+    "reactorsLoading": "Cargando…",
+    "reactorsEmpty": "Aún no hay reacciones.",
+    "reactorsFailed": "No se pudo cargar. Intenta de nuevo."
   },
   "profileHeader": {
     "birthday": "Cumple el {date}",

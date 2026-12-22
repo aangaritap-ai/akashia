@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import ReactorsSheet from "@/components/posts/ReactorsSheet";
 import { useAccountGate } from "@/components/posts/useAccountGate";
 import {
   emojiFor,
@@ -25,18 +26,22 @@ export default function ReactionButton({
   commentId,
   initial,
   signedIn,
+  showWho = false,
 }: {
   messageId: string;
   /** Si la reacción es a un comentario de esa publicación. */
   commentId?: string;
   initial: ReactionSummary;
   signedIn: boolean;
+  /** Quien publicó puede ver los nombres. */
+  showWho?: boolean;
 }) {
   const t = useTranslations("messages");
   const gate = useAccountGate(messageId);
   const [summary, setSummary] = useState(initial);
   const [open, setOpen] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [listing, setListing] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const main = useRef<HTMLButtonElement>(null);
   const timer = useRef<number | undefined>(undefined);
@@ -227,6 +232,20 @@ export default function ReactionButton({
             </span>
           ))}
         </span>
+      )}
+
+      {showWho && total > 0 && (
+        <button
+          type="button"
+          onClick={() => setListing(true)}
+          aria-haspopup="dialog"
+          className="py-1.5 text-xs font-semibold text-accent hover:underline"
+        >
+          {t("seeReactors")}
+        </button>
+      )}
+      {listing && (
+        <ReactorsSheet messageId={messageId} onClose={() => setListing(false)} />
       )}
 
       {failed && (

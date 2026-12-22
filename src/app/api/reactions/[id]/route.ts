@@ -4,7 +4,7 @@ import { auth } from "@/lib/auth";
 import { apiText } from "@/lib/api-locale";
 import { pushSoon } from "@/lib/push-soon";
 import { readyAccount } from "@/lib/account-ready";
-import { findVisiblePost, setReaction } from "@/lib/posts-db";
+import { findVisiblePost, listReactors, setReaction } from "@/lib/posts-db";
 import { REACTIONS } from "@/lib/posts";
 import { allow } from "@/lib/rate-limit";
 
@@ -12,6 +12,22 @@ const schema = z.object({
   // Vacío para quitar la reacción.
   type: z.enum(REACTIONS.map((r) => r.type)).nullable(),
 });
+
+// Los nombres de quienes reaccionaron, para quien publicó.
+export async function GET(
+  _req: Request,
+  { params }: RouteContext<"/api/reactions/[id]">
+) {
+  const session = await auth();
+  if (!session?.user?.id) {
+    return NextResponse.json({ error: await apiText("notAuthenticated") }, { status: 401 });
+  }
+  const people = await listReactors((await params).id, session.user.id);
+  if (!people) {
+    return NextResponse.json({ error: await apiText("notFound") }, { status: 404 });
+  }
+  return NextResponse.json({ people });
+}
 
 // Pone, cambia o quita la reacción de quien tiene la sesión.
 export async function POST(

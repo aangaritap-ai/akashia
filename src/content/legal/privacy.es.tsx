@@ -146,8 +146,8 @@ export default function PrivacyEs() {
         <li>
           <strong>Reacciones y comentarios:</strong> los comentarios, con tu
           nombre y foto, y el número de reacciones los ve quien pueda ver la
-          publicación. Quién reaccionó se le avisa a la persona dueña de la
-          página.
+          publicación. Quién reaccionó lo ven quien escribió la
+          publicación y la persona dueña de la página.
         </li>
         <li>
           <strong>Fechas especiales:</strong> solo tú.

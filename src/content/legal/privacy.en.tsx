@@ -150,7 +150,8 @@ export default function PrivacyEn() {
         <li>
           <strong>Reactions and comments:</strong> comments, with your name and
           photo, and the number of reactions are seen by anyone who can see the
-          post. The page owner is told who reacted.
+          post. Who reacted is seen by the person who
+          wrote the post and the page owner.
         </li>
         <li>
           <strong>Special dates:</strong> only you.
